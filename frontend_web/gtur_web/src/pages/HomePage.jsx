@@ -103,6 +103,12 @@ function HomePage() {
         </section>
       )}
 
+      <section className="nossos-passeios-section">
+        <div className="nossos-passeios-container">
+          <h2 className="nossos-passeios-title">Sobre Nós</h2>
+        </div>
+      </section>
+
       {/* Seção Explore Alagoas */}
       <section className="explore-section">
         <div className="explore-content">
