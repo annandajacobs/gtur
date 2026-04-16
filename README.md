@@ -1,28 +1,4 @@
-# 🌴 Descobrindo Maceió
-
-Aplicação web explorar os melhores destinos turísticos de Maceió, construída com React, Vite e Tailwind CSS.
-
-## Tecnologias
-
-- **React 18** - Biblioteca JavaScript para interfaces
-- **Vite** - Build tool super rápido
-- **Tailwind CSS** - Framework CSS utility-first
-- **Lucide React** - Ícones modernos
-- **LocalStorage** - Persistência de favoritos
-
-## Instalação e Configuração
-
-### Passo 1: Criar o projeto
-
-```bash
-# Criar projeto com Vite
-npm create vite@latest descobrindo-maceio -- --template react
-
-# Entrar na pasta
-cd descobrindo-maceio
-```
-
-### Passo 2: Instalar dependências
+### Passo 1: Instalar dependências
 
 ```bash
 # Instalar dependências base
@@ -36,20 +12,27 @@ npx tailwindcss init -p
 npm install lucide-react
 ```
 
-### Passo 3: Rodar o projeto
+### Passo 2: Rodar o backend
+
+```bash
+cd backend
+```
 
 ```bash
 npm run dev
 ```
 
-## Páginas
+### Passo 3: Rodar o frontend
 
-1. **Home** - Lista de destinos por categoria
-2. **Favoritos** - Destinos salvos pelo usuário
-3. **Mapa** - Visualização geográfica (placeholder)
-4. **Perfil** - Informações do usuário
-5. **Detalhes** - Informações completas do destino
+```bash
+cd frontend_web
+```
 
----
+```bash
+cd gtur_web
+```
 
-Desenvolvido com ❤️ e ☕ em Maceió
+```bash
+npm run dev
+```
+
