@@ -1,0 +1,93 @@
+.place-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+
+.place-image-wrapper {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.place-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay de escurecimento */
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,.4));
+}
+
+/* Hover overlay estilo DestinosCard */
+.hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity .2s ease-in-out;
+}
+
+.place-card:hover .hover-overlay {
+  opacity: 1;
+}
+
+.view-details-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Botão de favorito */
+.favorite-btn {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: #ffffffdd;
+  border: none;
+  border-radius: 50%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.favorite-active {
+  color: #e63946;
+  fill: #e63946;
+}
+
+.favorite-inactive {
+  color: #444;
+}
+
+
+/* Conteúdo */
+.place-content {
+  padding: 12px 14px;
+}
+
+.place-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
