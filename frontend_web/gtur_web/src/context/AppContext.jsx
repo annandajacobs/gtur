@@ -3,8 +3,8 @@ import React, { createContext, useState, useEffect, useCallback } from "react";
 import { getFavoritos, addFavorito, removeFavorito } from "../services/favoritos.service";
 import { useNavigate } from "react-router-dom";
 import { authService } from "../services/auth.service.js";
-import { getLocalById } from "../services/locais.service";
-import { categoriaMap } from "../constantes/categorias";
+// import { getLocalById } from "../services/locais.service";
+// import { categoriaMap } from "../constantes/categorias";
 
 const AppContext = createContext();
 export default AppContext;
@@ -50,22 +50,9 @@ export const AppProvider = ({ children }) => {
     loadFavorites();
   }, [loadFavorites]);
 
-  const loadFavoritePlaces = useCallback(async () => {
+  const loadFavoritePlaces = useCallback(() => {
     try {
-      const categorias = Object.keys(favorites);
-      const resultados = [];
-
-      for (const cat of categorias) {
-        for (const id of favorites[cat]) {
-          try {
-            const res = await getLocalById(id);
-            resultados.push(res.data);
-          } catch {
-            console.warn("Erro ao buscar lugar favorito por ID:", id);
-          }
-        }
-      }
-
+      const resultados = Object.values(favorites).flat();
       setFavoritePlaces(resultados);
     } catch (err) {
       console.error("Erro ao carregar lugares favoritos completos", err);
@@ -83,30 +70,36 @@ export const AppProvider = ({ children }) => {
       return;
     }
 
-    const categoriaId = lugar.categoria?._id || lugar.categoria?.$oid || lugar.categoria;
-    const categoria = categoriaMap[categoriaId];
-    const itemId = lugar._id || lugar.id;
+    const categoria = lugar.categoria?.nome;
+    const itemId = lugar.id;
 
     if (!categoria) {
-      console.error("Categoria não encontrada para:", categoriaId);
+      console.error("Categoria não encontrada para:", lugar);
       return;
     }
 
     try {
-      const isFav = favorites[categoria]?.includes(itemId);
+      const isFav = favorites[categoria]?.some(
+        (fav) => fav.id === itemId
+      );
+
       let newFavorites;
 
       if (isFav) {
-        await removeFavorito(categoria, itemId);
+        await removeFavorito(itemId);
+
         newFavorites = {
           ...favorites,
-          [categoria]: favorites[categoria].filter((id) => id !== itemId),
+          [categoria]: favorites[categoria].filter(
+            (fav) => fav.id !== itemId
+          ),
         };
       } else {
-        await addFavorito(categoria, itemId);
+        await addFavorito(itemId);
+
         newFavorites = {
           ...favorites,
-          [categoria]: [...(favorites[categoria] || []), itemId],
+          [categoria]: [...(favorites[categoria] || []), lugar],
         };
       }
 
@@ -114,19 +107,23 @@ export const AppProvider = ({ children }) => {
 
     } catch (err) {
       console.error("Erro ao toggle favorito:", err);
+
       if (err.response?.status === 401) {
         authService.logout();
         setUser(null);
       }
+
       await loadFavorites();
     }
   };
 
   const isFavorite = (lugar) => {
-    const categoriaId = lugar.categoria?._id || lugar.categoria?.$oid || lugar.categoria;
-    const categoria = categoriaMap[categoriaId];
-    const itemId = lugar._id || lugar.id;
-    return categoria ? favorites[categoria]?.includes(itemId) : false;
+    const categoria = lugar.categoria?.nome;
+    const itemId = lugar.id;
+
+    return categoria
+      ? favorites[categoria]?.some(fav => fav.id === itemId)
+      : false;
   };
 
   const logout = () => {
