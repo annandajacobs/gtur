@@ -9,6 +9,7 @@ import MapPage from "./pages/MapPage";
 import ProfilePage from "./pages/ProfilePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import Footer from "./components/layout/Footer/Footer";
 
 export default function App() {
   return (
@@ -27,6 +28,8 @@ export default function App() {
             <Route path="/cadastro" element={<RegisterPage />} />
           </Routes>
         </div>
+
+        <Footer />
       </AppProvider>
     </BrowserRouter>
   );
