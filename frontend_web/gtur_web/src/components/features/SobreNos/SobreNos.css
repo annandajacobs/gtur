@@ -1,0 +1,140 @@
+/* ===== SOBRE NÓS ===== */
+.sobre-nos-section {
+  background-color: #ffffff;
+  padding: 5rem 1.5rem;
+}
+
+.sobre-nos-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Coluna de texto */
+.sobre-nos-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.sobre-nos-titulo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.sobre-nos-destaque {
+  color: #2563eb;
+}
+
+.sobre-nos-descricao {
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.sobre-nos-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sobre-nos-cta:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* Grid de diferenciais */
+.sobre-nos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.diferencial-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.diferencial-card:hover {
+  border-color: #8ea7db;
+  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.08);
+}
+
+.diferencial-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background-color: #d0ddff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diferencial-titulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.diferencial-descricao {
+  font-size: 0.8rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .sobre-nos-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .sobre-nos-titulo {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sobre-nos-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .sobre-nos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-nos-titulo {
+    font-size: 1.5rem;
+  }
+}

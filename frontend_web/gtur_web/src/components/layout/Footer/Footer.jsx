@@ -1,0 +1,80 @@
+import { MapPin, Phone, Mail, Instagram, Facebook, Youtube, Compass, ChevronRight } from "lucide-react";
+import "./Footer.css";
+
+const links = {
+  navegacao: [
+    { label: "Início", href: "/" },
+    { label: "Nossos Passeios", href: "/passeios" },
+    { label: "Destinos", href: "/destinos" },
+    { label: "Sobre Nós", href: "#sobre" },
+    { label: "Contato", href: "#contato" },
+  ],
+  contato: [
+    { icon: MapPin, texto: "Maceió, Alagoas — Brasil" },
+    { icon: Phone, texto: "(82) 9 9999-9999" },
+    { icon: Mail, texto: "contato@gtur.com.br" },
+  ],
+  redes: [
+    { icon: Instagram, label: "Instagram", href: "#" },
+    { icon: Facebook, label: "Facebook", href: "#" }
+  ],
+};
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        {/* Marca */}
+        <div className="footer-brand">
+          <div className="footer-logo">
+            {/* <Compass size={22} strokeWidth={1.8} /> */}
+            <span>GTUR</span>
+          </div>
+          <p className="footer-tagline">
+            Alagoas é uma viagem única, onde cada detalhe conta. Deixe a experiência nas mãos de quem mais entende.
+          </p>
+          <div className="footer-socials">
+            {links.redes.map(({ icon: Icon, label, href }) => (
+              <a key={label} href={href} aria-label={label} className="footer-social-link">
+                <Icon size={18} strokeWidth={1.8} />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Navegação */}
+        <div className="footer-col">
+          <h4 className="footer-col-title">Navegação</h4>
+          <ul className="footer-nav-list">
+            {links.navegacao.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} className="footer-nav-link">
+                  <ChevronRight size={14} strokeWidth={2} />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contato */}
+        <div className="footer-col">
+          <h4 className="footer-col-title">Contato</h4>
+          <ul className="footer-contact-list">
+            {links.contato.map(({ icon: Icon, texto }) => (
+              <li key={texto} className="footer-contact-item">
+                <Icon size={16} strokeWidth={1.8} className="footer-contact-icon" />
+                <span>{texto}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Rodapé inferior */}
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} GTUR. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  );
+}
