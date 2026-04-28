@@ -64,6 +64,9 @@ Substitua `SUA_SENHA` pela sua senha do PostgreSQL
 
 ```bash
 cd gtur_backend
+python -m venv venv
+source venv/bin/activate # para linux
+venv\Scripts\Activate # para windows
 pip install -r requirements.txt
 ```
 
