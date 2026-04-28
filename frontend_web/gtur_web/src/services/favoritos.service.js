@@ -17,12 +17,12 @@ export const getFavoritos = async () => {
   }
 };
 
-export const addFavorito = async (categoria, lugarId) => {
+export const addFavorito = async (lugarId) => {
   try {
     const token = getToken();
     const response = await axios.post(
-      `${API_URL}/add`,
-      { categoria, lugarId },
+      `${API_URL}/add/`,
+      { lugarId },
       { headers: { Authorization: `Bearer ${token}` } }
     );
     return response.data;
@@ -32,13 +32,15 @@ export const addFavorito = async (categoria, lugarId) => {
   }
 };
 
-export const removeFavorito = async (categoria, lugarId) => {
+export const removeFavorito = async (lugarId) => {
   try {
     const token = getToken();
-    const response = await axios.post(
-      `${API_URL}/remove`,
-      { categoria, lugarId },
-      { headers: { Authorization: `Bearer ${token}` } }
+    const response = await axios.delete(
+      `${API_URL}/remove/`,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+        data: { lugarId },
+      }
     );
     return response.data;
   } catch (error) {

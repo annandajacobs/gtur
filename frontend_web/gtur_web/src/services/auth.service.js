@@ -4,7 +4,7 @@ export const authService = {
 
   register: async (nome, email, senha) => {
     try {
-      const response = await api.post('/api/usuarios', { nome, email, senha });
+      const response = await api.post('/api/usuarios/', { nome, email, senha });
 
       return response.data;
 
@@ -15,7 +15,7 @@ export const authService = {
 
   login: async (email, senha) => {
     try {
-      const response = await api.post('/api/usuarios/login', { email, senha });
+      const response = await api.post('/api/usuarios/login/', { email, senha });
 
       const token = response.data.token;
       const user = response.data.usuario;
@@ -60,7 +60,7 @@ export const authService = {
 
   updateUser: async (id, data) => {
     try {
-      const response = await api.put(`api/usuarios/${id}`, data);
+      const response = await api.put(`/api/usuarios/${id}`, data);
 
       const updatedUser = response.data;
 
@@ -76,7 +76,7 @@ export const authService = {
 
   deleteUser: async (id) => {
     try {
-      await api.delete(`api/usuarios/${id}`);
+      await api.delete(`/api/usuarios/${id}`);
 
       localStorage.removeItem("user");
       localStorage.removeItem("token");
