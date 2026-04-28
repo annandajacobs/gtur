@@ -2,15 +2,12 @@ import React, { useContext, useEffect, useState } from 'react';
 import { Heart, Sparkles, Loader2 } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 import AppContext from '../context/AppContext';
-import { getAllPlaces } from "../services/place.service";
 import PageTitle from '../components/common/PageTitle';
 import "../styles/favorites.css";
 import FavoriteCard from '../components/common/FavoriteCard';
-import { categoriaMap } from "../constantes/categorias";
 
 const FavoritesPage = () => {
-  const { favorites, user, loadFavorites, isLoadingFavorites } = useContext(AppContext);
-  const [lugares, setLugares] = useState([]);
+  const { favoritePlaces, user, loadFavorites, isLoadingFavorites } = useContext(AppContext);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -22,39 +19,21 @@ const FavoritesPage = () => {
       return;
     }
 
-    const loadData = async () => {
+    const fetchFavorites = async () => {
       try {
         setLoading(true);
-        
-        await loadFavorites();
-        
-        const allPlaces = await getAllPlaces();
-
-        setLugares(allPlaces);
+        await loadFavorites(); // carrega do backend
       } catch (error) {
-        console.error('Erro ao carregar dados:', error);
+        console.error('Erro ao carregar favoritos:', error);
       } finally {
         setLoading(false);
       }
     };
 
-    loadData();
+    fetchFavorites();
   }, [user, navigate, loadFavorites]);
 
-  const favoriteDestinations = lugares.filter(lugar => {
-    const categoriaId = lugar.categoria?._id || lugar.categoria?.$oid || lugar.categoria;
-    
-    const categoriaNome = categoriaMap[categoriaId];
-    const itemId = lugar._id;
-
-    const isFav = categoriaNome && favorites[categoriaNome]?.includes(itemId);
-    
-    if (isFav) {
-      console.log("Favorito encontrado:", lugar.nome_local, "| Categoria:", categoriaNome);
-    }
-    
-    return isFav;
-  });
+  const favoriteDestinations = favoritePlaces;
 
   if (loading || isLoadingFavorites) {
     return (
@@ -96,14 +75,15 @@ const FavoritesPage = () => {
             <div className="stats-content">
               <Heart className="stats-icon" size={24} />
               <p className="stats-text">
-                Você tem <span className="stats-number">{favoriteDestinations.length}</span> {favoriteDestinations.length === 1 ? 'lugar favorito' : 'lugares favoritos'}
+                Você tem <span className="stats-number">{favoriteDestinations.length}</span>{" "}
+                {favoriteDestinations.length === 1 ? 'lugar favorito' : 'lugares favoritos'}
               </p>
             </div>
           </div>
 
           <div className="favorites-grid">
-            {favoriteDestinations.map(destino => (
-              <FavoriteCard lugar={destino} />
+            {favoriteDestinations.map((destino) => (
+              <FavoriteCard key={destino.id} lugar={destino} />
             ))}
           </div>
         </>

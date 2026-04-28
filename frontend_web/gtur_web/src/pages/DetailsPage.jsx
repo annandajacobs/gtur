@@ -5,6 +5,7 @@ import { getLocalById } from "../services/locais.service";
 import { Heart, ArrowLeft, MapPin, Clock, Phone, ChevronRight, ChevronLeft } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import AppContext from "../context/AppContext";
+import { getImageUrls } from "../utils/imageUrl";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import "../styles/details.css";
@@ -59,11 +60,14 @@ const DetailsPage = () => {
     );
   }
 
-  const latitude = local?.localizacao?.coordinates?.[1];
-  const longitude = local?.localizacao?.coordinates?.[0];
+  const latitude = local?.latitude;
+  const longitude = local?.longitude;
   const hasCoords = latitude !== undefined && longitude !== undefined && !isNaN(latitude) && !isNaN(longitude);
-  const allPhotos = local.fotos || [];
-  const carouselImages = local.fotos?.slice(1) || [];
+
+  const allPhotos = getImageUrls(local.fotos || []);
+  const carouselImages = allPhotos.slice(1);
+
+  console.log(local);
 
   const favorite = isFavorite(local);
 
@@ -72,39 +76,39 @@ const DetailsPage = () => {
   };
 
   const nextPhoto = () => {
-    setCurrentPhotoIndex((prev) => 
+    setCurrentPhotoIndex((prev) =>
       prev === allPhotos.length - 1 ? 0 : prev + 1
     );
   };
 
   const prevPhoto = () => {
-    setCurrentPhotoIndex((prev) => 
+    setCurrentPhotoIndex((prev) =>
       prev === 0 ? allPhotos.length - 1 : prev - 1
     );
   };
 
   return (
     <div className="details-page">
- 
+
       <div className="hero-image-container">
         <img
           src={allPhotos[currentPhotoIndex]}
-          alt={`${local.nome_local} - foto ${currentPhotoIndex + 1}`}
+          alt={`${local.nome} - foto ${currentPhotoIndex + 1}`}
           className="hero-image"
         />
-        
+
         <div className="hero-overlay"></div>
 
         <button onClick={() => navigate(-1)} className="floating-btn back-button">
           <ArrowLeft size={20} />
         </button>
 
-        <button 
-          onClick={handleFavoriteClick} 
+        <button
+          onClick={handleFavoriteClick}
           className="floating-btn favorite-button"
           aria-label={favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
         >
-          <Heart 
+          <Heart
             size={20}
             className={favorite ? 'filled' : ''}
             fill={favorite ? 'currentColor' : 'none'}
@@ -113,16 +117,16 @@ const DetailsPage = () => {
 
         {allPhotos.length > 1 && (
           <>
-            <button 
-              onClick={prevPhoto} 
+            <button
+              onClick={prevPhoto}
               className="carousel-nav-btn carousel-nav-prev"
               aria-label="Foto anterior"
             >
               <ChevronLeft size={28} />
             </button>
 
-            <button 
-              onClick={nextPhoto} 
+            <button
+              onClick={nextPhoto}
               className="carousel-nav-btn carousel-nav-next"
               aria-label="Próxima foto"
             >
@@ -134,7 +138,7 @@ const DetailsPage = () => {
                 <button
                   key={index}
                   className={`photo-indicator ${index === currentPhotoIndex ? 'active' : ''}`}
-                  onClick={() => {/* no futuro abrir modal ou zoom, mas NÃO trocar foto principal */}}
+                  onClick={() => {}}
                 />
               ))}
             </div>
@@ -142,7 +146,7 @@ const DetailsPage = () => {
         )}
 
         <div className="hero-title-container">
-          <h1 className="hero-title">{local.nome_local}</h1>
+          <h1 className="hero-title">{local.nome}</h1>
         </div>
       </div>
 
@@ -152,11 +156,10 @@ const DetailsPage = () => {
           <section className="section">
             <div className="section-header">
               <h2 className="section-title">Galeria de Fotos</h2>
-
             </div>
 
             <div className="gallery-scroll-container">
-              <button className="gallery-scroll-btn gallery-scroll-prev" 
+              <button className="gallery-scroll-btn gallery-scroll-prev"
                 onClick={() => {
                   const box = document.getElementById("gallery-scroll-box");
                   box.scrollLeft -= 300;
@@ -176,13 +179,10 @@ const DetailsPage = () => {
 
               <div id="gallery-scroll-box" className="photos-carousel">
                 {carouselImages.map((img, index) => (
-                  <div 
-                    key={index} 
-                    className="carousel-item"
-                  >
+                  <div key={index} className="carousel-item">
                     <img
                       src={img}
-                      alt={`${local.nome_local} - foto ${index + 2}`}
+                      alt={`${local.nome} - foto ${index + 2}`}
                       className="carousel-image"
                     />
                   </div>
@@ -199,7 +199,7 @@ const DetailsPage = () => {
 
         <section className="section">
           <h2 className="section-title">Localização</h2>
-          
+
           {!hasCoords ? (
             <div className="map-unavailable">
               <MapPin size={48} />
@@ -215,7 +215,7 @@ const DetailsPage = () => {
               >
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
                 <Marker position={[latitude, longitude]}>
-                  <Popup>{local.nome_local}</Popup>
+                  <Popup>{local.nome}</Popup>
                 </Marker>
               </MapContainer>
             </div>
@@ -224,7 +224,7 @@ const DetailsPage = () => {
 
         <section className="section">
           <h2 className="section-title">Informações Úteis</h2>
-          
+
           <div className="info-card">
             <div className="info-item">
               <div className="info-icon-wrapper">

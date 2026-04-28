@@ -1,8 +1,9 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
-import { getCategorias, getLugaresByCategoria } from "../services/destination.service";
+import { getCategorias, getLugaresByCategoria, getPasseiosByCategory } from "../services/destination.service";
 import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTideWid";
+import SobreNos from "../components/features/SobreNos/SobreNos";
 import { Compass, Loader2, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
@@ -12,6 +13,7 @@ function HomePage() {
   const navigate = useNavigate();
   const [categorias, setCategorias] = useState([]);
   const [lugaresPorCategoria, setLugaresPorCategoria] = useState({});
+  const [passeiosPorCategoria, setPasseiosPorCategoria] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -20,19 +22,29 @@ function HomePage() {
         const cats = await getCategorias();
         setCategorias(cats);
 
-        const result = {};
+        const resultLugares = {};
+        const resultPasseios = {};
 
         for (const categoria of cats) {
           try {
-            const lugares = await getLugaresByCategoria(categoria._id);
-            result[categoria._id] = Array.isArray(lugares) ? lugares : [];
+            const lugares = await getLugaresByCategoria(categoria.id);
+            resultLugares[categoria.id] = Array.isArray(lugares) ? lugares : [];
           } catch (err) {
-            result[categoria._id] = [];
-            console.error("Erro carregando categoria:", categoria.nome_categoria);
+            resultLugares[categoria.id] = [];
+            console.error("Erro carregando categoria:", categoria.nome);
+          }
+
+          try {
+            const passeios = await getPasseiosByCategory(categoria.id);
+            resultPasseios[categoria.id] = Array.isArray(passeios) ? passeios : [];
+          } catch (err) {
+            resultPasseios[categoria.id] = [];
+            console.error("Erro carregando passeios da categoria:", categoria.nome);
           }
         }
 
-        setLugaresPorCategoria(result);
+        setLugaresPorCategoria(resultLugares);
+        setPasseiosPorCategoria(resultPasseios);
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
       } finally {
@@ -52,17 +64,16 @@ function HomePage() {
     );
   }
 
-  // Separar a categoria "Nossos Passeios" das demais
+  // separar a categoria "Nossos Passeios" das demais
   const categoriaNossosPasseios = categorias.find(
-    cat => cat.nome_categoria?.toLowerCase() === "nossos passeios"
+    cat => cat.nome?.toLowerCase() === "nossos passeios"
   );
   const outrasCategorias = categorias.filter(
-    cat => cat.nome_categoria?.toLowerCase() !== "nossos passeios"
+    cat => cat.nome?.toLowerCase() !== "nossos passeios"
   );
 
   return (
     <div className="home-page">
-      {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
           <h1 className="hero-title">
@@ -80,16 +91,17 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Seção Nossos Passeios */}
       {categoriaNossosPasseios && (
         <section className="nossos-passeios-section">
           <div className="nossos-passeios-container">
             <h2 className="nossos-passeios-title">Nossos Passeios</h2>
-            {lugaresPorCategoria[categoriaNossosPasseios._id]?.length > 0 ? (
+
+            {passeiosPorCategoria[categoriaNossosPasseios.id]?.length > 0 ? (
               <Carousel 
-                items={lugaresPorCategoria[categoriaNossosPasseios._id].filter(Boolean)} 
-                onItemClick={(lugar) => {
-                  navigate(`/detalhes/${lugar._id}`);
+                items={passeiosPorCategoria[categoriaNossosPasseios.id].filter(Boolean)}
+                cardType="tour"
+                onItemClick={(passeio) => {
+                  console.log("Passeio clicado:", passeio);
                 }}
               />
             ) : (
@@ -103,13 +115,8 @@ function HomePage() {
         </section>
       )}
 
-      <section className="nossos-passeios-section">
-        <div className="nossos-passeios-container">
-          <h2 className="nossos-passeios-title">Sobre Nós</h2>
-        </div>
-      </section>
+      <SobreNos />
 
-      {/* Seção Explore Alagoas */}
       <section className="explore-section">
         <div className="explore-content">
           <h2 className="explore-title">Explore Alagoas como nunca viu</h2>
@@ -123,7 +130,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Seção Dicas de Viagem */}
       <section className="dicas-section">
         <div className="dicas-container">
           <h2 className="dicas-title">Dicas de Viagem</h2>
@@ -134,17 +140,16 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Categorias de Lugares */}
       <div className="categories-container">
         {outrasCategorias.map((cat) => {
-          const lugares = lugaresPorCategoria[cat._id] || [];
+          const lugares = lugaresPorCategoria[cat.id] || [];
           const temLugares = lugares.length > 0;
 
           return (
-            <section key={cat._id} className="category-section">
+            <section key={cat.id} className="category-section">
               <div className="category-header">
                 <div>
-                  <h2 className="category-title">{cat.nome_categoria}</h2>
+                  <h2 className="category-title">{cat.nome}</h2>
                   <p className="category-count">
                     {lugares.length} {lugares.length === 1 ? 'lugar' : 'lugares'}
                   </p>
@@ -154,8 +159,9 @@ function HomePage() {
               {temLugares ? (
                 <Carousel 
                   items={lugares.filter(Boolean)} 
+                  cardType="destination"
                   onItemClick={(lugar) => {
-                    navigate(`/detalhes/${lugar._id}`);
+                    navigate(`/detalhes/${lugar.id}`);
                   }}
                 />
               ) : (

@@ -60,9 +60,10 @@ const MapPage = () => {
 
     return places.map((place) => {
       const distanciaKm = calcularDistanciaKm(
-        userLocation,
-        place.localizacao.coordinates
-      );
+        userLocation, {
+          lat: place.latitude,
+          lng: place.longitude
+        });
       const tempoMin = calcularTempo(distanciaKm);
       return { ...place, distanceKm: distanciaKm, tempoMin };
     });
@@ -70,7 +71,7 @@ const MapPage = () => {
 
   const filteredPlaces = useMemo(() => {
     const filtered = placesWithDistance.filter(
-      (p) => p.categoria.nome_categoria === categoryMap[category]
+      (p) => p.categoria.nome === categoryMap[category]
     );
 
     return filtered.sort((a, b) => {
@@ -100,8 +101,8 @@ const MapPage = () => {
 
       <div className="places-list">
         {filteredPlaces.map((place) => (
-          <div key={place._id} className="place-card">
-            <h3 className="place-card-title">{place.nome_local}</h3>
+          <div key={place.id} className="place-card">
+            <h3 className="place-card-title">{place.nome}</h3>
 
             <p className="place-card-info place-card-distance">
               Distância: {place.distanceKm?.toFixed(2)} km
