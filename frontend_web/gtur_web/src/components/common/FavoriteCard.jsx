@@ -2,6 +2,7 @@ import React from "react";
 import { Heart, ArrowRight, MapPin, Navigation } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useFavorites } from "../../hooks/useFavorites";
+import { getImageUrl } from '../../utils/imageUrl';
 import "./FavoriteCard.css";
 
 export default function FavoriteCard({ lugar }) {
@@ -10,13 +11,13 @@ export default function FavoriteCard({ lugar }) {
 
   const favorite = isFavorite(lugar);
   const imageSrc =
-    lugar.imagem ||
-    lugar.fotos?.[0] ||
-    lugar.imagens?.[0] ||
-    "/placeholder-image.jpg";
+  lugar.imagem ||
+  (lugar.fotos?.[0]
+    ? getImageUrl(lugar.fotos[0])
+    : "/placeholder-image.jpg");
 
   const handleCardClick = () => {
-    navigate(`/detalhes/${lugar._id}`);
+    navigate(`/detalhes/${lugar.id}`);
   };
 
   const handleFavoriteClick = (e) => {
@@ -27,7 +28,7 @@ export default function FavoriteCard({ lugar }) {
   return (
     <div className="place-card" onClick={handleCardClick}>
       <div className="place-image-wrapper">
-        <img src={imageSrc} alt={lugar.nome_local || lugar.nome} className="place-image" />
+        <img src={imageSrc} alt={lugar.nome} className="place-image" />
 
         <div className="image-overlay"></div>
 
@@ -49,7 +50,7 @@ export default function FavoriteCard({ lugar }) {
       </div>
 
       <div className="place-content">
-        <h3 className="place-title">{lugar.nome_local || lugar.nome}</h3>
+        <h3 className="place-title">{lugar.nome}</h3>
 
       </div>
     </div>

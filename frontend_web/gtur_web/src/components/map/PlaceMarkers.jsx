@@ -10,12 +10,15 @@ const PlaceMarkers = ({ places }) => {
   return (
     <>
       {places.map((place) => {
-        const [lng, lat] = place.localizacao.coordinates;
+        const lat = place.latitude;
+        const lng = place.longitude;
+
+        if (!lat || !lng) return null;
 
         return (
           <Marker key={place._id} position={[lat, lng]} icon={placeIcon}>
             <Popup>
-              <strong>{place.nome_local}</strong>
+              <strong>{place.nome}</strong>
               <br />
               {place.distanceKm
                 ? `${place.distanceKm.toFixed(2)} km`

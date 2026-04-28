@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import DestinationCard from './DestinosCard';
+import TourCard from './TourCard';
+import { getImageUrl } from '../../utils/imageUrl';
 import './Carousel.css';
 
-const Carousel = ({ items, onItemClick }) => {
+const Carousel = ({ items, onItemClick, cardType = 'destination' }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const getItemsPerPage = () => {
@@ -36,9 +38,13 @@ const Carousel = ({ items, onItemClick }) => {
     );
   };
 
+  const placeholder = cardType === 'destination' ? '/placeholder-image.jpg' : '/placeholder-tour.jpg';
+
   const itemsWithImages = items.map(item => ({
     ...item,
-    imagem: item.fotos?.[0] || item.imagem || '/placeholder-image.jpg'
+    imagem: item.fotos?.[0]
+    ? getImageUrl(item.fotos[0])
+    : (item.imagem || placeholder),
   }));
 
   const visibleItems = itemsWithImages.slice(currentIndex, currentIndex + itemsPerPage);
@@ -48,16 +54,30 @@ const Carousel = ({ items, onItemClick }) => {
     displayItems.push(itemsWithImages[displayItems.length % itemsWithImages.length]);
   }
 
+  const renderCard = (item, index) => {
+    if (cardType === 'tour') {
+      return (
+        <TourCard 
+          key={`${item.id || item.id}-${index}`} 
+          tour={item}
+          onClick={onItemClick} 
+        />
+      );
+    }
+    
+    return (
+      <DestinationCard 
+        key={`${item.id || item.id}-${index}`} 
+        destino={item}
+        onClick={onItemClick} 
+      />
+    );
+  };
+
   return (
     <div className="carousel-container">
       <div className="carousel-grid">
-        {displayItems.map((item, index) => (
-          <DestinationCard 
-            key={`${item._id || item.id}-${index}`} 
-            destino={item} 
-            onClick={onItemClick} 
-          />
-        ))}
+        {displayItems.map((item, index) => renderCard(item, index))}
       </div>
 
       {items.length > itemsPerPage && (

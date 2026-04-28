@@ -22,7 +22,7 @@ const WeatherTideWidget = () => {
         setWeatherData(weather.current);
 
         const tideResponse = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/tide?lat=-9.6658&lon=-35.7353&estado=al`
+          `${import.meta.env.VITE_API_URL}/api/mare/?lat=-9.6658&lon=-35.7353&estado=al`
         )
 
         const tide = await tideResponse.json();
