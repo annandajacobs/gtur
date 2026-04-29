@@ -1,0 +1,9 @@
+
+User-agent: *
+Allow: /
+
+# Protege a área administrativa (RNF09/RNF10)
+Disallow: /admin
+
+# Indica o caminho do seu mapa do site (ajuste quando tiver o domínio real)
+Sitemap: https://gtur.com.br/sitemap.xml

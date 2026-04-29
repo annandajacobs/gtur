@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Cloud, Droplets, Wind, Waves, TrendingUp, TrendingDown, Loader2, Thermometer, X } from 'lucide-react';
 import './WeatherTideWidget.css';
+import { api } from '../../services/api';
 
 const WeatherTideWidget = () => {
   const [weatherData, setWeatherData] = useState(null);
@@ -21,11 +22,9 @@ const WeatherTideWidget = () => {
         const weather = await weatherResponse.json();
         setWeatherData(weather.current);
 
-        const tideResponse = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/mare/?lat=-9.6658&lon=-35.7353&estado=al`
-        )
-
-        const tide = await tideResponse.json();
+        const tideResponse = await api.get('/api/mare/?lat=-9.6658&lon=-35.7353&estado=al');
+        
+        const tide = tideResponse.data;
         const hours = tide.data?.[0]?.months?.[0]?.days?.[0]?.hours || [];
         setTideData(hours);
 

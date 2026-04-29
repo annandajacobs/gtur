@@ -1,13 +1,11 @@
-import axios from "axios";
-
-const API_URL = `${import.meta.env.VITE_API_URL}/api/favoritos`;
+import { api } from "../services/api.js";
 
 const getToken = () => localStorage.getItem("token");
 
 export const getFavoritos = async () => {
   try {
     const token = getToken();
-    const response = await axios.get(API_URL, {
+    const response = await api.get("/api/favoritos/", {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
@@ -20,8 +18,8 @@ export const getFavoritos = async () => {
 export const addFavorito = async (lugarId) => {
   try {
     const token = getToken();
-    const response = await axios.post(
-      `${API_URL}/add/`,
+    const response = await api.post(
+      "/api/favoritos/add/",
       { lugarId },
       { headers: { Authorization: `Bearer ${token}` } }
     );
@@ -35,13 +33,10 @@ export const addFavorito = async (lugarId) => {
 export const removeFavorito = async (lugarId) => {
   try {
     const token = getToken();
-    const response = await axios.delete(
-      `${API_URL}/remove/`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-        data: { lugarId },
-      }
-    );
+    const response = await api.delete("/api/favoritos/remove/", {
+      headers: { Authorization: `Bearer ${token}` },
+      data: { lugarId },
+    });
     return response.data;
   } catch (error) {
     console.error("Erro ao remover favorito:", error);

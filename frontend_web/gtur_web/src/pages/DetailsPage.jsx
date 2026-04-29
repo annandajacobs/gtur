@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet"; 
 import { getLocalById } from "../services/locais.service";
 import { Heart, ArrowLeft, MapPin, Clock, Phone, ChevronRight, ChevronLeft } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
@@ -89,6 +90,14 @@ const DetailsPage = () => {
 
   return (
     <div className="details-page">
+
+      <Helmet>
+        <title>{`${local.nome} | Gtur - Explore Alagoas`}</title>
+        <meta name="description" content={local.descricao?.substring(0, 160)} />
+        <meta property="og:title" content={`${local.nome} - Gtur`} />
+        <meta property="og:description" content="Confira detalhes, localização e fotos deste destino incrível em Alagoas." />
+        <meta property="og:image" content={allPhotos[0]} />
+      </Helmet>
 
       <div className="hero-image-container">
         <img
