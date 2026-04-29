@@ -1,0 +1,87 @@
+.testimonials-section {
+  padding: 4rem 1.5rem;
+  background-color: #f8fafc;
+}
+
+/* Criamos um contêiner interno para centralizar o bloco inteiro na tela */
+.testimonials-container {
+  max-width: 1200px; /* Mesma largura máxima usada no carrossel de passeios */
+  margin: 0 auto;    /* Centraliza o bloco na tela */
+}
+
+.testimonials-header {
+  /* REMOVIDO: align-items: center; text-align: center; */
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: #1e293b;
+  font-weight: 800;
+  /* Garante que o título fique à esquerda dentro do contêiner */
+  text-align: left; 
+  margin: 0;
+}
+
+.section-subtitle {
+  color: #64748b;
+  margin-top: 0.5rem;
+  text-align: left; /* Subtítulo também à esquerda */
+}
+
+.testimonials-grid {
+  display: grid;
+  /* Ajuste leve para garantir que a grid não quebre a margem */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+/* ... restante das classes .testimonial-card, etc., permanecem iguais ... */
+.testimonial-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+.quote-icon {
+  color: #06b6d4;
+  opacity: 0.2;
+  margin-bottom: 1rem;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: #475569;
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-name {
+  display: block;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 2px;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
