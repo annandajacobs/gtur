@@ -3,6 +3,7 @@ from .categoria import Categoria
 from .lugar import Lugar
 from .passeio import Passeio, Foto, Promocao, PromocaoPasseio
 from .favorito import FavoritoLugar, FavoritoPasseio, Avaliacao
+from .avaliacao_passeio import AvaliacaoPasseio
 
 __all__ = [
     'Usuario',
@@ -16,4 +17,5 @@ __all__ = [
     'FavoritoLugar',
     'FavoritoPasseio',
     'Avaliacao',
+    'AvaliacaoPasseio'
 ]

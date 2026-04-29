@@ -38,4 +38,7 @@ urlpatterns = [
 
     # Tábua de maré
     path('mare/', views.get_tide_info, name='mare'),
+
+    # Avaliações dos passeios da empresa
+    path('avaliacoes-passeio/', views.get_avaliacoes_passeios, name='avaliacoes_passeios'),
 ]
