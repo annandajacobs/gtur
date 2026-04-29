@@ -1,13 +1,15 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
 import { getCategorias, getLugaresByCategoria, getPasseiosByCategory } from "../services/destination.service";
 import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTideWid";
-import SobreNos from "../components/features/SobreNos/SobreNos";
+import SobreNos from "../components/features/AboutUs/SobreNos";
 import { Compass, Loader2, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
 import { useNavigate } from "react-router-dom";
+import Testimonials from '../components/features/Testimonials/Testimonials';
 
 function HomePage() {
   const navigate = useNavigate();
@@ -74,6 +76,12 @@ function HomePage() {
 
   return (
     <div className="home-page">
+      
+      <Helmet>
+        <title>Gtur | Melhores Passeios em Maceió e Alagoas</title>
+        <meta name="description" content="Descubra Maceió com a Gtur. Passeios culturais, praias e experiências inesquecíveis em Alagoas." />
+      </Helmet>
+
       <section className="hero-section">
         <div className="hero-content">
           <h1 className="hero-title">
@@ -129,6 +137,8 @@ function HomePage() {
           </a>
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="dicas-section">
         <div className="dicas-container">
