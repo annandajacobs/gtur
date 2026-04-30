@@ -405,6 +405,18 @@
   gap: 0.75rem;
   max-height: 500px;
   overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  padding-right: 5px;
+}
+
+.tide-list-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tide-list-modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
 }
 
 .tide-item-modal {
@@ -416,6 +428,8 @@
   border-radius: 1rem;
   padding: 1rem 1.25rem;
   transition: all 0.3s;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .tide-item-modal:hover {
