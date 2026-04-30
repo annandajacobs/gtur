@@ -74,7 +74,7 @@ const LoginPage = () => {
 
         <div className="login-form-container">
           <div className="login-form-wrapper">
-            <h2 className="form-title">Entrar</h2>
+            <h2 className="form-title">Login</h2>
             <p className="form-subtitle">Entre com suas credenciais</p>
 
             {error && (

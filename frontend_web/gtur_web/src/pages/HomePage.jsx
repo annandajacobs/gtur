@@ -75,8 +75,8 @@ function HomePage() {
   );
 
   return (
-    <div className="home-page">
-      
+    <div id="inicio" className="home-page">
+
       <Helmet>
         <title>Gtur | Melhores Passeios em Maceió e Alagoas</title>
         <meta name="description" content="Descubra Maceió com a Gtur. Passeios culturais, praias e experiências inesquecíveis em Alagoas." />
@@ -102,10 +102,10 @@ function HomePage() {
       {categoriaNossosPasseios && (
         <section className="nossos-passeios-section">
           <div className="nossos-passeios-container">
-            <h2 className="nossos-passeios-title">Nossos Passeios</h2>
+            <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
 
             {passeiosPorCategoria[categoriaNossosPasseios.id]?.length > 0 ? (
-              <Carousel 
+              <Carousel
                 items={passeiosPorCategoria[categoriaNossosPasseios.id].filter(Boolean)}
                 cardType="tour"
                 onItemClick={(passeio) => {
@@ -123,9 +123,11 @@ function HomePage() {
         </section>
       )}
 
-      <SobreNos />
+      <div id="sobre">
+        <SobreNos />
+      </div>
 
-      <section className="explore-section">
+      <section id="contato" className="explore-section">
         <div className="explore-content">
           <h2 className="explore-title">Explore Alagoas como nunca viu</h2>
           <p className="explore-subtitle">
@@ -142,7 +144,7 @@ function HomePage() {
 
       <section className="dicas-section">
         <div className="dicas-container">
-          <h2 className="dicas-title">Dicas de Viagem</h2>
+          <h2 id="destinos" className="dicas-title">Dicas de Viagem</h2>
           <p className="dicas-subtitle">
             Praias, cultura, lazer e muito mais — tudo o que você precisa saber antes e durante sua viagem.
           </p>
@@ -167,8 +169,8 @@ function HomePage() {
               </div>
 
               {temLugares ? (
-                <Carousel 
-                  items={lugares.filter(Boolean)} 
+                <Carousel
+                  items={lugares.filter(Boolean)}
                   cardType="destination"
                   onItemClick={(lugar) => {
                     navigate(`/detalhes/${lugar.id}`);

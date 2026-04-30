@@ -2,8 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import MapContainer from "../components/map/MapaContainer";
 import CategoryTabs from "../components/map/CategoryTabs";
-import PageTitle from "../components/common/PageTitle";
-import { Map } from "lucide-react";
+import { Map, Navigation, Clock, MapPin, ChevronRight } from "lucide-react";
 import { getAllPlaces } from "../services/place.service";
 import { calcularDistanciaKm, calcularTempo } from "../services/distance.service";
 import "leaflet/dist/leaflet.css";
@@ -14,6 +13,7 @@ const MapPage = () => {
   const [category, setCategory] = useState("praia");
   const [userLocation, setUserLocation] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedPlace, setSelectedPlace] = useState(null);
 
   const categoryMap = {
     praia: "Praias",
@@ -84,46 +84,106 @@ const MapPage = () => {
 
   const handleCategoryChange = (cat) => {
     setCategory(cat);
+    setSelectedPlace(null);
+  };
+
+  const handlePlaceClick = (place) => {
+    setSelectedPlace(selectedPlace?.id === place.id ? null : place);
+  };
+
+  const openInMaps = (place) => {
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`;
+    window.open(url, "_blank");
   };
 
   return (
     <>
-    <Helmet>
+      <Helmet>
         <title>Mapa Interativo | Gtur - Explore Alagoas</title>
         <meta name="description" content="Encontre praias, museus e pontos turísticos em Alagoas através do nosso mapa com geolocalização em tempo real." />
         <meta property="og:title" content="Mapa Interativo Gtur" />
         <meta property="og:description" content="Veja a distância e o tempo de chegada aos melhores destinos de Maceió." />
-    </Helmet>
-    
-    <PageTitle title="Mapa" icon={Map} />
-    
-    <div className="map-page">
-
-      <CategoryTabs selected={category} onSelect={handleCategoryChange} />
-
-      <MapContainer
-        places={filteredPlaces}
-        userLocation={userLocation}
-        loading={loading}
-      />
-
-      <div className="places-list">
-        {filteredPlaces.map((place) => (
-          <div key={place.id} className="place-card">
-            <h3 className="place-card-title">{place.nome}</h3>
-
-            <p className="place-card-info place-card-distance">
-              Distância: {place.distanceKm?.toFixed(2)} km
-            </p>
-
-            <p className="place-card-info place-card-time">
-              Tempo estimado de carro: {place.tempoMin} min
-            </p>
+      </Helmet>
+      
+      {/* <PageTitle title="Mapa" icon={Map} /> */}
+      
+      <div className="map-page">
+        <div className="map-header">
+          <div className="map-header-info">
+            <span className="places-count">{filteredPlaces.length} lugares</span>
+            {userLocation && (
+              <span className="location-status">
+                <span className="location-dot"></span>
+                Localização ativa
+              </span>
+            )}
           </div>
-        ))}
+        </div>
+
+        <CategoryTabs selected={category} onSelect={handleCategoryChange} />
+
+        <div className="map-wrapper">
+          <MapContainer
+            places={filteredPlaces}
+            userLocation={userLocation}
+            loading={loading}
+          />
+        </div>
+
+        <div className="places-section">
+          <h2 className="places-section-title">Lugares Próximos</h2>
+          
+          <div className="places-list">
+            {filteredPlaces.map((place, index) => (
+              <div 
+                key={place.id} 
+                className={`place-card ${selectedPlace?.id === place.id ? 'place-card-selected' : ''}`}
+                onClick={() => handlePlaceClick(place)}
+                style={{ animationDelay: `${index * 0.05}s` }}
+              >
+                <div className="place-card-header">
+                  <div className="place-card-icon">
+                    <MapPin size={18} />
+                  </div>
+                  <div className="place-card-content">
+                    <h3 className="place-card-title">{place.nome}</h3>
+                    <div className="place-card-meta">
+                      <span className="place-card-distance">
+                        <Navigation size={14} />
+                        {place.distanceKm?.toFixed(1)} km
+                      </span>
+                      <span className="place-card-time">
+                        <Clock size={14} />
+                        {place.tempoMin} min
+                      </span>
+                    </div>
+                  </div>
+                  <ChevronRight 
+                    size={20} 
+                    className={`place-card-arrow ${selectedPlace?.id === place.id ? 'rotated' : ''}`} 
+                  />
+                </div>
+                
+                {selectedPlace?.id === place.id && (
+                  <div className="place-card-actions">
+                    <button 
+                      className="btn-route"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openInMaps(place);
+                      }}
+                    >
+                      <Navigation size={16} />
+                      Abrir rota no Maps
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
-  </>
+    </>
   );
 };
 
