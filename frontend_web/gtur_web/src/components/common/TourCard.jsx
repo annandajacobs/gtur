@@ -2,7 +2,6 @@ import React, { useContext } from 'react';
 import { Heart, ArrowRight, Calendar, Clock, MapPin } from 'lucide-react';
 import AppContext from '../../context/AppContext';
 import { useNavigate } from 'react-router-dom';
-import { getImageUrl } from '../../utils/imageUrl';
 import './TourCard.css';
 
 export default function TourCard({ tour, onClick }) {
@@ -47,9 +46,7 @@ export default function TourCard({ tour, onClick }) {
       <div className="tour-image-wrapper">
         <img
           src={
-            tour.fotos?.[0]
-              ? getImageUrl(tour.fotos[0])
-              : '/placeholder-tour.jpg'
+            tour.fotos?.[0]?.imagem || '/placeholder-tour.jpg'
           }
           alt={tour.nome}
           className="tour-image"
