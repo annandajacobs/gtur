@@ -1,13 +1,14 @@
 import { MapPin, Phone, Mail, Instagram, Facebook, Youtube, Compass, ChevronRight } from "lucide-react";
 import "./Footer.css";
+import { Link } from "react-router-dom";
 
 const links = {
   navegacao: [
-    { label: "Início", href: "/" },
-    { label: "Nossos Passeios", href: "/passeios" },
-    { label: "Destinos", href: "/destinos" },
-    { label: "Sobre Nós", href: "#sobre" },
-    { label: "Contato", href: "#contato" },
+    { label: "Início", href: "#inicio", tipo: "ancora" },
+    { label: "Nossos Passeios", href: "#passeios", tipo: "ancora" },
+    { label: "Destinos", href: "#destinos", tipo: "ancora" },
+    { label: "Sobre Nós", href: "#sobre", tipo: "ancora" },
+    { label: "Contato", href: "#contato", tipo: "ancora" },
   ],
   contato: [
     { icon: MapPin, texto: "Maceió, Alagoas — Brasil" },
@@ -46,12 +47,19 @@ export default function Footer() {
         <div className="footer-col">
           <h4 className="footer-col-title">Navegação</h4>
           <ul className="footer-nav-list">
-            {links.navegacao.map(({ label, href }) => (
+            {links.navegacao.map(({ label, href, tipo }) => (
               <li key={label}>
-                <a href={href} className="footer-nav-link">
-                  <ChevronRight size={14} strokeWidth={2} />
-                  {label}
-                </a>
+                {tipo === "rota" ? (
+                  <Link to={href} className="footer-nav-link">
+                    <ChevronRight size={14} strokeWidth={2} />
+                    {label}
+                  </Link>
+                ) : (
+                  <a href={href} className="footer-nav-link">
+                    <ChevronRight size={14} strokeWidth={2} />
+                    {label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
