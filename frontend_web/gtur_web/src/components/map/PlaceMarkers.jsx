@@ -16,7 +16,7 @@ const PlaceMarkers = ({ places }) => {
         if (!lat || !lng) return null;
 
         return (
-          <Marker key={place._id} position={[lat, lng]} icon={placeIcon}>
+          <Marker key={place.id} position={[lat, lng]} icon={placeIcon}>
             <Popup>
               <strong>{place.nome}</strong>
               <br />

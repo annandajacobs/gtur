@@ -18,7 +18,7 @@ export default function TourCard({ tour, onClick }) {
     if (onClick) {
       onClick(tour);
     } else {
-      navigate(`/passeios/${tour._id}`);
+      navigate(`/passeios/${tour.id}`);
     }
   };
 

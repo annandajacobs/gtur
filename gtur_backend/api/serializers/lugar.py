@@ -11,10 +11,12 @@ class FotoSerializer(serializers.ModelSerializer):
         fields = ['id', 'imagem']
 
     def get_imagem(self, obj):
-        if obj.imagem:
-            request = self.context.get('request')
-            return request.build_absolute_uri(obj.imagem.url)
-        return None
+        if not obj.imagem:
+            return None
+        request = self.context.get('request')
+        if request is None:
+            return obj.imagem.url
+        return request.build_absolute_uri(obj.imagem.url)
 
 
 class LugarSerializer(serializers.ModelSerializer):

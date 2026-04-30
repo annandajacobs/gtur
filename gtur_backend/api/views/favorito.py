@@ -26,7 +26,9 @@ def get_favoritos(request):
         nome_cat = fav.lugar.categoria.nome
         if nome_cat not in resultado:
             resultado[nome_cat] = []
-        resultado[nome_cat].append(LugarSerializer(fav.lugar).data)
+        resultado[nome_cat].append(
+            LugarSerializer(fav.lugar, context={'request': request}).data
+        )
 
     return Response({'categorias': resultado})
 
@@ -46,7 +48,7 @@ def get_favoritos(request):
 def add_favorito(request):
     print("USER:", request.user)
     
-    lugar_id = request.data.get('lugarId')
+    lugar_id = request.data.get('lugar_id')
     if not lugar_id:
         return Response({'error': 'lugarId é obrigatório'}, status=400)
 
@@ -74,7 +76,7 @@ def add_favorito(request):
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def remove_favorito(request):
-    lugar_id = request.data.get('lugarId')
+    lugar_id = request.data.get('lugar_id')
     try:
         fav = FavoritoLugar.objects.get(usuario=request.user, lugar_id=lugar_id)
         fav.delete()

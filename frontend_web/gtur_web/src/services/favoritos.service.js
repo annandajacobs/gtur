@@ -20,7 +20,7 @@ export const addFavorito = async (lugarId) => {
     const token = getToken();
     const response = await api.post(
       "/api/favoritos/add/",
-      { lugarId },
+      { lugar_id: lugarId },
       { headers: { Authorization: `Bearer ${token}` } }
     );
     return response.data;
@@ -35,7 +35,7 @@ export const removeFavorito = async (lugarId) => {
     const token = getToken();
     const response = await api.delete("/api/favoritos/remove/", {
       headers: { Authorization: `Bearer ${token}` },
-      data: { lugarId },
+      data: { lugar_id: lugarId }
     });
     return response.data;
   } catch (error) {
