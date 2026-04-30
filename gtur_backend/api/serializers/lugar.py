@@ -4,9 +4,17 @@ from .categoria import CategoriaSerializer
 
 
 class FotoSerializer(serializers.ModelSerializer):
+    imagem = serializers.SerializerMethodField()
+
     class Meta:
         model = Foto
-        fields = ['id', 'caminho']
+        fields = ['id', 'imagem']
+
+    def get_imagem(self, obj):
+        if obj.imagem:
+            request = self.context.get('request')
+            return request.build_absolute_uri(obj.imagem.url)
+        return None
 
 
 class LugarSerializer(serializers.ModelSerializer):

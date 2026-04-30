@@ -19,7 +19,7 @@ class UsuarioCriarSerializer(serializers.ModelSerializer):
         return Usuario.objects.create_user(
             email=validated_data['email'],
             nome=validated_data['nome'],
-            senha=validated_data['senha']
+            password=validated_data['senha']
         )
 
 
