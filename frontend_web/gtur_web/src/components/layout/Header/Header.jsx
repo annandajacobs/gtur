@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 import React from 'react';
-import logo from '../../../images/gtur.webp';
+import logo from '../../../images/logo-nova-maior.webp';
 import { Home, MapPin, Heart, User, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../../hooks/useApp';
