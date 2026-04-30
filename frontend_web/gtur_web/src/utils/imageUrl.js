@@ -12,7 +12,7 @@ export function getImageUrl(foto) {
   if (!foto) return "/placeholder-image.jpg";
 
   // Extrai o caminho — objeto {id, caminho} ou string direta
-  const path = typeof foto === "string" ? foto : foto.caminho;
+  const path = typeof foto === "string" ? foto : (foto.caminho || foto.imagem);
 
   if (!path) return "/placeholder-image.jpg";
 
