@@ -3,6 +3,7 @@ media/
 **/migrations/*
 !**/migrations/__init__.py
 node_modules/
+theme/static/css/dist/
 
 .venv
 .env
