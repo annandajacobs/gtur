@@ -1,0 +1,45 @@
+{% load i18n %}
+
+<footer class="bg-neutral text-neutral-content pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+
+        <div class="footer mb-12">
+            <aside class="max-w-xs flex flex-col items-start gap-4">
+
+                <a href="#" class="inline-block transition-transform duration-200 hover:scale-105 active:scale-95">
+                    {% include "core/landing/components/svg/gtur_logo.html" %}
+                </a>
+
+                <p class="text-neutral-content/70 leading-relaxed">
+                    {% trans 'A sua agência especializada nas belezas de Alagoas.' %}
+                </p>
+            </aside>
+
+            <nav>
+                <h6 class="footer-title text-white">{% trans 'Institucional' %}</h6>
+                <a href="#" class="link link-hover text-neutral-content/70">{% trans 'Sobre nós' %}</a>
+                <a href="#" class="link link-hover text-neutral-content/70">{% trans 'Contato' %}</a>
+                <a href="#" class="link link-hover text-neutral-content/70">{% trans 'Trabalhe conosco' %}</a>
+            </nav>
+
+            <nav>
+                <h6 class="footer-title text-white">{% trans 'Legal' %}</h6>
+                <a href="#" class="link link-hover text-neutral-content/70">{% trans 'Termos de uso' %}</a>
+                <a href="#" class="link link-hover text-neutral-content/70">{% trans 'Política de privacidade' %}</a>
+            </nav>
+        </div>
+
+        <div class="border-t border-neutral-content/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-neutral-content/50">
+            <p>{% trans '© 2026 Gtur Alagoas. Todos os direitos reservados.' %}</p>
+
+            <div class="flex gap-4 mt-4 md:mt-0 text-white">
+                <a href="https://instagram.com/seuusuario"
+                   target="_blank"
+                   rel="noopener"
+                   class="hover:text-pink-500 transition-colors">
+                    {% include "core/landing/components/svg/instagram_logo.html" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

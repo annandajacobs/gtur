@@ -1,0 +1,21 @@
+{% load i18n %}
+
+<div class="card bg-base-100 shadow-xl image-full group cursor-pointer overflow-hidden rounded-3xl h-[450px]">
+    <figure>
+        <img
+            src="{{ imagem }}"
+            alt="{{ titulo }}"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+    </figure>
+
+    <div class="card-body justify-end p-6 bg-gradient-to-t from-cyan-950 via-cyan-900/40 to-transparent">
+        <h3 class="card-title text-white font-heading text-3xl leading-tight">
+            {% trans titulo %}
+        </h3>
+
+        <p class="text-white/70 text-sm flex-grow-0 mb-4">
+            {% trans descricao %}
+        </p>
+    </div>
+</div>

@@ -1,0 +1,198 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-01 21:54-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\templates\core\landing.html:12
+msgid "Gtur | Agência de Turismo"
+msgstr "Gtur | Travel Agency"
+
+#: .\templates\core\landing.html:55
+msgid "Destinos"
+msgstr "Destinations"
+
+#: .\templates\core\landing.html:56
+msgid "Experiências"
+msgstr "Experiences"
+
+#: .\templates\core\landing.html:57
+msgid "Translados"
+msgstr "Transfers"
+
+#: .\templates\core\landing.html:111
+msgid "Fale Conosco"
+msgstr "Contact Us"
+
+#: .\templates\core\landing.html:127
+msgid "Descubra o Paraíso em Alagoas"
+msgstr "Discover Paradise in Alagoas"
+
+#: .\templates\core\landing.html:130
+msgid ""
+"Experiências exclusivas, translados confortáveis e memórias inesquecíveis "
+"nas praias mais belas do Nordeste."
+msgstr ""
+"Exclusive experiences, comfortable transfers, and unforgettable memories "
+"on the most beautiful beaches of the Northeast."
+
+#: .\templates\core\landing.html:133
+msgid "Planeje sua viagem"
+msgstr "Plan your trip"
+
+#: .\templates\core\landing.html:144
+msgid "Destinos Imperdíveis"
+msgstr "Must-See Destinations"
+
+#: .\templates\core\landing.html:147
+msgid "Selecione o seu próximo cenário de descanso. Nós cuidamos do resto."
+msgstr "Choose your next relaxation destination. We take care of the rest."
+
+#: .\templates\core\landing.html:165
+msgid "Piscinas Naturais"
+msgstr "Natural Pools"
+
+#: .\templates\core\landing.html:183
+msgid "Falésias e Coqueirais"
+msgstr "Cliffs and Coconut Groves"
+
+#: .\templates\core\landing.html:202
+msgid "Rota Ecológica"
+msgstr "Ecological Route"
+
+#: .\templates\core\landing.html:220
+msgid "Capital das Águas"
+msgstr "Water Capital"
+
+#: .\templates\core\landing.html:235
+msgid "Sua viagem, sem preocupações"
+msgstr "Your trip, worry-free"
+
+#: .\templates\core\landing.html:236
+msgid ""
+"Planejamos cada detalhe com antecedência para que sua única preocupação seja "
+"aproveitar as belezas de Alagoas."
+msgstr ""
+"We plan every detail in advance so your only concern is enjoying the "
+"beauty of Alagoas."
+
+#: .\templates\core\landing.html:248
+msgid "Passeios e Atividades"
+msgstr "Tours and Activities"
+
+#: .\templates\core\landing.html:249
+msgid ""
+"Passeios exclusivos de barco, aventuras em catamarãs, tours históricos "
+"fascinantes e mergulhos inesquecíveis nas águas cristalinas da região."
+msgstr ""
+"Exclusive boat tours, catamaran adventures, fascinating historical tours, "
+"and unforgettable dives in the region's crystal-clear waters."
+
+#: .\templates\core\landing.html:261
+msgid "Hospedagem Premium"
+msgstr "Premium Accommodation"
+
+#: .\templates\core\landing.html:262
+msgid ""
+"Parcerias com os melhores hotéis, pousadas e resorts luxuosos, garantindo "
+"conforto para todos os perfis e orçamentos."
+msgstr ""
+"Partnerships with the best hotels, inns, and luxury resorts, ensuring "
+"comfort for all profiles and budgets."
+
+#: .\templates\core\landing.html:274
+msgid "Suporte Total"
+msgstr "Full Support"
+
+#: .\templates\core\landing.html:275
+msgid ""
+"Orientação completa sobre taxas ambientais, roteiros seguros e "
+"acompanhamento por guias locais, assegurando uma viagem sem imprevistos"
+msgstr ""
+"Complete guidance on environmental fees, safe itineraries, and support "
+"from local guides, ensuring a smooth and worry-free trip."
+
+#: .\templates\core\landing.html:289
+msgid "Exclusividade"
+msgstr "Exclusivity"
+
+#: .\templates\core\landing.html:291
+msgid "Translado Executivo de Aeroporto"
+msgstr "Executive Airport Transfer"
+
+#: .\templates\core\landing.html:293
+msgid ""
+"Chegue a Maceió e não se preocupe com mais nada. Nossa frota garante que sua "
+"experiência comece de forma impecável desde o desembarque."
+msgstr ""
+"Arrive in Maceió and don’t worry about anything else. Our fleet ensures "
+"your experience starts flawlessly from the moment you land."
+
+#: .\templates\core\landing.html:302
+msgid "Recepção personalizada no desembarque"
+msgstr "Personalized arrival reception"
+
+#: .\templates\core\landing.html:309
+msgid "Veículos novos e climatizados"
+msgstr "New and air-conditioned vehicles"
+
+#: .\templates\core\landing.html:316
+msgid "Motoristas experientes e conhecedores da região"
+msgstr "Experienced drivers with local knowledge"
+
+#: .\templates\core\landing.html:322
+msgid "Agendar meu translado"
+msgstr "Schedule my transfer"
+
+#: .\templates\core\landing.html:335
+msgid "Translado Premium"
+msgstr "Premium Transfer"
+
+#: .\templates\core\landing.html:355
+msgid "A sua agência especializada nas belezas de Alagoas."
+msgstr "Your agency specialized in the beauty of Alagoas."
+
+#: .\templates\core\landing.html:360
+msgid "Institucional"
+msgstr "Institutional"
+
+#: .\templates\core\landing.html:361
+msgid "Sobre nós"
+msgstr "About us"
+
+#: .\templates\core\landing.html:362
+msgid "Contato"
+msgstr "Contact"
+
+#: .\templates\core\landing.html:363
+msgid "Trabalhe conosco"
+msgstr "Work with us"
+
+#: .\templates\core\landing.html:366
+msgid "Legal"
+msgstr "Legal"
+
+#: .\templates\core\landing.html:367
+msgid "Termos de uso"
+msgstr "Terms of Use"
+
+#: .\templates\core\landing.html:368
+msgid "Política de privacidade"
+msgstr "Privacy Policy"
+
+#: .\templates\core\landing.html:373
+msgid "© 2026 Gtur Alagoas. Todos os direitos reservados."
+msgstr "© 2026 Gtur Alagoas. All rights reserved."

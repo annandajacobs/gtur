@@ -1,0 +1,25 @@
+{% load i18n %}
+
+<section class="hero min-h-[75vh] relative"
+    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNzXLt6Zk36DmAyYEVaLH6mcM6dTYEm-VZHcA9D2csVtb5x79QSBF2E8yEsuUEe5TKIg5f_csPOYzi2m8Aa_chQhWwpfXRojlyXyj4IYrNVdjdKeogkKR4ewEo4finJQ2p2mamqEGRLx27R_Ok-AD50CDic1Xis1K97gvyzfYQuhPpfyGXOqf3tgksfbthOHGy6X3XLZyPsPl89MnTXx1nhFUth8Miwb3fyg8M9ojWdwqf45J5CEQL8eJDU4Wqb-Jpmf85x_m8YBw');">
+
+    <div class="hero-overlay bg-gradient-to-r from-cyan-950/90 via-cyan-900/60 to-transparent"></div>
+
+    <div class="hero-content text-neutral-content text-left w-full max-w-7xl px-4 md:px-8 justify-start">
+        <div class="max-w-2xl mt-12">
+
+            <h1 class="mb-6 text-5xl md:text-7xl font-extrabold font-heading text-white leading-tight">
+                {% trans 'Descubra o Paraíso em Alagoas' %}
+            </h1>
+
+            <p class="mb-10 text-lg md:text-xl text-white/80 font-light max-w-lg">
+                {% trans 'Experiências exclusivas, translados confortáveis e memórias inesquecíveis nas praias mais belas do Nordeste.' %}
+            </p>
+
+            <a href="{% url 'login' %}"
+               class="bg-red-500 hover:bg-red-800 text-white px-8 py-3 rounded-full shadow-lg shadow-red-500/30 inline-block text-center">
+                {% trans 'Planeje sua viagem' %}
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,26 @@
+{% load i18n %}
+
+<section id="experiencias" class="py-24 bg-base-200">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-4xl font-bold text-base-content mb-4 font-heading">
+                {% trans 'Sua viagem, sem preocupações' %}
+            </h2>
+
+            <p class="text-lg text-base-content/60">
+                {% trans 'Planejamos cada detalhe com antecedência para que sua única preocupação seja aproveitar as belezas de Alagoas.' %}
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            {% include "core/landing/components/info_card.html" with icone="sailing" titulo="Passeios e Atividades" texto="Passeios exclusivos de barco, aventuras em catamarãs, tours históricos fascinantes e mergulhos inesquecíveis nas águas cristalinas da região." %}
+
+            {% include "core/landing/components/info_card.html" with icone="hotel" titulo="Hospedagem Premium" texto="Parcerias com os melhores hotéis, pousadas e resorts luxuosos, garantindo conforto para todos os perfis e orçamentos." %}
+
+            {% include "core/landing/components/info_card.html" with icone="verified_user" titulo="Suporte Total" texto="Orientação completa sobre taxas ambientais, roteiros seguros e acompanhamento por guias locais, assegurando uma viagem sem imprevistos" %}
+
+        </div>
+    </div>
+</section>

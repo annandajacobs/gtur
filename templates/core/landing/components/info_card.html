@@ -1,0 +1,17 @@
+{% load i18n %}
+
+<div class="card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 border border-base-100 hover:border-warning/30">
+    <div class="card-body items-center text-center">
+        <div class="w-16 h-16 bg-warning/10 text-warning rounded-full flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-3xl">{{ icone }}</span>
+        </div>
+
+        <h3 class="card-title font-heading text-xl mb-2">
+            {% trans titulo %}
+        </h3>
+
+        <p class="text-base-content/70">
+            {% trans texto %}
+        </p>
+    </div>
+</div>

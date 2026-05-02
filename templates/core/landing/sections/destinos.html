@@ -1,0 +1,28 @@
+{% load i18n %}
+
+<section id="destinos" class="py-24 bg-base-100">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-base-content mb-4 font-heading">
+                {% trans 'Destinos Imperdíveis' %}
+            </h2>
+
+            <p class="text-lg text-base-content/60">
+                {% trans 'Selecione o seu próximo cenário de descanso. Nós cuidamos do resto.' %}
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            {% include "core/landing/components/destination_card.html" with titulo="Maragogi" descricao="Piscinas Naturais" imagem="https://lh3.googleusercontent.com/aida-public/AB6AXuC6-Yq-7HQgl1sv3apU3uui_q7tkotkgqp9rJEeSdI0VH1NLWS73iX6duKnJMfIkKwWCFa1UhEReF1tqksITrKCZQ6V1i_CMV7vzAAtpHQFYOKl7LWJVr-9jXaTewMA7AA5U1SkNCXDgYri9R13f_rBTlL02hd5lmikFqwKFiBncANhDMIGGWZbgZnX1ZVZ7ar9V_OoyVOYfxvOFmMd_Fl-FEK6oPCqheF75q5jMkXi9e70AeGizJ31TIrI7i_Qc1I-QDqqmyGn_q0" %}
+
+            {% include "core/landing/components/destination_card.html" with titulo="Praia do Gunga" descricao="Falésias e Coqueirais" imagem="https://lh3.googleusercontent.com/aida-public/AB6AXuB8v799yxC1YAf7G5PuNazW_ps2MYX01gCBXS1m4k5zJ80Xok6Gr5e1624tQEdfuLT6t5zxKVdQd3JIwsi_E1cXe2AJA9Rd7nPIajnu6It8zKVepby6z9uvE2AFwN2d_xYO6Vf0W-9xV9yZpoBM77NNMysK-KqsX_02NSogg0OAdEGi6jby2nL6LaDD7-3bEp6tTKNaYd6erAWzLLnFdsYoY1hbuFp-bCxkSUSAJlZEmjOfrJZjUZ1IBsR9LUKCFqEks01tbiOhEzk" %}
+
+            {% include "core/landing/components/destination_card.html" with titulo="S. Miguel dos Milagres" descricao="Rota Ecológica" imagem="https://lh3.googleusercontent.com/aida-public/AB6AXuA-Zt9uLtBjcuWamjryryAJIQmyGP7ATYfaNf8IJllY7SmmnLTC1ki-arezxe05IgLfdAu5UrgekY_G4wHrsBDQRBET_iZ8HNeEvIxg5tQOkPHWsaf8zWawnk2FdZA6-dHb6v0OIl-8JG3x6dvt29E98TnXMGL4YfAucmZd5Cv2FVwqRXGbee12YHFtyr6vGoQvS8HwYeJspX5JNuHo1n1V1dvdefC2oPrkh5LREUYg0Ix2OuIgKhiMawLxkkMZYeOCilHp_RhfbDI" %}
+
+            {% include "core/landing/components/destination_card.html" with titulo="Maceió" descricao="Capital das Águas" imagem="https://lh3.googleusercontent.com/aida-public/AB6AXuA6yEHV2uLpCbT-MFbVFpFDvX-1xa7JEAbBsEgoeQkMh2hjNBpDK3dBbrU3OrTgklXakk2Wg2nnH6sn2gU8B3nRBPNUAM_8N7TNRQ7anPtT1dJ07PS5r1u5a4l4iyvm2Vz6pEXYiAtOhwmCCQ5xQjLrV0BTwgieEEuOdUDNpDiVJ8Jw0Yj-KFIzQlVgnO3wAxu7NgurG8ygbhP2RfCGvVhtdtVYmZxIsgRqSnOt1QTYxk-V-opFsZaGPnRau_IM4WHoL6k2Ca68W2o" %}
+
+        </div>
+    </div>
+</section>

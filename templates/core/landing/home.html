@@ -1,0 +1,13 @@
+{% extends "core/landing/landing_base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% trans 'Gtur | Agência de Turismo' %}
+{% endblock %}
+
+{% block content %}
+    {% include "core/landing/sections/hero.html" %}
+    {% include "core/landing/sections/destinos.html" %}
+    {% include "core/landing/sections/experiencias.html" %}
+    {% include "core/landing/sections/translados.html" %}
+{% endblock %}
