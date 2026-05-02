@@ -1,13 +1,8 @@
-# Byte-compiled / cache
 __pycache__/
-*.py[cod]
-*$py.class
+media/
+**/migrations/*
+!**/migrations/__init__.py
 
-# Ambiente virtual
-venv/
-env/
-ENV/
-.venv/
-
-# Variáveis de ambiente
+.venv
 .env
+db.sqlite3
