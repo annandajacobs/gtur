@@ -1,6 +1,3 @@
-from datetime import date
-import requests as http_requests
-
 from drf_spectacular.utils import (
     extend_schema,
     OpenApiParameter,
@@ -12,6 +9,12 @@ from rest_framework import serializers, status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+
+from turismo.services.mare_service import (
+    buscar_mare_por_localizacao,
+    ErroServicoMare,
+    TimeoutServicoMare,
+)
 
 
 EXEMPLO_RESPOSTA_MARE = {
@@ -25,7 +28,7 @@ EXEMPLO_RESPOSTA_MARE = {
             "timezone": "UTC -03.0",
             "card": "921",
             "data_collection_institution": "DHN",
-            "mean_level": 1.159999966621399,
+            "mean_level": 1.15,
             "months": [
                 {
                     "month_name": "Maio",
@@ -72,7 +75,6 @@ EXEMPLO_RESPOSTA_MARE = {
             examples=[
                 OpenApiExample(
                     name="Exemplo de resposta",
-                    summary="Resposta real da API de maré",
                     value=EXEMPLO_RESPOSTA_MARE,
                     response_only=True,
                 )
@@ -106,35 +108,21 @@ def buscar_info_mare(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    hoje = date.today()
-
-    url = (
-        f"https://tabuamare.devtu.qzz.io/api/v1/geo-tabua-mare/"
-        f"[{lat},{lon}]/{estado.upper()}/{hoje.month}/[{hoje.day}]"
-    )
-
     try:
-        response = http_requests.get(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0",
-                "Accept": "application/json",
-            },
-            timeout=7,
-        )
+        dados = buscar_mare_por_localizacao(lat, lon, estado)
 
-        if response.status_code != 200:
-            return Response(
-                {"detail": "Erro ao consultar serviço de maré."},
-                status=status.HTTP_502_BAD_GATEWAY,
-            )
+        return Response(dados, status=status.HTTP_200_OK)
 
-        return Response(response.json(), status=status.HTTP_200_OK)
-
-    except http_requests.exceptions.Timeout:
+    except TimeoutServicoMare:
         return Response(
             {"detail": "Tempo de resposta da API de maré excedido."},
             status=status.HTTP_504_GATEWAY_TIMEOUT,
+        )
+
+    except ErroServicoMare:
+        return Response(
+            {"detail": "Erro ao consultar serviço de maré."},
+            status=status.HTTP_502_BAD_GATEWAY,
         )
 
     except Exception:
