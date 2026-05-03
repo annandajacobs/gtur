@@ -1,9 +1,10 @@
 from django.contrib import admin
+from django_daisy.mixins import NavTabMixin
 
 from turismo.models import Promocao, PromocaoPasseio
 
 
-class PromocaoPasseioInline(admin.TabularInline):
+class PromocaoPasseioInline(admin.TabularInline, NavTabMixin):
     model = PromocaoPasseio
     extra = 1
 
@@ -21,6 +22,9 @@ class PromocaoPasseioInline(admin.TabularInline):
     readonly_fields = [
         "criado_em",
     ]
+
+    verbose_name = "Passeio"
+    verbose_name_plural = "Passeios da promoção"
 
 
 @admin.register(Promocao)
