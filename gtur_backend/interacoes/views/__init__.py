@@ -1,2 +1,4 @@
 from .favorito_lugar_view import listar_favoritos_lugar_view, favoritar_lugar_view, desfavoritar_lugar_view
 from .favorito_passeio_view import listar_favoritos_passeio_view, favoritar_passeio_view, desfavoritar_passeio_view
+from .avaliacao_passeio_view import listar_avaliacoes_passeio_view, criar_avaliacao_passeio_view, listar_avaliacoes_passeio_usuario_view
+from .avaliacao_lugar_view import listar_avaliacoes_lugar_view, criar_avaliacao_lugar_view, listar_avaliacoes_lugar_usuario_view

@@ -1,2 +1,4 @@
 from .favorito_lugar_serializer import FavoritoLugarSerializer
 from .favorito_passeio_serializer import FavoritoPasseioSerializer
+from .avaliacao_lugar_serializer import AvaliacaoLugarSerializer
+from .avaliacao_passeio_serializer import AvaliacaoPasseioSerializer
