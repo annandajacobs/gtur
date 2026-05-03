@@ -82,4 +82,4 @@ class Usuario(AbstractUser):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return self.get_full_name() or self.email
+        return f'{self.get_full_name()} ({self.email})'
