@@ -1,1 +1,2 @@
 from .passeio_view import listar_passeios_view, buscar_passeio_por_id_view, listar_passeios_por_categoria_view
+from .mare_view import buscar_info_mare
