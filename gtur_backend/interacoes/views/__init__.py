@@ -1,0 +1,2 @@
+from .favorito_lugar_view import listar_favoritos_lugar_view, favoritar_lugar_view, desfavoritar_lugar_view
+from .favorito_passeio_view import listar_favoritos_passeio_view, favoritar_passeio_view, desfavoritar_passeio_view

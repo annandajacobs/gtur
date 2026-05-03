@@ -31,6 +31,7 @@ urlpatterns = [
     
     path("api/auth/", include("core.urls")),
     path("api/turismo/", include("turismo.urls")),
+    path("api/interacoes/", include("interacoes.urls")),
 ]
 
 if settings.DEBUG:

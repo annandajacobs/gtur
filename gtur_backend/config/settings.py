@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "core",
     "turismo",
+    "interacoes",
     "drf_spectacular",
     "corsheaders",
     "rest_framework",
@@ -209,31 +210,38 @@ DAISY_SETTINGS = {
     
     # Third-Party App Customization
     "APPS_REORDER": {
-            "core": {
-                "icon": "fa-solid fa-users",
-                "name": "Usuários",
-                "hide": False,
-                "divider_title": "Gestão",
-                "priority": 40,
-            },
-            "turismo": {
-                "icon": "fa-solid fa-map-location-dot",
-                "name": "Turismo",
-                "hide": False,
-                "priority": 30,
-            },
-            "auth": {
-                "icon": "fa-solid fa-user-shield",
-                "name": "Autenticação",
-                "hide": True,
-                "divider_title": "Sistema",
-                "priority": 20,
-            },
-            "token_blacklist": { 
-                "icon": "fa-solid fa-ticket",
-                "name": "Tokens",
-                "hide": True,
-                "priority": 10,
-            },
+        "core": {
+            "icon": "fa-solid fa-users",
+            "name": "Usuários",
+            "hide": False,
+            "divider_title": "Gestão",
+            "priority": 40,
         },
+        "turismo": {
+            "icon": "fa-solid fa-map-location-dot",
+            "name": "Turismo",
+            "hide": False,
+            "priority": 30,
+        },
+        "interacoes": {
+            "icon": "fa-solid fa-heart",
+            "name": "Interações",
+            "divider_title": "Atividade dos usuários",
+            "hide": False,
+            "priority": 25,
+        },
+        "auth": {
+            "icon": "fa-solid fa-user-shield",
+            "name": "Autenticação",
+            "hide": True,
+            "divider_title": "Sistema",
+            "priority": 20,
+        },
+        "token_blacklist": { 
+            "icon": "fa-solid fa-ticket",
+            "name": "Tokens",
+            "hide": True,
+            "priority": 10,
+        },
+    }
 }
