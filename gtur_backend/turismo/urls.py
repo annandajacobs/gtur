@@ -8,6 +8,7 @@ from turismo.views import (
     listar_lugares_view,
     listar_lugares_por_categoria_view,
     buscar_lugar_por_id_view,
+    listar_categorias_view,
 )
 
 
@@ -21,4 +22,6 @@ urlpatterns = [
     path("lugares/", listar_lugares_view, name="listar_lugares"),
     path("lugares/<int:lugar_id>/", buscar_lugar_por_id_view, name="buscar_lugar_por_id"),
     path("lugares/categoria/<int:categoria_id>/", listar_lugares_por_categoria_view, name="listar_lugares_por_categoria"),
+    
+    path("categorias/", listar_categorias_view, name="listar_categorias"),
 ]
