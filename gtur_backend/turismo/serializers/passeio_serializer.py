@@ -10,6 +10,7 @@ class PasseioSerializer(serializers.ModelSerializer):
     categoria = CategoriaSerializer(read_only=True)
     lugar = LugarSerializer(read_only=True)
     fotos = FotoPasseioSerializer(many=True, read_only=True)
+    total_favoritos = serializers.IntegerField(read_only=True)
 
     categoria_id = serializers.PrimaryKeyRelatedField(
         queryset=Categoria.objects.all(),
@@ -38,12 +39,14 @@ class PasseioSerializer(serializers.ModelSerializer):
             "criado_em",
             "atualizado_em",
             "fotos",
+            "total_favoritos",
         ]
         read_only_fields = [
             "id",
             "categoria",
             "lugar",
             "fotos",
+            "total_favoritos",
             "criado_em",
             "atualizado_em",
         ]

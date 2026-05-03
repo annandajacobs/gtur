@@ -1,3 +1,5 @@
+from django.db.models import Count
+
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiResponse
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -21,6 +23,7 @@ def listar_lugares_view(request):
         Lugar.objects
         .select_related("categoria")
         .prefetch_related("fotos")
+        .annotate(total_favoritos=Count("favoritado_por"))
     )
 
     serializer = LugarSerializer(lugares, many=True)
@@ -60,6 +63,7 @@ def listar_lugares_por_categoria_view(request, categoria_id):
         Lugar.objects
         .filter(categoria=categoria)
         .select_related("categoria")
+        .annotate(total_favoritos=Count("favoritado_por"))
         .prefetch_related("fotos")
     )
 
@@ -84,6 +88,7 @@ def buscar_lugar_por_id_view(request, lugar_id):
             Lugar.objects
             .select_related("categoria")
             .prefetch_related("fotos", "passeios")
+            .annotate(total_favoritos=Count("favoritado_por"))
             .get(pk=lugar_id)
         )
     except Lugar.DoesNotExist:

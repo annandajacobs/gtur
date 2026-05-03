@@ -8,6 +8,7 @@ from turismo.serializers.foto_lugar_serializer import FotoLugarSerializer
 class LugarSerializer(serializers.ModelSerializer):
     categoria = CategoriaSerializer(read_only=True)
     fotos = FotoLugarSerializer(many=True, read_only=True)
+    total_favoritos = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Lugar
@@ -20,5 +21,6 @@ class LugarSerializer(serializers.ModelSerializer):
             "longitude",
             "categoria",
             "fotos",
+            "total_favoritos",
             "criado_em",
         ]

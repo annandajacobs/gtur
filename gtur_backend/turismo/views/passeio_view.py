@@ -1,3 +1,6 @@
+
+from django.db.models import Count
+
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiResponse
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -22,6 +25,7 @@ def listar_passeios_view(request):
         .filter(ativo=True)
         .select_related("categoria", "lugar", "lugar__categoria")
         .prefetch_related("fotos")
+        .annotate(total_favoritos=Count("favoritado_por")) 
     )
 
     serializer = PasseioSerializer(passeios, many=True)
@@ -46,6 +50,7 @@ def buscar_passeio_por_id_view(request, passeio_id):
             .select_related("categoria", "lugar", "lugar__categoria")
             .prefetch_related("fotos")
             .get(pk=passeio_id, ativo=True)
+            .annotate(total_favoritos=Count("favoritado_por"))
         )
     except Passeio.DoesNotExist:
         return Response(
@@ -80,6 +85,7 @@ def listar_passeios_por_categoria_view(request, categoria_id):
         .filter(ativo=True, categoria_id=categoria_id)
         .select_related("categoria", "lugar", "lugar__categoria")
         .prefetch_related("fotos")
+        .annotate(total_favoritos=Count("favoritado_por"))
     )
 
     serializer = PasseioSerializer(passeios, many=True)
