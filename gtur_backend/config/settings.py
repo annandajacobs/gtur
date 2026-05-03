@@ -35,14 +35,17 @@ ALLOWED_HOSTS = config("ALLOWED_HOSTS", cast=Csv())
 AUTH_USER_MODEL = "core.Usuario"
 
 INSTALLED_APPS = [
+    "django_daisy",
     "django.contrib.admin",
+    'django.contrib.humanize',
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "core",
-    'drf_spectacular',
+    "turismo",
+    "drf_spectacular",
     "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -117,6 +121,11 @@ AUTH_PASSWORD_VALIDATORS = [
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 LANGUAGE_CODE = "pt-br"
 
+LANGUAGES = [
+    ('pt-br', 'Português'),
+    ('en', 'English'),
+]
+
 TIME_ZONE = "America/Maceio"
 
 USE_I18N = True
@@ -128,6 +137,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static", 
+]
 
 
 # Media files (user-uploaded content)
@@ -164,4 +177,42 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': 'Documentação da API para o sistema da Gtur - Agência de Turismo',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': True,
+}
+
+
+#Daisy admin
+DAISY_SETTINGS = {
+    # Branding
+    'SITE_TITLE': 'Gtur | Painel Administrativo',
+    'SITE_HEADER': 'Painel Administrativo',
+    'INDEX_TITLE': 'Gtur | Painel Administrativo',
+    'SITE_LOGO': '/static/img/logo_gtur_vermelha.png',
+    
+    # Customization
+    'EXTRA_STYLES': [],  # Additional CSS files
+    'EXTRA_SCRIPTS': [],  # Additional JS files
+    'LOAD_FULL_STYLES': False,  # Load complete DaisyUI library
+    'SHOW_CHANGELIST_FILTER': False,  # Auto-open filter sidebar
+    'DONT_SUPPORT_ME': True,  # Hide GitHub link
+    'SIDEBAR_FOOTNOTE': '',  # Custom sidebar footer text
+    
+    # Theme Configuration
+    'DEFAULT_THEME': "cymk",  # e.g., 'corporate', 'dark'
+    'DEFAULT_THEME_DARK': "dark",  # Dark mode default
+    'SHOW_THEME_SELECTOR': True,
+    'THEME_LIST': [
+        {'name': 'Claro', 'value': 'cymk'},
+        {'name': 'Escuro', 'value': 'dark'},
+        # Add custom themes...
+    ],# Show/hide theme dropdown
+    
+    # Third-Party App Customization
+    'APPS_REORDER': {
+        'auth': {
+            'icon': 'fa-solid fa-person-military-pointing',
+            'name': 'Authentication',
+            'hide': False,
+            'divider_title': "Auth",
+        },
+    },
 }
