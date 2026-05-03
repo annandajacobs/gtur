@@ -9,7 +9,7 @@ from turismo.serializers.passeio_serializer import PasseioSerializer
 
 
 @extend_schema(
-    tags=["Passeios"],
+    tags=["passeios"],
     summary="Listar passeios",
     description="Retorna todos os passeios ativos com categoria, lugar e fotos.",
     responses={200: PasseioSerializer(many=True)},
@@ -29,7 +29,7 @@ def listar_passeios_view(request):
 
 
 @extend_schema(
-    tags=["Passeios"],
+    tags=["passeios"],
     summary="Buscar passeio por ID",
     description="Retorna os dados de um passeio específico pelo ID.",
     responses={
@@ -58,7 +58,7 @@ def buscar_passeio_por_id_view(request, passeio_id):
 
 
 @extend_schema(
-    tags=["Passeios"],
+    tags=["passeios"],
     summary="Filtrar passeios por categoria",
     description="Retorna todos os passeios ativos de uma categoria específica.",
     parameters=[
