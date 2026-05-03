@@ -1,0 +1,4 @@
+from .categoria_serializer import CategoriaSerializer
+from .lugar_serializer import LugarSerializer
+from .passeio_serializer import PasseioSerializer
+from .foto_passeio_serializer import FotoPasseioSerializer

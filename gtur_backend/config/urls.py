@@ -30,6 +30,7 @@ urlpatterns = [
     path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     
     path("api/auth/", include("core.urls")),
+    path("api/turismo/", include("turismo.urls")),
 ]
 
 if settings.DEBUG:
