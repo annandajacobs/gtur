@@ -1,15 +1,7 @@
-import uuid
 from django.contrib.auth.models import AbstractUser, UserManager
 from django.db import models
 
-
-def upload_usuario_foto(instance, filename):
-    """
-    Evita sobrescrita de arquivos com mesmo nome.
-    """
-    ext = filename.split('.')[-1]
-    user_id = instance.pk or "novo"
-    return f"usuarios/{user_id}/{uuid.uuid4()}.{ext}"
+from core.utils.upload_paths import caminho_foto_usuario
 
 
 class UsuarioManager(UserManager):
@@ -66,7 +58,7 @@ class Usuario(AbstractUser):
     
     foto = models.ImageField(
         "Foto",
-        upload_to=upload_usuario_foto,
+        upload_to=caminho_foto_usuario,
         null=True,
         blank=True
     )
