@@ -47,11 +47,25 @@ class UsuarioManager(UserManager):
 
 
 class Usuario(AbstractUser):
-    email = models.EmailField(unique=True)
-    username = models.CharField(max_length=150, unique=True)
+    email = models.EmailField(
+        "E-mail", 
+        unique=True
+    )
+    
+    username = models.CharField(
+        "Nome de Usuário", 
+        max_length=150, 
+        unique=True
+    )
 
-    telefone = models.CharField(max_length=20, blank=True)
+    telefone = models.CharField(
+        "Telefone", 
+        max_length=20,
+        blank=True
+    )
+    
     foto = models.ImageField(
+        "Foto",
         upload_to=upload_usuario_foto,
         null=True,
         blank=True
