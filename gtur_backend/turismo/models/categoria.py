@@ -8,6 +8,10 @@ class Categoria(models.Model):
         null=False,
         blank=False
     )
+    
+    criado_em = models.DateTimeField(
+        auto_now_add=True
+    )
 
     class Meta:
         verbose_name = "Categoria"

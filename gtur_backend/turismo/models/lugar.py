@@ -32,10 +32,14 @@ class Lugar(models.Model):
 
     categoria = models.ForeignKey(
         'turismo.Categoria',
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='lugares',
         null=False,
         blank=False
+    )
+    
+    criado_em = models.DateTimeField(
+        auto_now_add=True
     )
 
     class Meta:
