@@ -1,10 +1,18 @@
 from django.contrib import admin
+from turismo.models import Passeio, FotoPasseio
 
-from turismo.models import Passeio
+
+class FotoPasseioInline(admin.TabularInline):
+    model = FotoPasseio
+    extra = 1
+    fields = ["imagem"]
+    readonly_fields = ["criado_em"]
 
 
 @admin.register(Passeio)
 class PasseioAdmin(admin.ModelAdmin):
+    list_select_related = ["categoria", "lugar"]
+
     list_display = [
         "id",
         "nome",
@@ -46,6 +54,8 @@ class PasseioAdmin(admin.ModelAdmin):
     ordering = [
         "-id",
     ]
+
+    inlines = [FotoPasseioInline]
 
     fieldsets = (
         ("Dados do passeio", {
