@@ -22,8 +22,8 @@ class FavoritoLugar(models.Model):
     )
 
     class Meta:
-        verbose_name = "Lugar Favorito"
-        verbose_name_plural = "Lugares Favoritados"
+        verbose_name = "Favorito de Lugar"
+        verbose_name_plural = "Favoritos de Lugares"
         ordering = ["-criado_em"]
         constraints = [
             models.UniqueConstraint(
