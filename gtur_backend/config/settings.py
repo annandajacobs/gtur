@@ -207,12 +207,32 @@ DAISY_SETTINGS = {
     ],# Show/hide theme dropdown
     
     # Third-Party App Customization
-    'APPS_REORDER': {
-        'auth': {
-            'icon': 'fa-solid fa-person-military-pointing',
-            'name': 'Authentication',
-            'hide': False,
-            'divider_title': "Auth",
+    "APPS_REORDER": {
+            "core": {
+                "icon": "fa-solid fa-users",
+                "name": "Usuários",
+                "hide": False,
+                "divider_title": "Gestão",
+                "priority": 40,
+            },
+            "turismo": {
+                "icon": "fa-solid fa-map-location-dot",
+                "name": "Turismo",
+                "hide": False,
+                "priority": 30,
+            },
+            "auth": {
+                "icon": "fa-solid fa-user-shield",
+                "name": "Autenticação",
+                "hide": True,
+                "divider_title": "Sistema",
+                "priority": 20,
+            },
+            "token_blacklist": { 
+                "icon": "fa-solid fa-ticket",
+                "name": "Tokens",
+                "hide": True,
+                "priority": 10,
+            },
         },
-    },
 }
