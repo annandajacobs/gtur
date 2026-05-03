@@ -123,6 +123,7 @@ LANGUAGE_CODE = "pt-br"
 
 LANGUAGES = [
     ('pt-br', 'Português'),
+    ('es', 'Español'),
     ('en', 'English'),
 ]
 
