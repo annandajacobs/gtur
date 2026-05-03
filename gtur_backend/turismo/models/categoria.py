@@ -3,6 +3,7 @@ from django.db import models
 
 class Categoria(models.Model):
     nome = models.CharField(
+        verbose_name="Nome",
         max_length=255,
         unique=True,
         null=False,
@@ -10,6 +11,7 @@ class Categoria(models.Model):
     )
     
     criado_em = models.DateTimeField(
+        verbose_name="Criado em",
         auto_now_add=True
     )
 
