@@ -1,2 +1,4 @@
+from .avaliacao_lugar_admin import AvaliacaoLugarAdmin
+from .avaliacao_passeio_admin import AvaliacaoPasseioAdmin
 from .favorito_lugar_admin import FavoritoLugarAdmin
 from .favorito_passeio_admin import FavoritoPasseioAdmin
