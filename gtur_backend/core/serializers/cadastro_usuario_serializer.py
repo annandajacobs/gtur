@@ -10,6 +10,7 @@ class CadastroUsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = [
+            "id",
             "email",
             "first_name",
             "last_name",
@@ -17,6 +18,7 @@ class CadastroUsuarioSerializer(serializers.ModelSerializer):
             "senha",
             "confirmar_senha",
         ]
+        read_only_fields = ["id"]
 
     def validate_email(self, value):
         email = value.lower().strip()
@@ -45,16 +47,8 @@ class CadastroUsuarioSerializer(serializers.ModelSerializer):
         return usuario
 
 
-class UsuarioCadastroResponseSerializer(serializers.Serializer):
-    id = serializers.IntegerField()
-    email = serializers.EmailField()
-    first_name = serializers.CharField()
-    last_name = serializers.CharField()
-    telefone = serializers.CharField()
-
-
 class CadastroUsuarioResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
     access = serializers.CharField()
     refresh = serializers.CharField()
-    usuario = UsuarioCadastroResponseSerializer()
+    usuario = CadastroUsuarioSerializer()

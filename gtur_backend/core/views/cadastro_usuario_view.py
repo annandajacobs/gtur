@@ -8,7 +8,6 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from core.serializers.cadastro_usuario_serializer import (
     CadastroUsuarioSerializer,
     CadastroUsuarioResponseSerializer,
-    UsuarioCadastroResponseSerializer,
 )
 
 
@@ -30,16 +29,12 @@ def cadastro_usuario_view(request):
     usuario = serializer.save()
     refresh = RefreshToken.for_user(usuario)
 
-    response_serializer = CadastroUsuarioResponseSerializer(
+    return Response(
         {
             "message": "Usuário cadastrado com sucesso.",
             "access": str(refresh.access_token),
             "refresh": str(refresh),
-            "usuario": UsuarioCadastroResponseSerializer(usuario).data,
-        }
-    )
-
-    return Response(
-        response_serializer.data,
+            "usuario": CadastroUsuarioSerializer(usuario).data,
+        },
         status=status.HTTP_201_CREATED,
     )

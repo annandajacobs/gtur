@@ -8,8 +8,8 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from core.serializers.login_serializer import (
     LoginUsuarioSerializer,
     LoginUsuarioResponseSerializer,
-    UsuarioLoginResponseSerializer,
 )
+from core.serializers.usuario_serializer import UsuarioSerializer
 
 
 @extend_schema(
@@ -33,16 +33,12 @@ def login_view(request):
     usuario = serializer.validated_data["usuario"]
     refresh = RefreshToken.for_user(usuario)
 
-    response_serializer = LoginUsuarioResponseSerializer(
+    return Response(
         {
             "message": "Login realizado com sucesso.",
             "access": str(refresh.access_token),
             "refresh": str(refresh),
-            "usuario": UsuarioLoginResponseSerializer(usuario).data,
-        }
-    )
-
-    return Response(
-        response_serializer.data,
+            "usuario": UsuarioSerializer(usuario).data,
+        },
         status=status.HTTP_200_OK,
     )

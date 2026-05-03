@@ -6,8 +6,6 @@ from rest_framework.response import Response
 
 from core.serializers.atualizacao_cadastro_usuario_serializer import (
     AtualizacaoCadastroUsuarioSerializer,
-    AtualizacaoCadastroUsuarioResponseSerializer,
-    UsuarioAtualizacaoResponseSerializer,
 )
 
 
@@ -16,7 +14,7 @@ from core.serializers.atualizacao_cadastro_usuario_serializer import (
     description="Atualiza os dados básicos do usuário autenticado.",
     request=AtualizacaoCadastroUsuarioSerializer,
     responses={
-        200: AtualizacaoCadastroUsuarioResponseSerializer,
+        200: AtualizacaoCadastroUsuarioSerializer,
         400: OpenApiResponse(description="Erro de validação"),
         401: OpenApiResponse(description="Não autenticado"),
     },
@@ -30,17 +28,6 @@ def atualizacao_cadastro_usuario_view(request):
         partial=True,
     )
     serializer.is_valid(raise_exception=True)
+    serializer.save()
 
-    usuario = serializer.save()
-
-    response_serializer = AtualizacaoCadastroUsuarioResponseSerializer(
-        {
-            "message": "Cadastro atualizado com sucesso.",
-            "usuario": UsuarioAtualizacaoResponseSerializer(usuario).data,
-        }
-    )
-
-    return Response(
-        response_serializer.data,
-        status=status.HTTP_200_OK,
-    )
+    return Response(serializer.data, status=status.HTTP_200_OK)

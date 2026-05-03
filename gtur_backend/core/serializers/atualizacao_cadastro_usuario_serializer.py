@@ -9,38 +9,23 @@ class AtualizacaoCadastroUsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = [
+            "id",
             "email",
             "first_name",
             "last_name",
             "telefone",
         ]
+        read_only_fields = ["id"]
 
     def validate_email(self, value):
         email = value.lower().strip()
 
-        if Usuario.objects.filter(email=email).exclude(pk=self.instance.pk).exists():
+        qs = Usuario.objects.filter(email=email)
+
+        if self.instance:
+            qs = qs.exclude(pk=self.instance.pk)
+
+        if qs.exists():
             raise serializers.ValidationError("Já existe um usuário com este e-mail.")
 
         return email
-
-    def update(self, instance, validated_data):
-        instance.email = validated_data.get("email", instance.email)
-        instance.first_name = validated_data.get("first_name", instance.first_name)
-        instance.last_name = validated_data.get("last_name", instance.last_name)
-        instance.telefone = validated_data.get("telefone", instance.telefone)
-        instance.save()
-
-        return instance
-
-
-class UsuarioAtualizacaoResponseSerializer(serializers.Serializer):
-    id = serializers.IntegerField()
-    email = serializers.EmailField()
-    first_name = serializers.CharField()
-    last_name = serializers.CharField()
-    telefone = serializers.CharField()
-
-
-class AtualizacaoCadastroUsuarioResponseSerializer(serializers.Serializer):
-    message = serializers.CharField()
-    usuario = UsuarioAtualizacaoResponseSerializer()

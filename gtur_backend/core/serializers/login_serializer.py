@@ -1,6 +1,8 @@
 from django.contrib.auth import authenticate
 from rest_framework import serializers
 
+from core.serializers.usuario_serializer import UsuarioSerializer
+
 
 class LoginUsuarioSerializer(serializers.Serializer):
     email = serializers.EmailField()
@@ -28,18 +30,9 @@ class LoginUsuarioSerializer(serializers.Serializer):
 
         attrs["usuario"] = usuario
         return attrs
-
-
-class UsuarioLoginResponseSerializer(serializers.Serializer):
-    id = serializers.IntegerField()
-    email = serializers.EmailField()
-    first_name = serializers.CharField()
-    last_name = serializers.CharField()
-    telefone = serializers.CharField()
-
-
+    
 class LoginUsuarioResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
     access = serializers.CharField()
     refresh = serializers.CharField()
-    usuario = UsuarioLoginResponseSerializer()
+    usuario = UsuarioSerializer()
