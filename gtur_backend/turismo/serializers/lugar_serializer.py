@@ -2,10 +2,12 @@ from rest_framework import serializers
 
 from turismo.models import Lugar
 from turismo.serializers.categoria_serializer import CategoriaSerializer
+from turismo.serializers.foto_lugar_serializer import FotoLugarSerializer
 
 
 class LugarSerializer(serializers.ModelSerializer):
     categoria = CategoriaSerializer(read_only=True)
+    fotos = FotoLugarSerializer(many=True, read_only=True)
 
     class Meta:
         model = Lugar
@@ -17,4 +19,6 @@ class LugarSerializer(serializers.ModelSerializer):
             "latitude",
             "longitude",
             "categoria",
+            "fotos",
+            "criado_em",
         ]

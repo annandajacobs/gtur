@@ -1,6 +1,14 @@
 from django.urls import path
 
-from turismo.views import listar_passeios_por_categoria_view, listar_passeios_view, buscar_passeio_por_id_view, buscar_info_mare
+from turismo.views import (
+    listar_passeios_por_categoria_view,
+    listar_passeios_view,
+    buscar_passeio_por_id_view,
+    buscar_info_mare,
+    listar_lugares_view,
+    listar_lugares_por_categoria_view,
+    buscar_lugar_por_id_view,
+)
 
 
 urlpatterns = [
@@ -9,4 +17,8 @@ urlpatterns = [
     path("passeios/categoria/<int:categoria_id>/", listar_passeios_por_categoria_view, name="listar_passeios_por_categoria"),
     
     path("mare/", buscar_info_mare, name="buscar_info_mare"),
+    
+    path("lugares/", listar_lugares_view, name="listar_lugares"),
+    path("lugares/<int:lugar_id>/", buscar_lugar_por_id_view, name="buscar_lugar_por_id"),
+    path("lugares/categoria/<int:categoria_id>/", listar_lugares_por_categoria_view, name="listar_lugares_por_categoria"),
 ]
