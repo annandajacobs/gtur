@@ -14,7 +14,6 @@ class PasseioAdmin(admin.ModelAdmin):
     list_select_related = ["categoria", "lugar"]
 
     list_display = [
-        "id",
         "nome",
         "categoria",
         "lugar",
@@ -24,7 +23,6 @@ class PasseioAdmin(admin.ModelAdmin):
     ]
 
     list_display_links = [
-        "id",
         "nome",
     ]
 
@@ -49,10 +47,11 @@ class PasseioAdmin(admin.ModelAdmin):
 
     readonly_fields = [
         "criado_em",
+        "atualizado_em",
     ]
 
     ordering = [
-        "-id",
+    "-criado_em",
     ]
 
     inlines = [FotoPasseioInline]
@@ -75,6 +74,7 @@ class PasseioAdmin(admin.ModelAdmin):
         ("Datas", {
             "fields": (
                 "criado_em",
+                "atualizado_em",
             )
         }),
     )

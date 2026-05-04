@@ -14,7 +14,6 @@ class LugarAdmin(admin.ModelAdmin):
     list_select_related = ["categoria"]
 
     list_display = [
-        "id",
         "nome",
         "categoria",
         "latitude",
@@ -22,7 +21,6 @@ class LugarAdmin(admin.ModelAdmin):
     ]
 
     list_display_links = [
-        "id",
         "nome",
     ]
 

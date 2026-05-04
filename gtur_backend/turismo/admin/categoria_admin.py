@@ -19,7 +19,6 @@ class LugarInline(admin.TabularInline):
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
     list_display = [
-        "id",
         "nome",
     ]
 
