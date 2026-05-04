@@ -89,7 +89,7 @@ class PromocaoPasseio(models.Model):
                     "valor_desconto": "O desconto fixo não pode ser maior que o preço do passeio."
                 })
 
-        # Não permite sobreposição de promoções
+        # Validacao de conflito de promoções ativas pra o mesmo passeio
         if self.passeio_id and self.promocao_id:
             conflito = PromocaoPasseio.objects.filter(
                 passeio=self.passeio,
