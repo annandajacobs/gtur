@@ -36,16 +36,24 @@ class ComboAdmin(admin.ModelAdmin):
         "atualizado_em",
         "preco_original",
     ]
-
-    fields = [
-        "nome",
-        "descricao",
-        "ativo",
-        "passeios",
-        "preco_original",
-        "criado_em",
-        "atualizado_em",
-    ]
+    
+    fieldsets = (
+        ("Dados do combo", {
+            "fields": (
+                "nome",
+                "descricao",
+                "ativo",
+                "passeios",
+                "preco_original",
+            )
+        }),
+        ("Datas", {
+            "fields": (
+                "criado_em",
+                "atualizado_em",
+            )
+        }),
+    )
 
     def get_queryset(self, request):
         return (
