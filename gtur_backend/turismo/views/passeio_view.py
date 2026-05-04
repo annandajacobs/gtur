@@ -10,6 +10,19 @@ from turismo.models import Passeio
 from turismo.serializers.passeio_serializer import PasseioSerializer
 
 
+def get_passeios_queryset():
+    return (
+        Passeio.objects
+        .filter(ativo=True)
+        .select_related("categoria", "lugar", "lugar__categoria")
+        .prefetch_related(
+            "fotos",
+            "promocoes_vinculadas__promocao",
+        )
+        .annotate(total_favoritos=Count("favoritado_por", distinct=True))
+    )
+
+
 @extend_schema(
     tags=["passeios"],
     summary="Listar passeios",
@@ -19,16 +32,7 @@ from turismo.serializers.passeio_serializer import PasseioSerializer
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def listar_passeios_view(request):
-    passeios = (
-        Passeio.objects
-        .filter(ativo=True)
-        .select_related("categoria", "lugar", "lugar__categoria")
-        .prefetch_related(
-            "fotos",
-            "promocoes_vinculadas__promocao",
-        )
-        .annotate(total_favoritos=Count("favoritado_por"))
-    )
+    passeios = get_passeios_queryset()
 
     serializer = PasseioSerializer(passeios, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)
@@ -47,17 +51,7 @@ def listar_passeios_view(request):
 @permission_classes([AllowAny])
 def buscar_passeio_por_id_view(request, passeio_id):
     try:
-        passeio = (
-            Passeio.objects
-            .filter(pk=passeio_id, ativo=True)
-            .select_related("categoria", "lugar", "lugar__categoria")
-            .prefetch_related(
-                "fotos",
-                "promocoes_vinculadas__promocao",
-            )
-            .annotate(total_favoritos=Count("favoritado_por"))
-            .get()
-        )
+        passeio = get_passeios_queryset().get(pk=passeio_id)
     except Passeio.DoesNotExist:
         return Response(
             {"detail": "Passeio não encontrado."},
@@ -86,16 +80,7 @@ def buscar_passeio_por_id_view(request, passeio_id):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def listar_passeios_por_categoria_view(request, categoria_id):
-    passeios = (
-        Passeio.objects
-        .filter(ativo=True, categoria_id=categoria_id)
-        .select_related("categoria", "lugar", "lugar__categoria")
-        .prefetch_related(
-            "fotos",
-            "promocoes_vinculadas__promocao",
-        )
-        .annotate(total_favoritos=Count("favoritado_por"))
-    )
+    passeios = get_passeios_queryset().filter(categoria_id=categoria_id)
 
     serializer = PasseioSerializer(passeios, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK)

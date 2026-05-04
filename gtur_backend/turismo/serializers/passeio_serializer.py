@@ -12,6 +12,14 @@ class PasseioSerializer(serializers.ModelSerializer):
     fotos = FotoPasseioSerializer(many=True, read_only=True)
     total_favoritos = serializers.IntegerField(read_only=True)
 
+    preco_atual = serializers.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        read_only=True,
+    )
+
+    tem_promocao_ativa = serializers.BooleanField(read_only=True)
+
     categoria_id = serializers.PrimaryKeyRelatedField(
         queryset=Categoria.objects.all(),
         source="categoria",
@@ -31,6 +39,8 @@ class PasseioSerializer(serializers.ModelSerializer):
             "nome",
             "descricao",
             "preco",
+            "preco_atual",
+            "tem_promocao_ativa",
             "ativo",
             "categoria",
             "categoria_id",
@@ -41,12 +51,15 @@ class PasseioSerializer(serializers.ModelSerializer):
             "fotos",
             "total_favoritos",
         ]
+
         read_only_fields = [
             "id",
             "categoria",
             "lugar",
             "fotos",
             "total_favoritos",
+            "preco_atual",
+            "tem_promocao_ativa",
             "criado_em",
             "atualizado_em",
         ]
