@@ -4,11 +4,17 @@ from turismo.views import (
     listar_passeios_por_categoria_view,
     listar_passeios_view,
     buscar_passeio_por_id_view,
+    
     buscar_info_mare,
+    
     listar_lugares_view,
     listar_lugares_por_categoria_view,
     buscar_lugar_por_id_view,
+    
     listar_categorias_view,
+    
+    listar_combos_view,
+    buscar_combo_por_id_view,
 )
 
 
@@ -24,4 +30,7 @@ urlpatterns = [
     path("lugares/categoria/<int:categoria_id>/", listar_lugares_por_categoria_view, name="listar_lugares_por_categoria"),
     
     path("categorias/", listar_categorias_view, name="listar_categorias"),
+    
+    path("combos/", listar_combos_view, name="listar_combos"),
+    path("combos/<int:combo_id>/", buscar_combo_por_id_view, name="buscar_combo_por_id"),
 ]

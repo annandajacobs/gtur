@@ -74,3 +74,7 @@ class Combo(models.Model):
             return promocao.valor_final
 
         return self.preco_original
+    
+    @property
+    def tem_promocao_ativa(self):
+        return self.promocao_ativa is not None

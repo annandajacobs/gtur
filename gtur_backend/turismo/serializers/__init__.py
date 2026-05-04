@@ -3,3 +3,4 @@ from .lugar_serializer import LugarSerializer
 from .passeio_serializer import PasseioSerializer
 from .foto_passeio_serializer import FotoPasseioSerializer
 from .foto_lugar_serializer import FotoLugarSerializer
+from .combo_serializer import ComboSerializer
