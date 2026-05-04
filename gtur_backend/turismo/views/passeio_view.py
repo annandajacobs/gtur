@@ -1,4 +1,3 @@
-
 from django.db.models import Count
 
 from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiResponse
@@ -14,7 +13,7 @@ from turismo.serializers.passeio_serializer import PasseioSerializer
 @extend_schema(
     tags=["passeios"],
     summary="Listar passeios",
-    description="Retorna todos os passeios ativos com categoria, lugar e fotos.",
+    description="Retorna todos os passeios ativos.",
     responses={200: PasseioSerializer(many=True)},
 )
 @api_view(["GET"])
@@ -24,8 +23,11 @@ def listar_passeios_view(request):
         Passeio.objects
         .filter(ativo=True)
         .select_related("categoria", "lugar", "lugar__categoria")
-        .prefetch_related("fotos")
-        .annotate(total_favoritos=Count("favoritado_por")) 
+        .prefetch_related(
+            "fotos",
+            "promocoes_vinculadas__promocao",
+        )
+        .annotate(total_favoritos=Count("favoritado_por"))
     )
 
     serializer = PasseioSerializer(passeios, many=True)
@@ -47,10 +49,14 @@ def buscar_passeio_por_id_view(request, passeio_id):
     try:
         passeio = (
             Passeio.objects
+            .filter(pk=passeio_id, ativo=True)
             .select_related("categoria", "lugar", "lugar__categoria")
-            .prefetch_related("fotos")
-            .get(pk=passeio_id, ativo=True)
+            .prefetch_related(
+                "fotos",
+                "promocoes_vinculadas__promocao",
+            )
             .annotate(total_favoritos=Count("favoritado_por"))
+            .get()
         )
     except Passeio.DoesNotExist:
         return Response(
@@ -84,7 +90,10 @@ def listar_passeios_por_categoria_view(request, categoria_id):
         Passeio.objects
         .filter(ativo=True, categoria_id=categoria_id)
         .select_related("categoria", "lugar", "lugar__categoria")
-        .prefetch_related("fotos")
+        .prefetch_related(
+            "fotos",
+            "promocoes_vinculadas__promocao",
+        )
         .annotate(total_favoritos=Count("favoritado_por"))
     )
 
