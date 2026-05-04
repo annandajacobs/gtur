@@ -2,3 +2,4 @@ from .cadastro_usuario_view import cadastro_usuario_view
 from .atualizacao_cadastro_usuario_view import atualizacao_cadastro_usuario_view
 from .login_view import login_view
 from .usuario_view import dados_usuario_view
+from .logout_view import logout_view

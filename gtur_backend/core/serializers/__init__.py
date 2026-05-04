@@ -2,3 +2,4 @@ from .atualizacao_cadastro_usuario_serializer import AtualizacaoCadastroUsuarioS
 from .cadastro_usuario_serializer import CadastroUsuarioSerializer, CadastroUsuarioResponseSerializer
 from .login_serializer import LoginUsuarioSerializer, LoginUsuarioResponseSerializer
 from .usuario_serializer import UsuarioSerializer
+from .logout_serializer import LogoutSerializer
