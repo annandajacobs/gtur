@@ -1,4 +1,5 @@
 import { api } from "../services/api.js";
 
-export const getLocais = () => api.get("/api/lugares/");
-export const getLocalById = (id) => api.get(`/api/lugares/${id}/`);
+// Ajustado para incluir o prefixo turismo
+export const getLocais = () => api.get("/api/turismo/lugares/");
+export const getLocalById = (id) => api.get(`/api/turismo/lugares/${id}/`);

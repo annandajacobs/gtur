@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/lugares/`;
+// Ajustado para incluir o prefixo turismo
+const API_URL = `${import.meta.env.VITE_API_URL}/api/turismo/lugares/`;
 
 export const getAllPlaces = async () => {
   const response = await axios.get(API_URL);

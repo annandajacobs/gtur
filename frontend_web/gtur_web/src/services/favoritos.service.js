@@ -5,7 +5,8 @@ const getToken = () => localStorage.getItem("token");
 export const getFavoritos = async () => {
   try {
     const token = getToken();
-    const response = await api.get("/api/favoritos/", {
+    // Ajustado para o prefixo de interacoes
+    const response = await api.get("/api/interacoes/favoritos-lugar/", {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data;
@@ -18,8 +19,9 @@ export const getFavoritos = async () => {
 export const addFavorito = async (lugarId) => {
   try {
     const token = getToken();
+    // Ajustado para o prefixo de interacoes
     const response = await api.post(
-      "/api/favoritos/add/",
+      "/api/interacoes/favoritos-lugar/",
       { lugar_id: lugarId },
       { headers: { Authorization: `Bearer ${token}` } }
     );
@@ -33,7 +35,8 @@ export const addFavorito = async (lugarId) => {
 export const removeFavorito = async (lugarId) => {
   try {
     const token = getToken();
-    const response = await api.delete("/api/favoritos/remove/", {
+    // Ajustado para o prefixo de interacoes
+    const response = await api.delete("/api/interacoes/favoritos-lugar/remover/", {
       headers: { Authorization: `Bearer ${token}` },
       data: { lugar_id: lugarId }
     });
