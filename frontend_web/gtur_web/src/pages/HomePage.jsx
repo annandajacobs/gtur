@@ -1,10 +1,11 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-import { getCategorias, getLugaresByCategoria, getPasseiosByCategory } from "../services/destination.service";
+import { getCategorias, getLugaresByCategoria, getPasseiosByCategory, getCombos } from "../services/destination.service";
 import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTideWid";
 import SobreNos from "../components/features/AboutUs/SobreNos";
+import PromoCard from "../components/common/PromoCard";
 import { Compass, Loader2, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
@@ -14,6 +15,7 @@ import Testimonials from '../components/features/Testimonials/Testimonials';
 function HomePage() {
   const navigate = useNavigate();
   const [categorias, setCategorias] = useState([]);
+  const [combos, setCombos] = useState([]);
   const [lugaresPorCategoria, setLugaresPorCategoria] = useState({});
   const [passeiosPorCategoria, setPasseiosPorCategoria] = useState({});
   const [loading, setLoading] = useState(true);
@@ -21,8 +23,14 @@ function HomePage() {
   useEffect(() => {
     const carregarDados = async () => {
       try {
-        const cats = await getCategorias();
+        // Carregar categorias e combos simultaneamente
+        const [cats, dadosCombos] = await Promise.all([
+          getCategorias(),
+          getCombos()
+        ]);
+        
         setCategorias(cats);
+        setCombos(dadosCombos);
 
         const resultLugares = {};
         const resultPasseios = {};
@@ -119,6 +127,22 @@ function HomePage() {
                 </p>
               </div>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* Seção de Combos e Promoções */}
+      {combos && combos.length > 0 && (
+        <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
+          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
+            <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
+              Combos e Promoções Imperdíveis
+            </h2>
+            <div className="promo-grid">
+              {combos.map(combo => (
+                <PromoCard key={combo.id} combo={combo} />
+              ))}
+            </div>
           </div>
         </section>
       )}

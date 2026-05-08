@@ -10,6 +10,7 @@ import ProfilePage from "./pages/ProfilePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import Footer from "./components/layout/Footer/Footer";
+import ComboDetailsPage from './pages/ComboDetailsPage';
 
 function AppLayout() {
   const location = useLocation();
@@ -27,6 +28,7 @@ function AppLayout() {
             <Route path="/registro" element={<RegisterPage />} />
             <Route path="/perfil" element={<ProfilePage />} />
             <Route path="/favoritos" element={<FavoritesPage />} />
+            <Route path="/detalhes-combo/:id" element={<ComboDetailsPage />} />
         </Routes>
       </div>
       {showFooter && <Footer />}
