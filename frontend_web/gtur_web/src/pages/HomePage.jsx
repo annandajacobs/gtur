@@ -12,6 +12,7 @@ import "../styles/home.css";
 import "../components/common/Carousel.css";
 import { useNavigate } from "react-router-dom";
 import Testimonials from '../components/features/Testimonials/Testimonials';
+import transladoImg from "../images/gtur_translado.png";
 
 function HomePage() {
   const navigate = useNavigate();
@@ -133,6 +134,46 @@ function HomePage() {
       </div>
 
       <Testimonials />
+
+      <section className="transfer-section">
+        <div className="transfer-container">
+          <div className="transfer-content">
+            <span className="transfer-badge">
+              <Compass size={18} />
+              Serviço Privado
+            </span>
+
+            <h2 className="transfer-title">
+              Translados de Aeroporto
+            </h2>
+
+            <p className="transfer-description">
+              Oferecemos translado do aeroporto até o seu hotel com total
+              segurança e pontualidade. Sua viagem começa com tranquilidade
+              a bordo dos nossos veículos de alto padrão.
+            </p>
+
+            <ul className="transfer-list">
+              <li>Recepção no desembarque</li>
+              <li>Veículo climatizado e confortável</li>
+              <li>Motorista experiente e cordial</li>
+            </ul>
+
+            <a href="#contato" className="transfer-button">
+              <MessageCircle size={18} />
+              Agendar translado
+            </a>
+          </div>
+
+          <div className="transfer-image-wrapper">
+            <img
+              src={transladoImg}
+              alt="Translado aeroporto"
+              className="transfer-image"
+            />
+          </div>
+        </div>
+      </section>
 
       <section id="contato" className="explore-section">
         <div className="explore-content">
