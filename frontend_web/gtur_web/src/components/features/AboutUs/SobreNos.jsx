@@ -36,7 +36,7 @@ const diferenciais = [
 
 const numeros = [
   { valor: "10+", label: "Anos de experiência" },
-  { valor: "5k+", label: "Viajantes atendidos" },
+  { valor: "1k+", label: "Viajantes atendidos" },
   { valor: "100%", label: "Passeios privativos" },
 ];
 
