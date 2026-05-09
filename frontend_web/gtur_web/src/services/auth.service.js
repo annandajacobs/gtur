@@ -2,9 +2,29 @@ import { api } from "../services/api.js";
 
 export const authService = {
 
-  register: async (nome, email, senha) => {
+  register: async (firstName, lastName, email, telefone, senha, confirmarSenha) => {
     try {
-      const response = await api.post('/api/usuarios/', { nome, email, senha });
+      const response = await api.post('/api/auth/cadastrar/', {
+        first_name: firstName,
+        last_name: lastName,
+        email,
+        telefone,
+        senha,
+        confirmar_senha: confirmarSenha,
+      });
+
+      const accessToken = response.data.access;
+      const refreshToken = response.data.refresh;
+      const user = response.data.usuario;
+
+      if (accessToken) {
+        localStorage.setItem('token', accessToken);
+        localStorage.setItem('refresh_token', refreshToken);
+      }
+
+      if (user) {
+        localStorage.setItem('user', JSON.stringify(user));
+      }
 
       return response.data;
 
@@ -13,23 +33,24 @@ export const authService = {
     }
   },
 
+
   login: async (email, senha) => {
     try {
-      const response = await api.post('/api/usuarios/login/', { email, senha });
+      const response = await api.post('/api/auth/login/', { email, senha });
 
-      const token = response.data.token;
+      const accessToken = response.data.access;
+      const refreshToken = response.data.refresh;
       const user = response.data.usuario;
 
-      if (token) {
-        localStorage.setItem('token', token);
-        console.log("Token salvo no localStorage");
+      if (accessToken) {
+        localStorage.setItem('token', accessToken);
+        localStorage.setItem('refresh_token', refreshToken);
       } else {
         console.error("Token não encontrado na resposta da API");
       }
 
       if (user) {
         localStorage.setItem('user', JSON.stringify(user));
-        console.log("Usuário salvo no localStorage");
       }
 
       return response.data;
@@ -41,6 +62,7 @@ export const authService = {
 
   logout: () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("refresh_token");
     localStorage.removeItem("user");
     window.location.href = "/login";
   },
@@ -60,12 +82,10 @@ export const authService = {
 
   updateUser: async (id, data) => {
     try {
-      const response = await api.put(`/api/usuarios/${id}`, data);
+      const response = await api.put(`/api/auth/usuarios/${id}/`, data);
 
       const updatedUser = response.data;
-
       localStorage.setItem("user", JSON.stringify(updatedUser));
-      console.log("Usuário atualizado no localStorage");
 
       return updatedUser;
 
@@ -76,10 +96,11 @@ export const authService = {
 
   deleteUser: async (id) => {
     try {
-      await api.delete(`/api/usuarios/${id}`);
+      await api.delete(`/api/auth/usuarios/${id}/`);
 
       localStorage.removeItem("user");
       localStorage.removeItem("token");
+      localStorage.removeItem("refresh_token");
 
       return { message: "Usuário deletado com sucesso" };
 
