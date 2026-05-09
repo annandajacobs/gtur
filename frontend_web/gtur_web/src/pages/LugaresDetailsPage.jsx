@@ -68,8 +68,6 @@ const DetailsPage = () => {
   const allPhotos = getImageUrls(local.fotos || []);
   const carouselImages = allPhotos.slice(1);
 
-  console.log(local);
-
   const favorite = isFavorite(local);
 
   const handleFavoriteClick = () => {
