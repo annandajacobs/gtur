@@ -339,6 +339,52 @@
   cursor: not-allowed;
 }
 
+.phone-input-custom {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 0 0.75rem;
+  background: white;
+  transition: all 0.2s;
+}
+
+.phone-input-custom:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.phone-input-custom input {
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 0.875rem 0.5rem;
+  width: 100%;
+  background: transparent;
+}
+
+.phone-input-custom:has(input:disabled) {
+  background: #f9fafb;
+  cursor: not-allowed;
+  color: #6b7280;
+}
+
+.phone-input-custom .PhoneInputCountry {
+  margin-right: 0.5rem;
+}
+
+.PhoneInputCountrySelect {
+  cursor: pointer;
+}
+
+.PhoneInputCountrySelectArrow {
+  color: #6b7280;
+}
+
+.phone-input-custom:hover {
+  border-color: #d1d5db;
+}
+
 @media (max-width: 768px) {
   .profile-header {
     flex-direction: column;

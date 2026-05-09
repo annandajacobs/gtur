@@ -1,0 +1,137 @@
+.promo-card {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: white;
+  border: 2px solid #eff6ff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.promo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+  border-color: #fff;
+}
+
+.promo-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1.5rem;
+  background: #ef4444;
+  color: white;
+  padding: 0.2rem 0.8rem;
+  border-radius: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  z-index: 5;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+  text-transform: uppercase;
+}
+
+.promo-content {
+  padding: 1.5rem;
+  padding-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.promo-content h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.promo-content p {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.promo-prices {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+
+.price-old {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.price-new {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #10b981;
+}
+
+.promo-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.promo-button:hover {
+  background: #1d4ed8;
+}
+
+.promo-button svg {
+  transition: transform 0.2s ease;
+}
+
+.promo-button:hover svg {
+  transform: translateX(5px);
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .promo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .promo-content {
+    padding: 1.25rem;
+    padding-top: 2.5rem;
+  }
+  
+  .price-new {
+    font-size: 1.5rem;
+  }
+}

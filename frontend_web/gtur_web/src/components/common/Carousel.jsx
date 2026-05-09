@@ -7,11 +7,11 @@ import './Carousel.css';
 
 const Carousel = ({ items, onItemClick, cardType = 'destination' }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  
+
   const getItemsPerPage = () => {
-    if (window.innerWidth >= 1280) return 4; 
-    if (window.innerWidth >= 1024) return 3; 
-    if (window.innerWidth >= 640) return 2; 
+    if (window.innerWidth >= 1280) return 4;
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
     return 1;
   };
 
@@ -27,57 +27,59 @@ const Carousel = ({ items, onItemClick, cardType = 'destination' }) => {
   }, []);
 
   const nextSlide = () => {
-    setCurrentIndex((prev) =>
-      prev + itemsPerPage >= items.length ? 0 : prev + itemsPerPage
-    );
+    setCurrentIndex((prev) => {
+      const nextIndex = prev + itemsPerPage;
+      return nextIndex >= items.length ? 0 : nextIndex;
+    });
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? Math.max(0, items.length - itemsPerPage) : prev - itemsPerPage
-    );
+    setCurrentIndex((prev) => {
+      const prevIndex = prev - itemsPerPage;
+      return prevIndex < 0 ? Math.max(0, items.length - itemsPerPage) : prevIndex;
+    });
   };
 
   const placeholder = cardType === 'destination' ? '/placeholder-image.jpg' : '/placeholder-tour.jpg';
 
   const itemsWithImages = items.map(item => ({
     ...item,
-    imagem: item.fotos?.[0]
-    ? getImageUrl(item.fotos[0])
-    : (item.imagem || placeholder),
+    fotos: item.fotos?.length > 0
+      ? [{ imagem: getImageUrl(item.fotos[0]) }]
+      : [{ imagem: placeholder }]
   }));
 
   const visibleItems = itemsWithImages.slice(currentIndex, currentIndex + itemsPerPage);
 
-  const displayItems = [...visibleItems];
-  while (displayItems.length < itemsPerPage && itemsWithImages.length > 0) {
-    displayItems.push(itemsWithImages[displayItems.length % itemsWithImages.length]);
-  }
-
   const renderCard = (item, index) => {
+    const uniqueKey = `${item.id || 'item'}-${currentIndex}-${index}`;
+
     if (cardType === 'tour') {
       return (
-        <TourCard 
-          key={`${item.id || item.id}-${index}`} 
+        <TourCard
+          key={uniqueKey}
           tour={item}
-          onClick={onItemClick} 
+          onClick={onItemClick}
         />
       );
     }
-    
     return (
-      <DestinationCard 
-        key={`${item.id || item.id}-${index}`} 
+      <DestinationCard
+        key={uniqueKey}
         destino={item}
-        onClick={onItemClick} 
+        onClick={onItemClick}
       />
     );
   };
 
+  if (!items || items.length === 0) {
+    return null;
+  }
+
   return (
     <div className="carousel-container">
       <div className="carousel-grid">
-        {displayItems.map((item, index) => renderCard(item, index))}
+        {visibleItems.map((item, index) => renderCard(item, index))}
       </div>
 
       {items.length > itemsPerPage && (
@@ -106,9 +108,8 @@ const Carousel = ({ items, onItemClick, cardType = 'destination' }) => {
           {Array.from({ length: Math.ceil(items.length / itemsPerPage) }).map((_, idx) => (
             <div
               key={idx}
-              className={`indicator-dot ${
-                Math.floor(currentIndex / itemsPerPage) === idx ? 'active' : ''
-              }`}
+              className={`indicator-dot ${Math.floor(currentIndex / itemsPerPage) === idx ? 'active' : ''
+                }`}
             />
           ))}
         </div>
