@@ -11,11 +11,12 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import "../styles/details.css";
 
-const defaultIcon = L.icon({
-  iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
+const customIcon = new L.Icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684908.png",
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+  popupAnchor: [0, -32],
 });
-L.Marker.prototype.options.icon = defaultIcon;
 
 const DetailsPage = () => {
   const { id } = useParams();
@@ -88,32 +89,24 @@ const DetailsPage = () => {
 
   return (
     <div className="details-page">
-
       <Helmet>
         <title>{`${local.nome} | Gtur - Explore Alagoas`}</title>
         <meta name="description" content={local.descricao?.substring(0, 160)} />
-        <meta property="og:title" content={`${local.nome} - Gtur`} />
-        <meta property="og:description" content="Confira detalhes, localização e fotos deste destino incrível em Alagoas." />
-        <meta property="og:image" content={allPhotos[0]} />
       </Helmet>
 
       <div className="hero-image-container">
         <img
           src={allPhotos[currentPhotoIndex]}
-          alt={`${local.nome} - foto ${currentPhotoIndex + 1}`}
+          alt={`${local.nome}`}
           className="hero-image"
         />
-
         <div className="hero-overlay"></div>
-
         <button onClick={() => navigate(-1)} className="floating-btn back-button">
           <ArrowLeft size={20} />
         </button>
-
         <button
           onClick={handleFavoriteClick}
           className="floating-btn favorite-button"
-          aria-label={favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
         >
           <Heart
             size={20}
@@ -121,77 +114,26 @@ const DetailsPage = () => {
             fill={favorite ? 'currentColor' : 'none'}
           />
         </button>
-
         {allPhotos.length > 1 && (
           <>
-            <button
-              onClick={prevPhoto}
-              className="carousel-nav-btn carousel-nav-prev"
-              aria-label="Foto anterior"
-            >
-              <ChevronLeft size={28} />
-            </button>
-
-            <button
-              onClick={nextPhoto}
-              className="carousel-nav-btn carousel-nav-next"
-              aria-label="Próxima foto"
-            >
-              <ChevronRight size={28} />
-            </button>
-
-            <div className="photo-indicators">
-              {allPhotos.map((_, index) => (
-                <button
-                  key={index}
-                  className={`photo-indicator ${index === currentPhotoIndex ? 'active' : ''}`}
-                  onClick={() => {}}
-                />
-              ))}
-            </div>
+            <button onClick={prevPhoto} className="carousel-nav-btn carousel-nav-prev"><ChevronLeft size={28} /></button>
+            <button onClick={nextPhoto} className="carousel-nav-btn carousel-nav-next"><ChevronRight size={28} /></button>
           </>
         )}
-
         <div className="hero-title-container">
           <h1 className="hero-title">{local.nome}</h1>
         </div>
       </div>
 
       <div className="content-container">
-
         {carouselImages.length > 0 && (
           <section className="section">
-            <div className="section-header">
-              <h2 className="section-title">Galeria de Fotos</h2>
-            </div>
-
+            <h2 className="section-title">Galeria de Fotos</h2>
             <div className="gallery-scroll-container">
-              <button className="gallery-scroll-btn gallery-scroll-prev"
-                onClick={() => {
-                  const box = document.getElementById("gallery-scroll-box");
-                  box.scrollLeft -= 300;
-                }}
-              >
-                <ChevronLeft size={22} />
-              </button>
-
-              <button className="gallery-scroll-btn gallery-scroll-next"
-                onClick={() => {
-                  const box = document.getElementById("gallery-scroll-box");
-                  box.scrollLeft += 300;
-                }}
-              >
-                <ChevronRight size={22} />
-              </button>
-
               <div id="gallery-scroll-box" className="photos-carousel">
                 {carouselImages.map((img, index) => (
                   <div key={index} className="carousel-item">
-                    <img
-                      src={img}
-                      alt={`${local.nome} - foto ${index + 2}`}
-                      className="carousel-image"
-                    />
+                    <img src={img} alt={`${local.nome}`} className="carousel-image" />
                   </div>
                 ))}
               </div>
@@ -206,12 +148,8 @@ const DetailsPage = () => {
 
         <section className="section">
           <h2 className="section-title">Localização</h2>
-
           {!hasCoords ? (
-            <div className="map-unavailable">
-              <MapPin size={48} />
-              <p>Coordenadas não disponíveis</p>
-            </div>
+            <div className="map-unavailable"><MapPin size={48} /><p>Coordenadas não disponíveis</p></div>
           ) : (
             <div className="map-container">
               <MapContainer
@@ -221,7 +159,8 @@ const DetailsPage = () => {
                 style={{ width: "100%", height: "100%" }}
               >
                 <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                <Marker position={[latitude, longitude]}>
+                {}
+                <Marker position={[latitude, longitude]} icon={customIcon}>
                   <Popup>{local.nome}</Popup>
                 </Marker>
               </MapContainer>
@@ -231,41 +170,14 @@ const DetailsPage = () => {
 
         <section className="section">
           <h2 className="section-title">Informações Úteis</h2>
-
           <div className="info-card">
             <div className="info-item">
-              <div className="info-icon-wrapper">
-                <MapPin size={20} />
-              </div>
+              <MapPin size={20} />
               <div className="info-content">
                 <span className="info-label">Endereço</span>
                 <span className="info-value">{local.endereco}</span>
               </div>
             </div>
-
-            {local.funcionamento && (
-              <div className="info-item">
-                <div className="info-icon-wrapper">
-                  <Clock size={20} />
-                </div>
-                <div className="info-content">
-                  <span className="info-label">Funcionamento</span>
-                  <span className="info-value">{local.funcionamento}</span>
-                </div>
-              </div>
-            )}
-
-            {local.contato && (
-              <div className="info-item">
-                <div className="info-icon-wrapper">
-                  <Phone size={20} />
-                </div>
-                <div className="info-content">
-                  <span className="info-label">Contato</span>
-                  <span className="info-value">{local.contato}</span>
-                </div>
-              </div>
-            )}
           </div>
         </section>
       </div>
