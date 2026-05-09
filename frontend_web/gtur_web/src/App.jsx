@@ -2,7 +2,8 @@ import "./App.css";
 import Header from "./components/layout/Header";
 import HomePage from "./pages/HomePage";
 import FavoritesPage from "./pages/FavoritesPage";
-import DetailsPage from "./pages/DetailsPage";
+import DetailsPage from "./pages/LugaresDetailsPage";
+import PasseioDetailPage from "./pages/PasseiosDetailsPage";
 import { AppProvider } from "./context/AppContext";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import MapPage from "./pages/MapPage";
@@ -10,6 +11,7 @@ import ProfilePage from "./pages/ProfilePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import Footer from "./components/layout/Footer/Footer";
+import ComboDetailsPage from './pages/ComboDetailsPage';
 
 function AppLayout() {
   const location = useLocation();
@@ -23,10 +25,12 @@ function AppLayout() {
           <Route path="/" element={<HomePage />} />
             <Route path="/mapa" element={<MapPage />} />
             <Route path="/detalhes/:id" element={<DetailsPage />} />
+            <Route path="/passeios/:id" element={<PasseioDetailPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/registro" element={<RegisterPage />} />
+            <Route path="/cadastro" element={<RegisterPage />} />
             <Route path="/perfil" element={<ProfilePage />} />
             <Route path="/favoritos" element={<FavoritesPage />} />
+            <Route path="/detalhes-combo/:id" element={<ComboDetailsPage />} />
         </Routes>
       </div>
       {showFooter && <Footer />}

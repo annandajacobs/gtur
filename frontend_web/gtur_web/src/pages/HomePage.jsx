@@ -1,10 +1,12 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-import { getCategorias, getLugaresByCategoria, getPasseiosByCategory } from "../services/destination.service";
+import { getCategorias, getLugaresByCategoria, getPasseios } from "../services/destination.service";
+import { getCombos } from "../services/combo.service";
 import Carousel from "../components/common/Carousel";
-import WeatherTideWidget from "../components/features/WeatherTideWid";
+import WeatherTideWidget from "../components/features/WeatherTide/WeatherTideWid";
 import SobreNos from "../components/features/AboutUs/SobreNos";
+import PromoCard from "../components/common/PromoCard";
 import { Compass, Loader2, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
@@ -13,19 +15,23 @@ import Testimonials from '../components/features/Testimonials/Testimonials';
 
 function HomePage() {
   const navigate = useNavigate();
+  const [combos, setCombos] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [lugaresPorCategoria, setLugaresPorCategoria] = useState({});
-  const [passeiosPorCategoria, setPasseiosPorCategoria] = useState({});
+  const [passeios, setPasseios] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const carregarDados = async () => {
       try {
-        const cats = await getCategorias();
+        const [cats, dadosCombos] = await Promise.all([
+          getCategorias(),
+          getCombos()
+        ]);
         setCategorias(cats);
+        setCombos(dadosCombos);
 
         const resultLugares = {};
-        const resultPasseios = {};
 
         for (const categoria of cats) {
           try {
@@ -35,18 +41,12 @@ function HomePage() {
             resultLugares[categoria.id] = [];
             console.error("Erro carregando categoria:", categoria.nome);
           }
-
-          try {
-            const passeios = await getPasseiosByCategory(categoria.id);
-            resultPasseios[categoria.id] = Array.isArray(passeios) ? passeios : [];
-          } catch (err) {
-            resultPasseios[categoria.id] = [];
-            console.error("Erro carregando passeios da categoria:", categoria.nome);
-          }
         }
 
+        const todosPasseios = await getPasseios();
+        setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
+
         setLugaresPorCategoria(resultLugares);
-        setPasseiosPorCategoria(resultPasseios);
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
       } finally {
@@ -66,10 +66,6 @@ function HomePage() {
     );
   }
 
-  // separar a categoria "Nossos Passeios" das demais
-  const categoriaNossosPasseios = categorias.find(
-    cat => cat.nome?.toLowerCase() === "nossos passeios"
-  );
   const outrasCategorias = categorias.filter(
     cat => cat.nome?.toLowerCase() !== "nossos passeios"
   );
@@ -78,7 +74,7 @@ function HomePage() {
     <div id="inicio" className="home-page">
 
       <Helmet>
-        <title>Gtur | Melhores Passeios em Maceió e Alagoas</title>
+        <title>Gtur</title>
         <meta name="description" content="Descubra Maceió com a Gtur. Passeios culturais, praias e experiências inesquecíveis em Alagoas." />
       </Helmet>
 
@@ -99,26 +95,35 @@ function HomePage() {
         </div>
       </section>
 
-      {categoriaNossosPasseios && (
-        <section className="nossos-passeios-section">
-          <div className="nossos-passeios-container">
-            <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
+      <section className="nossos-passeios-section">
+        <div className="nossos-passeios-container">
+          <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
 
-            {passeiosPorCategoria[categoriaNossosPasseios.id]?.length > 0 ? (
-              <Carousel
-                items={passeiosPorCategoria[categoriaNossosPasseios.id].filter(Boolean)}
-                cardType="tour"
-                onItemClick={(passeio) => {
-                  console.log("Passeio clicado:", passeio);
-                }}
-              />
-            ) : (
-              <div className="empty-category">
-                <p className="empty-text">
-                  Nenhum passeio encontrado ainda.
-                </p>
-              </div>
-            )}
+          {passeios.length > 0 ? (
+            <Carousel
+              items={passeios}
+              cardType="tour"
+              onItemClick={(passeio) => navigate(`/passeios/${passeio.id}`)}
+            />
+          ) : (
+            <div className="empty-category">
+              <p className="empty-text">Nenhum passeio encontrado ainda.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {combos && combos.length > 0 && (
+        <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
+          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
+            <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
+              Combos e Promoções Imperdíveis
+            </h2>
+            <div className="promo-grid">
+              {combos.map(combo => (
+                <PromoCard key={combo.id} combo={combo} />
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -126,6 +131,8 @@ function HomePage() {
       <div id="sobre">
         <SobreNos />
       </div>
+
+      <Testimonials />
 
       <section id="contato" className="explore-section">
         <div className="explore-content">
@@ -139,8 +146,6 @@ function HomePage() {
           </a>
         </div>
       </section>
-
-      <Testimonials />
 
       <section className="dicas-section">
         <div className="dicas-container">
@@ -172,15 +177,11 @@ function HomePage() {
                 <Carousel
                   items={lugares.filter(Boolean)}
                   cardType="destination"
-                  onItemClick={(lugar) => {
-                    navigate(`/detalhes/${lugar.id}`);
-                  }}
+                  onItemClick={(lugar) => navigate(`/detalhes/${lugar.id}`)}
                 />
               ) : (
                 <div className="empty-category">
-                  <p className="empty-text">
-                    Nenhum lugar encontrado nesta categoria ainda.
-                  </p>
+                  <p className="empty-text">Nenhum lugar encontrado nesta categoria ainda.</p>
                 </div>
               )}
             </section>
