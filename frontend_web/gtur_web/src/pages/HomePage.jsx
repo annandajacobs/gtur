@@ -1,7 +1,8 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-import { getCategorias, getLugaresByCategoria, getPasseiosByCategory, getCombos } from "../services/destination.service";
+// CORREÇÃO: Adicionado getPasseios no import abaixo
+import { getCategorias, getLugaresByCategoria, getPasseios, getCombos } from "../services/destination.service";
 import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTide/WeatherTideWid";
 import SobreNos from "../components/features/AboutUs/SobreNos";
@@ -16,7 +17,6 @@ function HomePage() {
   const navigate = useNavigate();
   const [combos, setCombos] = useState([]);
   const [categorias, setCategorias] = useState([]);
-  const [combos, setCombos] = useState([]);
   const [lugaresPorCategoria, setLugaresPorCategoria] = useState({});
   const [passeios, setPasseios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,15 +24,19 @@ function HomePage() {
   useEffect(() => {
     const carregarDados = async () => {
       try {
-        const [cats, dadosCombos] = await Promise.all([
+        const [cats, dadosCombos, todosPasseios] = await Promise.all([
           getCategorias(),
-          getCombos()
+          getCombos(),
+          getPasseios() // Agora a função existe no escopo
         ]);
+
         setCategorias(cats);
         setCombos(dadosCombos);
+        setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
 
         const resultLugares = {};
 
+        // Busca lugares para cada categoria
         for (const categoria of cats) {
           try {
             const lugares = await getLugaresByCategoria(categoria.id);
@@ -42,9 +46,6 @@ function HomePage() {
             console.error("Erro carregando categoria:", categoria.nome);
           }
         }
-
-        const todosPasseios = await getPasseios();
-        setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
 
         setLugaresPorCategoria(resultLugares);
       } catch (error) {
@@ -72,7 +73,6 @@ function HomePage() {
 
   return (
     <div id="inicio" className="home-page">
-
       <Helmet>
         <title>Gtur</title>
         <meta name="description" content="Descubra Maceió com a Gtur. Passeios culturais, praias e experiências inesquecíveis em Alagoas." />
@@ -95,10 +95,10 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Seção de Passeios */}
       <section className="nossos-passeios-section">
         <div className="nossos-passeios-container">
           <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
-
           {passeios.length > 0 ? (
             <Carousel
               items={passeios}
@@ -113,22 +113,7 @@ function HomePage() {
         </div>
       </section>
 
-      {combos && combos.length > 0 && (
-        <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
-          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
-            <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
-              Combos e Promoções Imperdíveis
-            </h2>
-            <div className="promo-grid">
-              {combos.map(combo => (
-                <PromoCard key={combo.id} combo={combo} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Seção de Combos e Promoções */}
+      {/* Seção de Combos e Promoções (DUPLICATA REMOVIDA) */}
       {combos && combos.length > 0 && (
         <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
@@ -173,6 +158,7 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Seções Dinâmicas de Lugares (Categorias) */}
       <div className="categories-container">
         {outrasCategorias.map((cat) => {
           const lugares = lugaresPorCategoria[cat.id] || [];
