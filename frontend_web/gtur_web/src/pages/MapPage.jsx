@@ -19,6 +19,7 @@ const MapPage = () => {
     praia: "Praias",
     cultura: "Passeios Culturais",
     lazer: "Lazer",
+    nossos_passeios: "Nossos Passeios"
   };
 
   useEffect(() => {
@@ -99,7 +100,7 @@ const MapPage = () => {
   return (
     <>
       <Helmet>
-        <title>Mapa Interativo | Gtur - Explore Alagoas</title>
+        <title>Mapa Interativo | Gtur </title>
         <meta name="description" content="Encontre praias, museus e pontos turísticos em Alagoas através do nosso mapa com geolocalização em tempo real." />
         <meta property="og:title" content="Mapa Interativo Gtur" />
         <meta property="og:description" content="Veja a distância e o tempo de chegada aos melhores destinos de Maceió." />

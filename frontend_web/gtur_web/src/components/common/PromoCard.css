@@ -4,7 +4,7 @@
   border-radius: 1.25rem;
   overflow: hidden;
   background: white;
-  border: 2px solid #eff6ff; /* Borda suave para destacar */
+  border: 2px solid #eff6ff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
   transition: all 0.3s ease;
   cursor: pointer;
@@ -16,17 +16,17 @@
 .promo-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
-  border-color: #3b82f6;
+  border-color: #fff;
 }
 
 /* Badge de Oferta */
 .promo-badge {
   position: absolute;
   top: 1rem;
-  left: 1rem;
-  background: #ef4444; /* Vermelho vibrante para atenção */
+  left: 1.5rem;
+  background: #ef4444;
   color: white;
-  padding: 0.4rem 0.8rem;
+  padding: 0.2rem 0.8rem;
   border-radius: 2rem;
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@
 
 .promo-content {
   padding: 1.5rem;
-  padding-top: 3rem; /* Espaço para o badge não cobrir o título */
+  padding-top: 3rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -59,10 +59,9 @@
   color: #6b7280;
   line-height: 1.5;
   margin-bottom: 1.5rem;
-  flex: 1; /* Empurra os preços para o fundo */
+  flex: 1;
 }
 
-/* Área de Preços */
 .promo-prices {
   display: flex;
   flex-direction: column;
@@ -79,10 +78,9 @@
 .price-new {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #10b981; /* Verde esmeralda para o preço novo */
+  color: #10b981;
 }
 
-/* Botão de Ação */
 .promo-button {
   width: 100%;
   display: flex;
@@ -110,7 +108,6 @@
   transform: translateX(5px);
 }
 
-/* Grid Layout para a seção na Home */
 .promo-grid {
   display: grid;
   grid-template-columns: 1fr;

@@ -1,10 +1,27 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import React, { createContext, useState, useEffect, useCallback } from "react";
-import { getFavoritos, addFavorito, removeFavorito } from "../services/favoritos.service";
+import React, { createContext, useState, useEffect, useCallback, useMemo } from "react";
+import {
+  getFavoritosPasseios,
+  addFavoritoPasseios,
+  removeFavoritoPasseios,
+} from "../services/favoritosPasseios.service.js";
+import {
+  getFavoritosLugares,
+  addFavoritoLugar,
+  removeFavoritoLugar,
+} from "../services/favoritosLugares.service.js";
 import { useNavigate } from "react-router-dom";
 import { authService } from "../services/auth.service.js";
-// import { getLocalById } from "../services/locais.service";
-// import { categoriaMap } from "../constantes/categorias";
+import { categoriaMap } from "../constantes/categorias.js";
+
+const CATEGORIA_PASSEIOS = categoriaMap[4];
+const CATEGORIAS_LUGARES = Object.values(categoriaMap).filter(
+  (c) => c !== CATEGORIA_PASSEIOS
+);
+const EMPTY_FAVORITES = Object.values(categoriaMap).reduce(
+  (acc, nome) => ({ ...acc, [nome]: [] }),
+  {}
+);
 
 const AppContext = createContext();
 export default AppContext;
@@ -15,31 +32,62 @@ export const AppProvider = ({ children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [user, setUser] = useState(authService.getCurrentUser());
 
-  const [favorites, setFavorites] = useState({
-    Praias: [],
-    "Passeios Culturais": [],
-    Lazer: [],
-  });
-
-  const [favoritePlaces, setFavoritePlaces] = useState([]);
+  const [favorites, setFavorites] = useState(EMPTY_FAVORITES);
   const [isLoadingFavorites, setIsLoadingFavorites] = useState(false);
 
   const loadFavorites = useCallback(async () => {
     if (!user) {
-      setFavorites({ Praias: [], "Passeios Culturais": [], Lazer: [] });
+      setFavorites(EMPTY_FAVORITES);
       return;
     }
 
     try {
       setIsLoadingFavorites(true);
-      const data = await getFavoritos();
-      const newFavorites = data.categorias || { Praias: [], "Passeios Culturais": [], Lazer: [] };
-      setFavorites(newFavorites);
+
+      const [lugaresFavoritos, passeiosFavoritos] = await Promise.all([
+        getFavoritosLugares(),
+        getFavoritosPasseios(),
+      ]);
+
+      const lugaresMap = new Map();
+      lugaresFavoritos.forEach(fav => {
+        if (fav.lugar && fav.lugar.id) {
+          lugaresMap.set(fav.lugar.id, fav.lugar);
+        }
+      });
+      const lugares = Array.from(lugaresMap.values());
+
+      const passeiosMap = new Map();
+      passeiosFavoritos.forEach(fav => {
+        if (fav.passeio && fav.passeio.id) {
+          passeiosMap.set(fav.passeio.id, fav.passeio);
+        }
+      });
+      const passeios = Array.from(passeiosMap.values());
+
+      const categorizados = { ...EMPTY_FAVORITES };
+
+      lugares.forEach(lugar => {
+        const categoria = lugar.categoria?.nome || lugar.categoria_nome;
+        if (categoria && categorizados[categoria] !== undefined) {
+          if (!categorizados[categoria].some(item => item.id === lugar.id)) {
+            categorizados[categoria].push(lugar);
+          }
+        }
+      });
+
+      if (categorizados["Nossos Passeios"] !== undefined) {
+        categorizados["Nossos Passeios"] = passeios;
+      }
+
+      setFavorites(categorizados);
+
     } catch (err) {
       console.error("Erro ao carregar favoritos:", err);
       if (err.response?.status === 401) {
         authService.logout();
         setUser(null);
+        setFavorites(EMPTY_FAVORITES);
       }
     } finally {
       setIsLoadingFavorites(false);
@@ -49,19 +97,6 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     loadFavorites();
   }, [loadFavorites]);
-
-  const loadFavoritePlaces = useCallback(() => {
-    try {
-      const resultados = Object.values(favorites).flat();
-      setFavoritePlaces(resultados);
-    } catch (err) {
-      console.error("Erro ao carregar lugares favoritos completos", err);
-    }
-  }, [favorites]);
-
-  useEffect(() => {
-    if (user) loadFavoritePlaces();
-  }, [favorites, user, loadFavoritePlaces]);
 
   const toggleFavorite = async (lugar) => {
     if (!user) {
@@ -78,60 +113,81 @@ export const AppProvider = ({ children }) => {
       return;
     }
 
+    const isPasseio = categoria === CATEGORIA_PASSEIOS;
+
     try {
-      const isFav = favorites[categoria]?.some(
-        (fav) => fav.id === itemId
-      );
+      const isFav = favorites[categoria]?.some((fav) => fav.id === itemId);
 
       let newFavorites;
 
       if (isFav) {
-        await removeFavorito(itemId);
+        if (isPasseio) {
+          await removeFavoritoPasseios(itemId);
+        } else {
+          await removeFavoritoLugar(itemId);
+        }
 
         newFavorites = {
           ...favorites,
-          [categoria]: favorites[categoria].filter(
-            (fav) => fav.id !== itemId
-          ),
+          [categoria]: favorites[categoria].filter((fav) => fav.id !== itemId),
         };
       } else {
-        await addFavorito(itemId);
+        if (isPasseio) {
+          await addFavoritoPasseios(itemId);
+        } else {
+          await addFavoritoLugar(itemId);
+        }
 
-        newFavorites = {
-          ...favorites,
-          [categoria]: [...(favorites[categoria] || []), lugar],
-        };
+        if (!favorites[categoria]?.some(fav => fav.id === itemId)) {
+          newFavorites = {
+            ...favorites,
+            [categoria]: [...(favorites[categoria] || []), lugar],
+          };
+        } else {
+          newFavorites = favorites;
+        }
       }
 
       setFavorites(newFavorites);
-
     } catch (err) {
       console.error("Erro ao toggle favorito:", err);
-
       if (err.response?.status === 401) {
         authService.logout();
         setUser(null);
+        setFavorites(EMPTY_FAVORITES);
       }
-
       await loadFavorites();
     }
   };
 
   const isFavorite = (lugar) => {
+    if (!lugar) return false;
+    
     const categoria = lugar.categoria?.nome;
     const itemId = lugar.id;
 
-    return categoria
-      ? favorites[categoria]?.some(fav => fav.id === itemId)
+    return categoria && itemId
+      ? favorites[categoria]?.some((fav) => fav.id === itemId) || false
       : false;
   };
 
   const logout = () => {
     authService.logout();
     setUser(null);
-    setFavorites({ Praias: [], "Passeios Culturais": [], Lazer: [] });
-    setFavoritePlaces([]);
+    setFavorites(EMPTY_FAVORITES);
+    setMenuOpen(false);
   };
+
+  const uniqueFavoritePlaces = useMemo(() => {
+    const allPlaces = Object.values(favorites).flat();
+    const uniqueMap = new Map();
+    allPlaces.forEach(place => {
+      if (place && place.id) {
+        uniqueMap.set(place.id, place);
+      }
+    });
+    return Array.from(uniqueMap.values());
+  }, [favorites]);
 
   return (
     <AppContext.Provider
@@ -139,12 +195,11 @@ export const AppProvider = ({ children }) => {
         user,
         setUser,
         favorites,
-        favoritePlaces,
+        favoritePlaces: uniqueFavoritePlaces,
         isLoadingFavorites,
         toggleFavorite,
         isFavorite,
         loadFavorites,
-        loadFavoritePlaces,
         logout,
         menuOpen,
         setMenuOpen,

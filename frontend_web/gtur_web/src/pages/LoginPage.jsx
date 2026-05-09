@@ -1,13 +1,14 @@
-/* eslint-disable no-unused-vars */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { authService } from '../services/auth.service';
+import AppContext from "../context/AppContext";
 import "../styles/login.css";
 
 const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { setUser } = useContext(AppContext); 
   const [formData, setFormData] = useState({
     email: '',
     senha: '',
@@ -42,7 +43,8 @@ const LoginPage = () => {
     setError('');
 
     try {
-      await authService.login(formData.email, formData.senha);
+      const data = await authService.login(formData.email, formData.senha);
+      setUser(data.usuario);
       
       const redirectUrl = localStorage.getItem('redirectAfterLogin');
       if (redirectUrl) {

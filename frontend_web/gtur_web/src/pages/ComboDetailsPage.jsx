@@ -38,7 +38,6 @@ function ComboDetailsPage() {
 
   return (
     <div className="combo-details-page">
-      {/* Botão Voltar ajustado para usar navigate(-1) */}
       <button onClick={() => navigate(-1)} className="back-btn">
         <ArrowLeft size={20} /> Voltar para promoções
       </button>
@@ -48,16 +47,13 @@ function ComboDetailsPage() {
       
       <div className="passeios-inclusos">
         <h3>O que está incluso neste combo:</h3>
-        {/* Adicionei a classe passeios-list */}
         <ul className="passeios-list">
-          {/* Mudei combo.passeios_detalhes para combo.passeios que é o padrão do serializer */}
           {combo.passeios?.map(p => (
             <li key={p.id} className="passeio-item">
               <CheckCircle size={24} color="#10b981" className="check-icon" /> 
               <span className="passeio-nome">{p.nome}</span>
             </li>
           ))}
-          {/* Fallback se não houver passeios */}
           {(!combo.passeios || combo.passeios.length === 0) && (
             <p>Nenhum passeio vinculado a este combo.</p>
           )}

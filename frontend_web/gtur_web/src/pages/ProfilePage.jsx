@@ -1,23 +1,32 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, LogOut, Trash2, Save, AlertCircle, CheckCircle } from 'lucide-react';
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
+
 import { authService } from '../services/auth.service';
 import "../styles/profile.css";
 import AppContext from '../context/AppContext';
 
 const ProfilePage = () => {
   const navigate = useNavigate();
-  const { user, setUser,logout } = useContext(AppContext);
+  const { user, setUser, logout } = useContext(AppContext);
+
   const [editing, setEditing] = useState(false);
+
   const [formData, setFormData] = useState({
-    nome: '',
+    first_name: '',
+    last_name: '',
     email: '',
+    telefone: '',
   });
+
   const [passwordData, setPasswordData] = useState({
     senhaAtual: '',
     novaSenha: '',
     confirmarNovaSenha: '',
   });
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -25,15 +34,21 @@ const ProfilePage = () => {
 
   useEffect(() => {
     const currentUser = authService.getCurrentUser();
+
     if (!currentUser) {
       navigate('/login');
       return;
     }
+
     setUser(currentUser);
+
     setFormData({
-      nome: currentUser.nome,
-      email: currentUser.email,
+      first_name: currentUser.first_name || '',
+      last_name: currentUser.last_name || '',
+      email: currentUser.email || '',
+      telefone: currentUser.telefone || '',
     });
+
   }, [navigate]);
 
   const handleChange = (e) => {
@@ -45,24 +60,44 @@ const ProfilePage = () => {
     setSuccess('');
   };
 
-  const handlePasswordChange = (e) => {
-    setPasswordData({
-      ...passwordData,
-      [e.target.name]: e.target.value,
+  const handlePhoneChange = (value) => {
+    setFormData({
+      ...formData,
+      telefone: value,
     });
+    setError('');
   };
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
+
+    if (!formData.first_name.trim()) {
+      setError('Nome é obrigatório');
+      return;
+    }
+
+    if (!formData.last_name.trim()) {
+      setError('Sobrenome é obrigatório');
+      return;
+    }
+
+    if (!formData.telefone || !isValidPhoneNumber(formData.telefone)) {
+      setError('Telefone inválido');
+      return;
+    }
+
     setLoading(true);
     setError('');
     setSuccess('');
 
     try {
-      await authService.updateUser(user.id, formData);
-      setUser({ ...user, ...formData });
+      const updated = await authService.updateUser(user.id, formData);
+
+      setUser(updated);
+
       setSuccess('Perfil atualizado com sucesso!');
       setEditing(false);
+
     } catch (err) {
       setError(err.error || 'Erro ao atualizar perfil');
     } finally {
@@ -70,16 +105,23 @@ const ProfilePage = () => {
     }
   };
 
+  const handlePasswordChange = (e) => {
+    setPasswordData({
+      ...passwordData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   const handleUpdatePassword = async (e) => {
     e.preventDefault();
-    
+
     if (passwordData.novaSenha !== passwordData.confirmarNovaSenha) {
       setError('As senhas não coincidem');
       return;
     }
 
-    if (passwordData.novaSenha.length < 6) {
-      setError('A nova senha deve ter no mínimo 6 caracteres');
+    if (passwordData.novaSenha.length < 8) {
+      setError('A nova senha deve ter no mínimo 8 caracteres');
       return;
     }
 
@@ -88,13 +130,17 @@ const ProfilePage = () => {
     setSuccess('');
 
     try {
-      await authService.updateUser(user.id, { senha: passwordData.novaSenha });
+      await authService.updateUser(user.id, {
+        senha: passwordData.novaSenha,
+      });
+
       setSuccess('Senha alterada com sucesso!');
       setPasswordData({
         senhaAtual: '',
         novaSenha: '',
         confirmarNovaSenha: '',
       });
+
     } catch (err) {
       setError(err.error || 'Erro ao alterar senha');
     } finally {
@@ -132,9 +178,13 @@ const ProfilePage = () => {
             <User size={48} />
           </div>
           <div className="profile-info">
-            <h1 className="profile-name">{user.nome}</h1>
+            <h1 className="profile-name">
+              {user.first_name} {user.last_name}
+            </h1>
             <p className="profile-email">{user.email}</p>
+            {user.telefone && <p className="profile-phone">{user.telefone}</p>}
           </div>
+
           <button onClick={handleLogout} className="logout-btn">
             <LogOut size={20} />
             <span>Sair</span>
@@ -166,17 +216,15 @@ const ProfilePage = () => {
           </div>
 
           <form onSubmit={handleUpdateProfile} className="profile-form">
+
             <div className="form-group">
-              <label htmlFor="nome" className="form-label">
-                Nome Completo
-              </label>
+              <label className="form-label">Nome</label>
               <div className="input-wrapper">
                 <User size={20} className="input-icon" />
                 <input
                   type="text"
-                  id="nome"
-                  name="nome"
-                  value={formData.nome}
+                  name="first_name"
+                  value={formData.first_name}
                   onChange={handleChange}
                   className="form-input"
                   disabled={!editing}
@@ -185,14 +233,26 @@ const ProfilePage = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="email" className="form-label">
-                Email
-              </label>
+              <label className="form-label">Sobrenome</label>
+              <div className="input-wrapper">
+                <User size={20} className="input-icon" />
+                <input
+                  type="text"
+                  name="last_name"
+                  value={formData.last_name}
+                  onChange={handleChange}
+                  className="form-input"
+                  disabled={!editing}
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Email</label>
               <div className="input-wrapper">
                 <Mail size={20} className="input-icon" />
                 <input
                   type="email"
-                  id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -202,20 +262,37 @@ const ProfilePage = () => {
               </div>
             </div>
 
+            <div className="form-group">
+              <label className="form-label">Telefone</label>
+
+              <PhoneInput
+                defaultCountry="BR"
+                value={formData.telefone}
+                onChange={handlePhoneChange}
+                disabled={!editing}
+                className="phone-input-custom"
+              />
+            </div>
+
             {editing && (
               <div className="form-actions">
                 <button
                   type="button"
                   onClick={() => {
                     setEditing(false);
-                    setFormData({ nome: user.nome, email: user.email });
+                    setFormData({
+                      first_name: user.first_name,
+                      last_name: user.last_name,
+                      email: user.email,
+                      telefone: user.telefone,
+                    });
                   }}
                   className="cancel-btn"
-                  disabled={loading}
                 >
                   Cancelar
                 </button>
-                <button type="submit" className="save-btn" disabled={loading}>
+
+                <button type="submit" className="save-btn">
                   <Save size={20} />
                   <span>Salvar Alterações</span>
                 </button>
@@ -290,7 +367,7 @@ const ProfilePage = () => {
         </div>
 
         <div className="profile-section danger-section">
-          <h2 className="section-title">Zona de Perigo</h2>
+          <h2 className="section-title">Excluir conta</h2>
           <p className="danger-text">
             Ao deletar sua conta, todos os seus dados serão permanentemente removidos.
           </p>
