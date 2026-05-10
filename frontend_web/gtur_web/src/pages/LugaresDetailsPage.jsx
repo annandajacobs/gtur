@@ -89,19 +89,13 @@ const DetailsPage = () => {
     <div className="details-page">
       <Helmet><title>{`${local.nome} | Gtur`}</title></Helmet>
 
-      {/* Hero Section Restaurada */}
       <div className="hero-image-container">
         <img src={allPhotos[currentPhotoIndex]} alt={local.nome} className="hero-image" />
         <div className="hero-overlay"></div>
-        
-        <button onClick={() => navigate(-1)} className="floating-btn back-button">
-          <ArrowLeft size={20} />
-        </button>
-
+        <button onClick={() => navigate(-1)} className="floating-btn back-button"><ArrowLeft size={20} /></button>
         <button onClick={() => toggleFavorite(local)} className="floating-btn favorite-button">
           <Heart size={20} className={favorite ? 'filled' : ''} fill={favorite ? 'currentColor' : 'none'} />
         </button>
-
         {allPhotos.length > 1 && (
           <>
             <button onClick={prevPhoto} className="carousel-nav-btn carousel-nav-prev"><ChevronLeft size={28} /></button>
@@ -117,146 +111,80 @@ const DetailsPage = () => {
       </div>
 
       <div className="content-container">
-        {/* Sobre o Local */}
         <section className="section">
-          <h2 className="section-title">Sobre o Local</h2>
+          <div className="section-header">
+            <h2 className="section-title">Sobre o Local</h2>
+            <button onClick={() => navigate(`/reservar/${id}`)} className="reserva-btn-details">
+              <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+                alt="WA" 
+                width="20" 
+              /> 
+              Reservar este Passeio
+            </button>
+          </div>
           <p className="description-text">{local.descricao}</p>
         </section>
 
-        {/* Galeria Restaurada */}
         {carouselImages.length > 0 && (
           <section className="section">
-            <div className="section-header">
-              <h2 className="section-title">Galeria de Fotos</h2>
-            </div>
+            <h2 className="section-title">Galeria de Fotos</h2>
             <div className="gallery-scroll-container">
-              <button className="gallery-scroll-btn gallery-scroll-prev" onClick={() => document.getElementById("gallery-scroll-box").scrollLeft -= 300}>
-                <ChevronLeft size={22} />
-              </button>
-              <button className="gallery-scroll-btn gallery-scroll-next" onClick={() => document.getElementById("gallery-scroll-box").scrollLeft += 300}>
-                <ChevronRight size={22} />
-              </button>
+              <button className="gallery-scroll-btn gallery-scroll-prev" onClick={() => document.getElementById("gallery-scroll-box").scrollLeft -= 300}><ChevronLeft size={22} /></button>
+              <button className="gallery-scroll-btn gallery-scroll-next" onClick={() => document.getElementById("gallery-scroll-box").scrollLeft += 300}><ChevronRight size={22} /></button>
               <div id="gallery-scroll-box" className="photos-carousel">
                 {carouselImages.map((img, index) => (
-                  <div key={index} className="carousel-item">
-                    <img src={img} alt={`${local.nome} - foto ${index + 2}`} className="carousel-image" />
-                  </div>
+                  <div key={index} className="carousel-item"><img src={img} alt={local.nome} className="carousel-image" /></div>
                 ))}
               </div>
             </div>
           </section>
         )}
 
-        {/* Avaliações Restauradas e Corrigidas */}
         <section className="section reviews-section">
-          <h2 className="section-title"><MessageSquare size={24} /> Avaliações e Comentários</h2>
-          
+          <h2 className="section-title"><MessageSquare size={24} /> Avaliações</h2>
           <div className="review-form-container">
-            <h3>Deixe sua opinião</h3>
-            {user ? (
-              <form onSubmit={handleEnviarAvaliacao} className="review-form">
-                <div className="star-rating">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      size={32}
-                      className={`star-icon ${(hoverNota || nota) >= star ? 'active' : ''}`}
-                      onClick={() => setNota(star)}
-                      onMouseEnter={() => setHoverNota(star)}
-                      onMouseLeave={() => setHoverNota(0)}
-                      fill={(hoverNota || nota) >= star ? "currentColor" : "none"}
-                    />
-                  ))}
-                  {/* Restaurado o Label de nota */}
-                  <span className="rating-label">{nota > 0 ? `${nota} estrelas` : "Selecione uma nota"}</span>
-                </div>
-                <textarea
-                  placeholder="Conte sua experiência neste lugar..."
-                  value={comentario}
-                  onChange={(e) => setComentario(e.target.value)}
-                  required
-                />
-                <button type="submit" disabled={enviando} className="submit-review-btn">
-                  {enviando ? "Enviando..." : <>Enviar Comentário <Send size={18} /></>}
-                </button>
-              </form>
-            ) : (
-              <div className="login-prompt">
-                <p>Você precisa estar logado para avaliar este lugar.</p>
-                <button onClick={() => navigate("/login")} className="back-btn">Fazer Login</button>
+            <form onSubmit={handleEnviarAvaliacao} className="review-form">
+              <div className="star-rating">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} size={32} className={`star-icon ${(hoverNota || nota) >= star ? 'active' : ''}`} onClick={() => setNota(star)} onMouseEnter={() => setHoverNota(star)} onMouseLeave={() => setHoverNota(0)} fill={(hoverNota || nota) >= star ? "currentColor" : "none"} />
+                ))}
+                <span className="rating-label">{nota > 0 ? `${nota} estrelas` : "Selecione uma nota"}</span>
               </div>
-            )}
+              <textarea placeholder="Conte sua experiência..." value={comentario} onChange={(e) => setComentario(e.target.value)} required />
+              <button type="submit" disabled={enviando} className="submit-review-btn">{enviando ? "Enviando..." : <>Enviar Comentário <Send size={18} /></>}</button>
+            </form>
           </div>
 
           <div className="reviews-list">
-            {avaliacoes.length > 0 ? (
-              avaliacoes.map((av) => (
-                <div key={av.id} className="review-card">
-                  <div className="review-header-wrapper">
-                    <div className="user-meta">
-                      <div className="user-avatar-small"><User size={16} /></div>
-                      <span className="user-email-text">{av.usuario_email || av.usuario}</span>
-                    </div>
-                    <div className="review-rating-date">
-                      <div className="posted-stars-row">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} size={16} fill={i < av.nota ? "#f59e0b" : "none"} color={i < av.nota ? "#f59e0b" : "#d1d5db"} />
-                        ))}
-                      </div>
-                      <span className="posted-date-text">{new Date(av.criado_em).toLocaleDateString('pt-BR')}</span>
-                    </div>
-                  </div>
-                  <p className="posted-review-text">{av.comentario}</p>
+            {avaliacoes.map((av) => (
+              <div key={av.id} className="review-card">
+                <div className="review-header-wrapper">
+                  <div className="user-meta"><div className="user-avatar-small"><User size={16} /></div><span className="user-email-text">{av.usuario_email || av.usuario}</span></div>
+                  <div className="review-rating-date"><div className="posted-stars-row">{[...Array(5)].map((_, i) => (<Star key={i} size={16} fill={i < av.nota ? "#f59e0b" : "none"} color={i < av.nota ? "#f59e0b" : "#d1d5db"} />))}</div><span className="posted-date-text">{new Date(av.criado_em).toLocaleDateString('pt-BR')}</span></div>
                 </div>
-              ))
-            ) : (
-              <p className="no-reviews">Este lugar ainda não possui avaliações. Seja o primeiro!</p>
-            )}
+                <p className="posted-review-text">{av.comentario}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Localização ao final */}
         <section className="section">
           <h2 className="section-title">Localização</h2>
-          {local.latitude && local.longitude && (
-            <div className="map-container">
-              <MapContainer center={[local.latitude, local.longitude]} zoom={15} style={{ width: "100%", height: "100%" }}>
-                <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                <Marker position={[local.latitude, local.longitude]} icon={customIcon}><Popup>{local.nome}</Popup></Marker>
-              </MapContainer>
-            </div>
-          )}
+          <div className="map-container">
+            <MapContainer center={[local.latitude, local.longitude]} zoom={15} style={{ width: "100%", height: "100%" }}>
+              <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+              <Marker position={[local.latitude, local.longitude]} icon={customIcon}><Popup>{local.nome}</Popup></Marker>
+            </MapContainer>
+          </div>
         </section>
 
-        {/* Informações Úteis Restauradas */}
         <section className="section">
           <h2 className="section-title">Informações Úteis</h2>
           <div className="info-card">
-            <div className="info-item">
-              <div className="info-icon-wrapper"><MapPin size={20} /></div>
-              <div className="info-content">
-                <span className="info-label">Endereço</span>
-                <span className="info-value">{local.endereco}</span>
-              </div>
-            </div>
-            {local.funcionamento && (
-              <div className="info-item">
-                <div className="info-icon-wrapper"><Clock size={20} /></div>
-                <div className="info-content">
-                  <span className="info-label">Funcionamento</span>
-                  <span className="info-value">{local.funcionamento}</span>
-                </div>
-              </div>
-            )}
-            {local.contato && (
-              <div className="info-item">
-                <div className="info-icon-wrapper"><Phone size={20} /></div>
-                <div className="info-content">
-                  <span className="info-label">Contato</span>
-                  <span className="info-value">{local.contato}</span>
-                </div>
-              </div>
-            )}
+            <div className="info-item"><div className="info-icon-wrapper"><MapPin size={20} /></div><div className="info-content"><span className="info-label">Endereço</span><span className="info-value">{local.endereco}</span></div></div>
+            {local.funcionamento && (<div className="info-item"><div className="info-icon-wrapper"><Clock size={20} /></div><div className="info-content"><span className="info-label">Funcionamento</span><span className="info-value">{local.funcionamento}</span></div></div>)}
+            {local.contato && (<div className="info-item"><div className="info-icon-wrapper"><Phone size={20} /></div><div className="info-content"><span className="info-label">Contato</span><span className="info-value">{local.contato}</span></div></div>)}
           </div>
         </section>
       </div>

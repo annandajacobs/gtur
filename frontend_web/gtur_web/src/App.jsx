@@ -15,6 +15,7 @@ import ComboDetailsPage from './pages/ComboDetailsPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordConfirmPage from './pages/ResetPasswordConfirmPage';
 import SugestaoPage from './pages/SugestaoPage';
+import ReservaPage from './pages/ReservaPage';
 
 function AppLayout() {
   const location = useLocation();
@@ -37,6 +38,7 @@ function AppLayout() {
             <Route path="/recuperar-senha" element={<ForgotPasswordPage />} />
             <Route path="/api/auth/password-reset-confirm/:uid/:token" element={<ResetPasswordConfirmPage />} />
             <Route path="/sugestao" element={<SugestaoPage />} />
+            <Route path="/reservar/:id" element={<ReservaPage />} />
         </Routes>
       </div>
       {showFooter && <Footer />}
