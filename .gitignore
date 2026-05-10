@@ -1,6 +1,0 @@
-# Ignorar pastas legadas e módulos na raiz
-backend/
-node_modules/
-
-# Ignorar módulos específicos das subpastas
-frontend_web/gtur_web/node_modules/
