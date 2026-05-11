@@ -22,17 +22,6 @@ export default function TourCard({ tour, onClick }) {
     }
   };
 
-  const handleBookWhatsApp = (e) => {
-    e.stopPropagation();
-    
-    const message = `Olá! Gostaria de reservar o passeio cultural: ${tour.nome}${tour.preco ? ` - R$ ${tour.preco}` : ''}. Poderia me passar mais informações?`;
-    const encodedMessage = encodeURIComponent(message);
-    
-    const whatsappNumber = "5511999999999";
-
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
-  };
-
   const formatPrice = (price) => {
     if (!price && price !== 0) return null;
     return new Intl.NumberFormat('pt-BR', {
@@ -97,7 +86,7 @@ export default function TourCard({ tour, onClick }) {
           
           <button 
             className="book-btn" 
-            onClick={handleBookWhatsApp}
+            onClick={() => navigate(`/reservar/${tour.id}`)}
             aria-label="Reservar passeio"
           >
             <span>Reservar</span>
