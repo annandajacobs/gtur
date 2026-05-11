@@ -4,7 +4,7 @@ import {
   ArrowLeft, Star, MessageCircle, ChevronLeft, ChevronRight,
   MapPin, Clock, Users, Shield, Send, X, ZoomIn, Calendar
 } from "lucide-react";
-import { getCulturalTourById } from "../services/destination.service";
+import { getPasseiosById } from "../services/destination.service";
 import { getAvaliacoesPasseio, criarAvaliacaoPasseio } from "../services/avaliacaoPasseios.service";
 import AppContext from "../context/AppContext";
 import { getImageUrls } from "../utils/imageUrl";
@@ -77,7 +77,7 @@ export default function PasseioDetailPage() {
     const load = async () => {
       try {
         const [tourData, reviewData] = await Promise.all([
-          getCulturalTourById(id),
+          getPasseiosById(id),
           getAvaliacoesPasseio(id),
         ]);
         setPasseio(tourData);
@@ -119,11 +119,6 @@ export default function PasseioDetailPage() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleWhatsApp = () => {
-    const msg = `Olá! Gostaria de reservar o passeio: ${passeio.nome}${passeio.preco ? ` - ${formatPrice(passeio.preco)}` : ""}. Pode me passar mais informações?`;
-    window.open(`https://wa.me/5582999999999?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
   if (loading) {
@@ -333,7 +328,10 @@ export default function PasseioDetailPage() {
               </div>
             )}
 
-            <button className="booking-cta" onClick={handleWhatsApp}>
+            <button
+              className="booking-cta"
+              onClick={() => navigate(`/reservar/${passeio.id}`)}
+            >
               <MessageCircle size={18} />
               Reservar via WhatsApp
             </button>
