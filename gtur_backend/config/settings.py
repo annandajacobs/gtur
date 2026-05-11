@@ -68,6 +68,13 @@ ROOT_URLCONF = "config.urls"
 
 CORS_ALLOWED_ORIGINS = config("CORS_ALLOWED_ORIGINS", cast=Csv(), default=[])
 
+# Configurações Adicionais para Segurança e Integração com React
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -245,3 +252,10 @@ DAISY_SETTINGS = {
         },
     }
 }
+
+# Configuração de E-mail para Desenvolvimento (Imprime no console)
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+LOGIN_URL = 'login'
+LOGOUT_REDIRECT_URL = '/'
+PASSWORD_RESET_TIMEOUT = 3600 # 1 hora de validade
