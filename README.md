@@ -8,14 +8,7 @@ Este projeto utiliza:
 
 ---
 
-# ⚠️ IMPORTANTE
-
-O projeto **não usa mais Node.js/Express**.
-Agora utilizamos **Django com Django REST Framework**.
-
----
-
-# Pré-requisitos
+## Pré-requisitos
 
 Antes de rodar o projeto, você precisa ter instalado:
 
@@ -27,9 +20,9 @@ Antes de rodar o projeto, você precisa ter instalado:
 
 ---
 
-# Passo 1: Configurar o Banco de Dados
+## Passo 1: Configurar o Banco de Dados
 
-## 1. Criar o banco no PostgreSQL
+### 1. Criar o banco no PostgreSQL
 
 No pgAdmin ou terminal:
 
@@ -39,28 +32,28 @@ CREATE DATABASE gtur_db;
 
 ---
 
-## 2. Configurar o `.env`
+### 2. Configurar o `.env`
 
 Dentro da pasta `gtur_backend`, crie um arquivo `.env` com:
 
 ```env
+SECRET_KEY=
 DEBUG=True
-SECRET_KEY=sua-chave-secreta-aqui
+ALLOWED_HOSTS=127.0.0.1,localhost
+CORS_ALLOWED_ORIGINS=
 
-DB_NAME=nome-do-banco
-DB_USER=nome-do-user
-DB_PASSWORD=sua-senha
+DB_NAME=
+DB_USER=
+DB_PASSWORD=
 DB_HOST=localhost
 DB_PORT=5432
 ```
 
-Substitua `SUA_SENHA` pela sua senha do PostgreSQL
-
 ---
 
-# Passo 2: Instalar dependências
+## Passo 2: Instalar dependências
 
-## Backend
+### Backend
 
 ```bash
 cd gtur_backend
@@ -72,7 +65,7 @@ pip install -r requirements.txt
 
 ---
 
-## Frontend
+### Frontend
 
 ```bash
 cd frontend_web/gtur_web
@@ -81,11 +74,14 @@ npm install
 
 ---
 
-# Passo 3: Criar as tabelas (Migrations)
+## Passo 3: Criar as tabelas (Migrations)
 
 Dentro da pasta `gtur_backend`, rode:
 
 ```bash
+python manage.py makemigrations core
+python manage.py makemigrations turismo
+python manage.py makemigrations interacoes
 python manage.py migrate
 ```
 
@@ -94,17 +90,10 @@ Isso vai:
 * Criar as tabelas no banco
 * Sincronizar os models do Django
 
----
-
-## Popular o banco com dados iniciais!!!
-
-```bash
-python manage.py seed
-```
 
 ---
 
-# Passo 4: Rodar o Backend
+## Passo 4: Rodar o Backend
 
 ```bash
 cd gtur_backend
@@ -115,7 +104,7 @@ O backend estará disponível em: `http://localhost:8000`
 
 ---
 
-# Passo 5: Rodar o Frontend
+## Passo 5: Rodar o Frontend
 
 ```bash
 cd frontend_web/gtur_web
@@ -124,7 +113,7 @@ npm run dev
 
 ---
 
-# Dependências adicionais do Frontend
+### Dependências adicionais do Frontend
 
 Caso necessário:
 
@@ -135,51 +124,3 @@ npm install lucide-react
 ```
 
 ---
-
-# ⚠️ Problemas comuns
-
-## Erro de conexão com banco
-
-* Verifique se o PostgreSQL está rodando
-* Verifique o `DATABASE_URL` no `.env`
-
----
-
-## Erro ao rodar migrations
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
-
----
-
-## Porta já em uso
-
-Troque a porta ao subir o servidor:
-
-```bash
-python manage.py runserver 8001
-```
-
----
-
-# Observações
-
-* Não usamos mais Node.js/Express no backend
-* O backend agora é em Python com Django REST Framework
-* A estrutura do backend está em:
-
-```
-gtur_backend/
-├── api/
-│   ├── models/
-│   ├── serializers/
-│   ├── views/
-│   └── urls.py
-├── core/
-│   └── settings.py
-└── manage.py
-```
-
-* As imagens dos lugares e passeios ficam em `gtur_backend/uploads/`
