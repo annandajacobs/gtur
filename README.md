@@ -40,7 +40,7 @@ Dentro da pasta `gtur_backend`, crie um arquivo `.env` com:
 SECRET_KEY=
 DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
-CORS_ALLOWED_ORIGINS=http://localhost:3000
+CORS_ALLOWED_ORIGINS=
 
 DB_NAME=
 DB_USER=
