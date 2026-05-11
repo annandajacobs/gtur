@@ -25,7 +25,7 @@ export const getPasseios = async () => {
   }
 };
 
-export const getCulturalTourById = async (id) => {
+export const getPasseiosById = async (id) => {
   try {
     const response = await api.get(`/api/turismo/passeios/${id}/`);
     return response.data;
