@@ -157,7 +157,7 @@ const LoginPage = () => {
             <div className="form-footer">
               <p>
                 Não tem uma conta?{' '}
-                <Link to="/registro" className="link">
+                <Link to="/cadastro" className="link">
                   Criar conta
                 </Link>
               </p>
