@@ -26,3 +26,9 @@ dist-ssr
 *.sw?
 
 .env
+# Testes e Cobertura
+.coverage
+coverage/
+htmlcov/
+bin/
+obj/
