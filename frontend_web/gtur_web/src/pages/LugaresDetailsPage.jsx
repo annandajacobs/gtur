@@ -111,20 +111,6 @@ const DetailsPage = () => {
       </div>
 
       <div className="content-container">
-        <section className="section">
-          <div className="section-header">
-            <h2 className="section-title">Sobre o Local</h2>
-            {/* <button onClick={() => navigate(`/reservar/${id}`)} className="reserva-btn-details">
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
-                alt="WA" 
-                width="20" 
-              /> 
-              Reservar este Passeio
-            </button> */}
-          </div>
-          <p className="description-text">{local.descricao}</p>
-        </section>
 
         {carouselImages.length > 0 && (
           <section className="section">
@@ -141,32 +127,9 @@ const DetailsPage = () => {
           </section>
         )}
 
-        <section className="section reviews-section">
-          <h2 className="section-title"><MessageSquare size={24} /> Avaliações</h2>
-          <div className="review-form-container">
-            <form onSubmit={handleEnviarAvaliacao} className="review-form">
-              <div className="star-rating">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} size={32} className={`star-icon ${(hoverNota || nota) >= star ? 'active' : ''}`} onClick={() => setNota(star)} onMouseEnter={() => setHoverNota(star)} onMouseLeave={() => setHoverNota(0)} fill={(hoverNota || nota) >= star ? "currentColor" : "none"} />
-                ))}
-                <span className="rating-label">{nota > 0 ? `${nota} estrelas` : "Selecione uma nota"}</span>
-              </div>
-              <textarea placeholder="Conte sua experiência..." value={comentario} onChange={(e) => setComentario(e.target.value)} required />
-              <button type="submit" disabled={enviando} className="submit-review-btn">{enviando ? "Enviando..." : <>Enviar Comentário <Send size={18} /></>}</button>
-            </form>
-          </div>
-
-          <div className="reviews-list">
-            {avaliacoes.map((av) => (
-              <div key={av.id} className="review-card">
-                <div className="review-header-wrapper">
-                  <div className="user-meta"><div className="user-avatar-small"><User size={16} /></div><span className="user-email-text">{av.usuario}</span></div>
-                  <div className="review-rating-date"><div className="posted-stars-row">{[...Array(5)].map((_, i) => (<Star key={i} size={16} fill={i < av.nota ? "#f59e0b" : "none"} color={i < av.nota ? "#f59e0b" : "#d1d5db"} />))}</div><span className="posted-date-text">{new Date(av.criado_em).toLocaleDateString('pt-BR')}</span></div>
-                </div>
-                <p className="posted-review-text">{av.comentario}</p>
-              </div>
-            ))}
-          </div>
+        <section className="section">
+          <h2 className="section-title">Sobre o Local</h2>
+          <p className="description-text">{local.descricao}</p>
         </section>
 
         <section className="section">

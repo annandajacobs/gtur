@@ -934,7 +934,7 @@
   border-radius: 0.5rem;
 }
 
-/* .reserva-btn-details {
+.reserva-btn-details {
   background: #25d366;
   color: white;
   padding: 0.6rem 1.2rem;
@@ -947,17 +947,18 @@
   cursor: pointer;
   transition: all 0.2s;
   box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
-} */
+}
 
-/* .reserva-btn-details:hover {
+.reserva-btn-details:hover {
   background: #22c35e;
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
-} */
+}
 
-/* .reserva-btn-details img {
+/* TRAVA DO TAMANHO DO ÍCONE DO WHATSAPP */
+.reserva-btn-details img {
   width: 1.2rem !important;
   height: 1.2rem !important;
   object-fit: contain;
   flex-shrink: 0;
-} */
+}

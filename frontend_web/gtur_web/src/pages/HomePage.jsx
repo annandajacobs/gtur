@@ -25,12 +25,15 @@ function HomePage() {
   useEffect(() => {
     const carregarDados = async () => {
       try {
-        const [cats, dadosCombos] = await Promise.all([
+        const [cats, dadosCombos, todosPasseios] = await Promise.all([
           getCategorias(),
-          getCombos()
+          getCombos(),
+          getPasseios()
         ]);
+
         setCategorias(cats);
         setCombos(dadosCombos);
+        setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
 
         const resultLugares = {};
 
@@ -43,9 +46,6 @@ function HomePage() {
             console.error("Erro carregando categoria:", categoria.nome);
           }
         }
-
-        const todosPasseios = await getPasseios();
-        setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
 
         setLugaresPorCategoria(resultLugares);
       } catch (error) {
@@ -73,7 +73,6 @@ function HomePage() {
 
   return (
     <div id="inicio" className="home-page">
-
       <Helmet>
         <title>Gtur</title>
         <meta name="description" content="Descubra Maceió com a Gtur. Passeios culturais, praias e experiências inesquecíveis em Alagoas." />
@@ -99,7 +98,6 @@ function HomePage() {
       <section className="nossos-passeios-section">
         <div className="nossos-passeios-container">
           <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
-
           {passeios.length > 0 ? (
             <Carousel
               items={passeios}

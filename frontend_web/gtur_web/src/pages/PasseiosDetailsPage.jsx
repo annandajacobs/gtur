@@ -4,7 +4,7 @@ import {
   ArrowLeft, Star, MessageCircle, ChevronLeft, ChevronRight,
   MapPin, Clock, Users, Shield, Send, X, ZoomIn, Calendar
 } from "lucide-react";
-import { getPasseiosById } from "../services/destination.service";
+import { getPasseioById } from "../services/destination.service";
 import { getAvaliacoesPasseio, criarAvaliacaoPasseio } from "../services/avaliacaoPasseios.service";
 import AppContext from "../context/AppContext";
 import { getImageUrls } from "../utils/imageUrl";
@@ -77,7 +77,7 @@ export default function PasseioDetailPage() {
     const load = async () => {
       try {
         const [tourData, reviewData] = await Promise.all([
-          getPasseiosById(id),
+          getPasseioById(id),
           getAvaliacoesPasseio(id),
         ]);
         setPasseio(tourData);
@@ -328,10 +328,8 @@ export default function PasseioDetailPage() {
               </div>
             )}
 
-            <button
-              className="booking-cta"
-              onClick={() => navigate(`/reservar/${passeio.id}`)}
-            >
+            <button className="booking-cta"  onClick={() => navigate(`/reservar/${passeio.id}`)}>
+
               <MessageCircle size={18} />
               Reservar via WhatsApp
             </button>
