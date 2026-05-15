@@ -65,14 +65,14 @@ export default function TourCard({ tour, onClick }) {
           />
         </button>
       </div>
-      
+
       <div className="tour-content">
         <h3 className="tour-title">{tour.nome}</h3>
-        
+
         <p className="tour-description">
           {tour.descricao || "Descrição do passeio cultural não disponível."}
         </p>
-        
+
         <div className="tour-footer">
           {tour.preco !== undefined && (
             <div className="tour-price">
@@ -83,10 +83,13 @@ export default function TourCard({ tour, onClick }) {
               </span>
             </div>
           )}
-          
-          <button 
-            className="book-btn" 
-            onClick={() => navigate(`/reservar/${tour.id}`)}
+
+          <button
+            className="book-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(`/reservar/${tour.id}`);
+            }}
             aria-label="Reservar passeio"
           >
             <span>Reservar</span>
