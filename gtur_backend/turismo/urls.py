@@ -15,6 +15,8 @@ from turismo.views import (
     
     listar_combos_view,
     buscar_combo_por_id_view,
+
+    sugestao_view,
 )
 
 
@@ -33,4 +35,6 @@ urlpatterns = [
     
     path("combos/", listar_combos_view, name="listar_combos"),
     path("combos/<int:combo_id>/", buscar_combo_por_id_view, name="buscar_combo_por_id"),
+
+    path('sugestoes/', sugestao_view, name='sugestoes'),
 ]
