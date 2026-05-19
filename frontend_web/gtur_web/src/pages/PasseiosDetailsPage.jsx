@@ -207,8 +207,8 @@ export default function PasseioDetailPage() {
                 <h3>O que está incluído</h3>
                 <div className="includes-grid">
                   {[
-                    { icon: Users, text: "Guia bilíngue" },
-                    { icon: Shield, text: "Seguro de viagem" },
+                    { icon: Users, text: "Guia experiente" },
+                    { icon: Shield, text: "Viagem segura" },
                     { icon: Clock, text: "Pontualidade garantida" },
                     { icon: Calendar, text: "Flexibilidade de horário" },
                   ].map(({ icon: Icon, text }) => (
