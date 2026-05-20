@@ -10,12 +10,13 @@ export default defineConfig({
       },
     }),
     Sitemap({ 
-      hostname: 'https://gtur.com.br', // URL oficial do projeto GTUR
-      dynamicRoutes: [
-        '/',
-        '/mapa',
-        '/passeios'
-      ] 
+      hostname: 'https://gtur.com.br',
+      dynamicRoutes: ['/', '/mapa', '/passeios'] 
     }),
   ],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: './src/tests/setup.js',
+  },
 })
