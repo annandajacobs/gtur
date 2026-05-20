@@ -25,12 +25,12 @@ export const getPasseios = async () => {
   }
 };
 
-export const getCulturalTourById = async (id) => {
+export const getPasseioById = async (id) => {
   try {
     const response = await api.get(`/api/turismo/passeios/${id}/`);
     return response.data;
   } catch (error) {
-    console.error('Erro ao buscar passeio cultural:', error);
+    console.error('Erro ao buscar passeio:', error);
     return null;
   }
 };
@@ -43,19 +43,4 @@ export const getPasseiosByCategory = async (categoriaId) => {
     console.error('Erro ao buscar passeios por categoria:', error);
     return [];
   }
-};
-
-export const getCombos = async () => {
-  try {
-    const response = await api.get('/api/turismo/combos/');
-    return response.data;
-  } catch (error) {
-    console.error('Erro ao buscar combos e promoções:', error);
-    return [];
-  }
-};
-
-export const getComboById = async (id) => {
-  const response = await api.get(`/api/turismo/combos/${id}/`); 
-  return response.data;
 };

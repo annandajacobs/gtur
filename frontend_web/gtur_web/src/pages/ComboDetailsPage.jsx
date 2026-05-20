@@ -1,7 +1,7 @@
 // src/pages/ComboDetailsPage.jsx
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom'; // Adicionado useNavigate
-import { getComboById } from '../services/destination.service';
+import { getComboById } from '../services/combo.service';
 import { Loader2, ArrowLeft, CheckCircle, MessageCircle } from 'lucide-react'; // Adicionado MessageCircle
 import './ComboDetailsPage.css'; // IMPORTAÇÃO DO CSS ADICIONADA
 

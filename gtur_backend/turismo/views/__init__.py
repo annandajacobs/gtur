@@ -3,3 +3,4 @@ from .mare_view import buscar_info_mare
 from .lugar_view import listar_lugares_view, listar_lugares_por_categoria_view, buscar_lugar_por_id_view
 from .categoria_view import listar_categorias_view
 from .combo_view import listar_combos_view, buscar_combo_por_id_view
+from .sugestao_view import sugestao_view

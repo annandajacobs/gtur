@@ -1,74 +1,51 @@
 import { useState, useRef, useEffect } from 'react';
 import { Search, Waves, Compass, Sparkles, Clock, RotateCcw, Loader2 } from 'lucide-react';
 import '../styles/sugestao.css';
+import { getSugestoes } from '../services/sugestao.service.js';
+import { getPasseioById } from '../services/destination.service';
+import { useNavigate } from 'react-router-dom';
 
-const PASSEIOS_MOCK = [
-  { id: 1, nome: "Mergulho em Maragogi", tags: ["praia", "mar", "mergulho", "snorkel", "natureza", "água"], descricao: "Explore as piscinas naturais de Maragogi em um mergulho inesquecível com águas cristalinas.", duracao: "6h", preco: "R$ 180" },
-  { id: 2, nome: "Passeio de Buggy em Maceió", tags: ["aventura", "praia", "buggy", "natureza", "litoral"], descricao: "Percorra as praias de Maceió em um emocionante passeio de buggy pelas dunas e orla.", duracao: "4h", preco: "R$ 120" },
-  { id: 3, nome: "Lagoa Azul e Verde", tags: ["lagoa", "natureza", "tranquilo", "família", "barco", "água"], descricao: "Navegue pelas icônicas lagoas azul e verde, cercadas por coqueirais e dunas douradas.", duracao: "8h", preco: "R$ 150" },
-  { id: 4, nome: "Centro Histórico de Penedo", tags: ["história", "cultura", "passeio urbano", "arquitetura", "família"], descricao: "Descubra a história colonial de Penedo com visita às igrejas barrocas e museus.", duracao: "5h", preco: "R$ 90" },
-  { id: 5, nome: "Trilha na Reserva de Murici", tags: ["trilha", "natureza", "fauna", "flora", "ecoturismo", "mata"], descricao: "Uma trilha guiada pela Reserva Biológica de Murici, um dos últimos remanescentes de Mata Atlântica.", duracao: "5h", preco: "R$ 100" },
-  { id: 6, nome: "Passeio de Catamarã na Orla", tags: ["barco", "mar", "pôr do sol", "relaxar", "tranquilo", "romântico"], descricao: "Navegue na orla de Maceió ao pôr do sol a bordo de um catamarã, com petiscos e bebidas.", duracao: "2h", preco: "R$ 80" },
-  { id: 7, nome: "Surf e Bodyboard em Pajuçara", tags: ["surf", "praia", "esporte", "aventura", "mar"], descricao: "Aulas de surf e bodyboard para iniciantes e intermediários nas ondas de Pajuçara.", duracao: "3h", preco: "R$ 110" },
-  { id: 8, nome: "Gastronomia e Feirinha Artesanal", tags: ["gastronomia", "cultura", "artesanato", "compras", "família"], descricao: "Tour gastronômico por restaurantes típicos e visita à feirinha de artesanato local.", duracao: "4h", preco: "R$ 70" },
-];
+const PasseioCard = ({ passeio, index }) => {
+  const navigate = useNavigate();
 
-const buildPrompt = (descricao, tentativa) => {
-  const lista = PASSEIOS_MOCK.map(p =>
-    `ID ${p.id}: "${p.nome}" — ${p.descricao} (tags: ${p.tags.join(', ')})`
-  ).join('\n');
-
-  return `Você é um assistente de turismo da agência Gtur em Alagoas, Brasil.
-O usuário está buscando um passeio. Analise a descrição dele e os passeios disponíveis abaixo.
-
-Passeios disponíveis:
-${lista}
-
-Descrição do usuário: "${descricao}"
-Tentativa número: ${tentativa}
-
-Responda APENAS com JSON válido, sem texto extra, sem markdown, sem \`\`\`. Formato exato:
-
-Se encontrar passeios compatíveis (mesmo que parcialmente):
-{"encontrou": true, "ids": [1, 2], "mensagem": "Frase curta e entusiasmada apresentando as sugestões (max 1 linha)"}
-
-Se não encontrar nenhuma compatibilidade e for a primeira tentativa (tentativa === 1):
-{"encontrou": false, "ids": [], "mensagem": "Mensagem curta pedindo ao usuário para detalhar mais o que busca, mencionando exemplos como tipo de atividade, ambiente, etc."}
-
-Se não encontrar nenhuma compatibilidade e for tentativa >= 2:
-{"encontrou": false, "ids": [], "mensagem": "Mensagem simpática dizendo que não há passeios exatos mas sugerindo entrar em contato com a agência para uma experiência personalizada"}
-
-Seja objetivo, caloroso e use linguagem brasileira informal.`;
+  return (
+    <div className="sp-card" style={{ animationDelay: `${index * 0.08}s` }}>
+      <div className="sp-card-header">
+        <span className="sp-card-tag">Sugerido</span>
+        {passeio.preco !== undefined && (
+          <span className="sp-card-preco">
+            {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(passeio.preco)}
+          </span>
+        )}
+      </div>
+      <h3 className="sp-card-nome">{passeio.nome}</h3>
+      <p className="sp-card-desc">{passeio.descricao}</p>
+      <div className="sp-card-footer">
+        {passeio.duracao && (
+          <span className="sp-card-duracao">
+            <Clock size={13} />
+            {passeio.duracao}
+          </span>
+        )}
+        <button
+          className="sp-card-btn"
+          onClick={() => navigate(`/passeios/${passeio.id}`)}
+        >
+          Ver detalhes
+        </button>
+      </div>
+    </div>
+  );
 };
-
-const PasseioCard = ({ passeio, index }) => (
-  <div className="sp-card" style={{ animationDelay: `${index * 0.08}s` }}>
-    <div className="sp-card-header">
-      <span className="sp-card-tag">Sugerido</span>
-      <span className="sp-card-preco">{passeio.preco}</span>
-    </div>
-    <h3 className="sp-card-nome">{passeio.nome}</h3>
-    <p className="sp-card-desc">{passeio.descricao}</p>
-    <div className="sp-card-footer">
-      <span className="sp-card-duracao">
-        <Clock size={13} />
-        {passeio.duracao}
-      </span>
-      <button className="sp-card-btn" onClick={() => alert(`Reservar: ${passeio.nome}`)}>
-        Ver detalhes
-      </button>
-    </div>
-  </div>
-);
 
 export default function SugestaoPage() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [mensagem, setMensagem] = useState('');
   const [sugestoes, setSugestoes] = useState([]);
-  const [tentativa, setTentativa] = useState(1);
   const [historico, setHistorico] = useState([]);
   const [fase, setFase] = useState('idle');
+  const [erro, setErro] = useState('');
   const textareaRef = useRef(null);
   const resultRef = useRef(null);
 
@@ -85,49 +62,36 @@ export default function SugestaoPage() {
     setLoading(true);
     setFase('loading');
     setSugestoes([]);
+    setErro('');
 
     const novoHistorico = [...historico, { role: 'user', texto: descricaoAtual }];
 
     try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          messages: [{ role: 'user', content: buildPrompt(descricaoAtual, tentativa) }],
-        }),
-      });
+      const response = await getSugestoes(descricaoAtual);
+      const { sugestoes: ids } = response.data;
 
-      const data = await response.json();
-      const texto = data.content?.find(b => b.type === 'text')?.text ?? '';
-
-      let parsed;
-      try {
-        parsed = JSON.parse(texto.trim());
-      } catch {
-        parsed = { encontrou: false, ids: [], mensagem: 'Hmm, algo deu errado. Tente novamente!' };
-      }
-
-      const passeisSugeridos = parsed.ids
-        .map(id => PASSEIOS_MOCK.find(p => p.id === id))
-        .filter(Boolean);
-
-      setMensagem(parsed.mensagem);
-      setSugestoes(passeisSugeridos);
-      setHistorico([...novoHistorico, { role: 'assistant', texto: parsed.mensagem }]);
-
-      if (parsed.encontrou) {
-        setFase('resultado');
-        setTentativa(1);
-      } else {
+      if (!ids || ids.length === 0) {
+        setMensagem('Não encontrei passeios com essas características. Tente descrever de outra forma!');
+        setHistorico([...novoHistorico, { role: 'assistant', texto: 'Nenhum passeio encontrado.' }]);
         setFase('semresultado');
-        setTentativa(t => t + 1);
+        setInput('');
+        return;
       }
 
+      const passeiosCompletos = await Promise.all(
+        ids.map(({ id }) => getPasseioById(id))
+      ).then(results => results.filter(Boolean));
+
+      const mensagemIA = `Encontrei ${passeiosCompletos.length} passeio${passeiosCompletos.length > 1 ? 's' : ''} que combinam com o que você procura!`;
+
+      setSugestoes(passeiosCompletos);
+      setMensagem(mensagemIA);
+      setHistorico([...novoHistorico, { role: 'assistant', texto: mensagemIA }]);
+      setFase('resultado');
       setInput('');
-    } catch {
-      setMensagem('Ops! Não consegui me conectar. Tente novamente.');
+
+    } catch (err) {
+      setErro('Ops! Não consegui me conectar ao servidor. Tente novamente.');
       setFase('semresultado');
     } finally {
       setLoading(false);
@@ -139,8 +103,8 @@ export default function SugestaoPage() {
     setSugestoes([]);
     setMensagem('');
     setFase('idle');
-    setTentativa(1);
     setHistorico([]);
+    setErro('');
     textareaRef.current?.focus();
   };
 
@@ -220,7 +184,14 @@ export default function SugestaoPage() {
           </div>
         )}
 
-        {(fase === 'resultado' || fase === 'semresultado') && mensagem && (
+        {erro && (
+          <div className="sp-mensagem sp-mensagem-semresultado">
+            <span className="sp-mensagem-icon"><Search size={18} strokeWidth={1.5} /></span>
+            <p>{erro}</p>
+          </div>
+        )}
+
+        {(fase === 'resultado' || fase === 'semresultado') && mensagem && !erro && (
           <div className={`sp-mensagem sp-mensagem-${fase}`}>
             <span className="sp-mensagem-icon">
               {fase === 'resultado'

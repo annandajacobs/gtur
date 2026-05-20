@@ -1,8 +1,8 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-// CORREÇÃO: Adicionado getPasseios no import abaixo
-import { getCategorias, getLugaresByCategoria, getPasseios, getCombos } from "../services/destination.service";
+import { getCategorias, getLugaresByCategoria, getPasseios } from "../services/destination.service";
+import { getCombos } from "../services/combo.service";
 import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTide/WeatherTideWid";
 import SobreNos from "../components/features/AboutUs/SobreNos";
@@ -28,7 +28,7 @@ function HomePage() {
         const [cats, dadosCombos, todosPasseios] = await Promise.all([
           getCategorias(),
           getCombos(),
-          getPasseios() // Agora a função existe no escopo
+          getPasseios()
         ]);
 
         setCategorias(cats);
@@ -37,7 +37,6 @@ function HomePage() {
 
         const resultLugares = {};
 
-        // Busca lugares para cada categoria
         for (const categoria of cats) {
           try {
             const lugares = await getLugaresByCategoria(categoria.id);
@@ -96,7 +95,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Seção de Passeios */}
       <section className="nossos-passeios-section">
         <div className="nossos-passeios-container">
           <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
@@ -114,7 +112,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Seção de Combos e Promoções (DUPLICATA REMOVIDA) */}
       {combos && combos.length > 0 && (
         <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
@@ -199,7 +196,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Seções Dinâmicas de Lugares (Categorias) */}
       <div className="categories-container">
         {outrasCategorias.map((cat) => {
           const lugares = lugaresPorCategoria[cat.id] || [];

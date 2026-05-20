@@ -3,7 +3,7 @@ import { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet"; 
 import { getLocalById } from "../services/locais.service";
-import { getAvaliacoesLugar, criarAvaliacaoLugar } from "../services/avaliacoes.service";
+import { getAvaliacoesLugar, criarAvaliacaoLugar } from "../services/avaliacaoLugares.service";
 import { Heart, ArrowLeft, MapPin, Clock, Phone, ChevronRight, ChevronLeft, Star, MessageSquare, Send, User } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import AppContext from "../context/AppContext";
@@ -114,14 +114,6 @@ const DetailsPage = () => {
         <section className="section">
           <div className="section-header">
             <h2 className="section-title">Sobre o Local</h2>
-            <button onClick={() => navigate(`/reservar/${id}`)} className="reserva-btn-details">
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
-                alt="WA" 
-                width="20" 
-              /> 
-              Reservar este Passeio
-            </button>
           </div>
           <p className="description-text">{local.descricao}</p>
         </section>

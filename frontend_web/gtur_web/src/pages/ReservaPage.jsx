@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, Calendar } from 'lucide-react';
-import { getLocalById } from '../services/locais.service'; 
+import { getPasseioById } from '../services/destination.service'; 
 import '../styles/reserva.css';
 
 const ReservaPage = () => {
@@ -23,8 +23,8 @@ const ReservaPage = () => {
   useEffect(() => {
     const fetchLocal = async () => {
       try {
-        const res = await getLocalById(id);
-        setLocal(res.data);
+        const res = await getPasseioById(id);
+        setLocal(res);
       } catch (err) {
         console.error("Erro ao buscar local para reserva", err);
       }

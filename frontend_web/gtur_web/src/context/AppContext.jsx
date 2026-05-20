@@ -13,6 +13,15 @@ export const AppProvider = ({ children }) => {
   const [isLoadingFavorites, setIsLoadingFavorites] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  /* Sincroniza estado se o token expirar em background */
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token && user) {
+      setUser(null);
+      setFavoritesData({ lugares: [], passeios: [] });
+    }
+  }, [user]);
+
   const loadFavorites = useCallback(async () => {
     if (!user) {
       setFavoritesData({ lugares: [], passeios: [] });
@@ -63,7 +72,6 @@ export const AppProvider = ({ children }) => {
   };
 
   const toggleFavorite = async (item) => {
-    // RESTAURADO: Verificação de login com mensagem de redirecionamento
     if (!user) {
       localStorage.setItem("redirectAfterLogin", window.location.pathname);
       navigate("/login", { 

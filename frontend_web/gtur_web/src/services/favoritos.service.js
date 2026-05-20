@@ -26,7 +26,6 @@ export const getFavoritos = async () => {
 export const addFavorito = async (id, tipo = 'lugar') => {
   try {
     const token = getToken();
-    // Rota corrigida: /favoritos/lugares/ID/adicionar/
     const endpoint = tipo === 'passeio' 
       ? `/api/interacoes/favoritos/passeios/${id}/adicionar/` 
       : `/api/interacoes/favoritos/lugares/${id}/adicionar/`;
@@ -44,7 +43,6 @@ export const addFavorito = async (id, tipo = 'lugar') => {
 export const removeFavorito = async (id, tipo = 'lugar') => {
   try {
     const token = getToken();
-    // Rota corrigida: /favoritos/lugares/ID/remover/
     const endpoint = tipo === 'passeio' 
       ? `/api/interacoes/favoritos/passeios/${id}/remover/` 
       : `/api/interacoes/favoritos/lugares/${id}/remover/`;
