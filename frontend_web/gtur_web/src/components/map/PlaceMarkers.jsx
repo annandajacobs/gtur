@@ -11,14 +11,16 @@ const placeIcon = new L.Icon({
 const PlaceMarkers = ({ places }) => {
   return (
     <>
-      {places.map((place) => {
+      {(places || []).map((place) => {
         const lat = place.latitude;
         const lng = place.longitude;
 
         if (!lat || !lng) return null;
 
+        const markerKey = place.isPasseio ? `marker-passeio-${place.id}` : `marker-lugar-${place.id}`;
+
         return (
-          <Marker key={place.id} position={[lat, lng]} icon={placeIcon}>
+          <Marker key={markerKey} position={[lat, lng]} icon={placeIcon}>
             <Popup>
               <strong>{place.nome}</strong>
               <br />
