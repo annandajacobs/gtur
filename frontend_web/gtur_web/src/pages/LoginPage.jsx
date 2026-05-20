@@ -17,7 +17,6 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-
   useEffect(() => {
     if (location.state?.message) {
       setError(location.state.message);
@@ -64,7 +63,6 @@ const LoginPage = () => {
   return (
     <div className="login-page">
       <div className="login-container">
-
         <div className="login-illustration">
           <div className="illustration-content">
             <div className="illustration-icon">🌴</div>
@@ -89,9 +87,7 @@ const LoginPage = () => {
 
             <form onSubmit={handleSubmit} className="login-form">
               <div className="form-group">
-                <label htmlFor="email" className="form-label">
-                  Email
-                </label>
+                <label htmlFor="email" className="form-label">Email</label>
                 <div className="input-wrapper">
                   <Mail size={20} className="input-icon" />
                   <input
@@ -108,9 +104,7 @@ const LoginPage = () => {
               </div>
 
               <div className="form-group">
-                <label htmlFor="senha" className="form-label">
-                  Senha
-                </label>
+                <label htmlFor="senha" className="form-label">Senha</label>
                 <div className="input-wrapper">
                   <Lock size={20} className="input-icon" />
                   <input
@@ -138,9 +132,10 @@ const LoginPage = () => {
                   <input type="checkbox" />
                   <span>Lembrar-me</span>
                 </label>
-                <a href="#" className="forgot-link">
+                {}
+                <Link to="/recuperar-senha" style={{ color: '#2563eb', fontSize: '0.875rem', textDecoration: 'none' }}>
                   Esqueceu a senha?
-                </a>
+                </Link>
               </div>
 
               <button

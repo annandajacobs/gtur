@@ -13,3 +13,19 @@ api.interceptors.request.use((config) => {
 
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Se a API responder 401, o token expirou ou é inválido
+    if (error.response && error.response.status === 401) {
+      console.warn("Sessão expirada ou token inválido. Limpando credenciais por segurança...");
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      
+      // Força um reload limpo para atualizar o AppContext visualmente sem quebrar o fluxo do React
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);

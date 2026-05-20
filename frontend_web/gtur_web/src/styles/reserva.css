@@ -1,0 +1,187 @@
+.reserva-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+  padding: 2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reserva-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Botão Voltar */
+.reserva-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.reserva-back-btn:hover {
+  color: #3b82f6;
+}
+
+/* Card Principal */
+.reserva-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.reserva-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Logo do WhatsApp no topo */
+.whatsapp-logo-header {
+  width: 60px !important;
+  height: 60px !important;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+
+.reserva-header h1 {
+  font-size: 1.75rem;
+  color: #1e293b;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.reserva-header p {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Formulário */
+.reserva-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.input-group input, 
+.input-group textarea {
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #1e293b;
+  transition: all 0.2s;
+  background: #f8fafc;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Grid de Datas e Colunas */
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.date-row input {
+  cursor: pointer;
+}
+
+.input-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Botão Enviar WhatsApp */
+.reserva-submit-btn {
+  background: #25d366;
+  color: white;
+  padding: 1.1rem;
+  border-radius: 0.75rem;
+  border: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 0.5rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+}
+
+/* Ícone do WhatsApp dentro do botão */
+.btn-whatsapp-icon {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.reserva-submit-btn:hover {
+  background: #128c7e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 500px) {
+  .reserva-page {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+
+  .reserva-card {
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+
+  .whatsapp-logo-header {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr; 
+    gap: 1.25rem;
+  }
+
+  .reserva-submit-btn {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}

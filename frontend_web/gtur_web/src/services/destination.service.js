@@ -25,12 +25,12 @@ export const getPasseios = async () => {
   }
 };
 
-export const getCulturalTourById = async (id) => {
+export const getPasseioById = async (id) => {
   try {
     const response = await api.get(`/api/turismo/passeios/${id}/`);
     return response.data;
   } catch (error) {
-    console.error('Erro ao buscar passeio cultural:', error);
+    console.error('Erro ao buscar passeio:', error);
     return null;
   }
 };

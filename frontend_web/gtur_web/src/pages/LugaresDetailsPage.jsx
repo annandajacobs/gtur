@@ -3,7 +3,8 @@ import { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet"; 
 import { getLocalById } from "../services/locais.service";
-import { Heart, ArrowLeft, MapPin, Clock, Phone, ChevronRight, ChevronLeft } from "lucide-react";
+import { getAvaliacoesLugar, criarAvaliacaoLugar } from "../services/avaliacaoLugares.service";
+import { Heart, ArrowLeft, MapPin, Clock, Phone, ChevronRight, ChevronLeft, Star, MessageSquare, Send, User } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import AppContext from "../context/AppContext";
 import { getImageUrls } from "../utils/imageUrl";
@@ -11,261 +12,171 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import "../styles/details.css";
 
-const defaultIcon = L.icon({
-  iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
+const customIcon = new L.Icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684908.png",
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+  popupAnchor: [0, -32],
 });
-L.Marker.prototype.options.icon = defaultIcon;
 
 const DetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { toggleFavorite, isFavorite } = useContext(AppContext);
+  const { toggleFavorite, isFavorite, user } = useContext(AppContext);
 
   const [local, setLocal] = useState(null);
   const [loading, setLoading] = useState(true);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
 
+  const [avaliacoes, setAvaliacoes] = useState([]);
+  const [nota, setNota] = useState(0);
+  const [hoverNota, setHoverNota] = useState(0);
+  const [comentario, setComentario] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
   useEffect(() => {
-    const carregar = async () => {
+    const carregarTudo = async () => {
       try {
-        const response = await getLocalById(id);
-        setLocal(response.data);
+        const [localRes, avalRes] = await Promise.all([
+          getLocalById(id),
+          getAvaliacoesLugar(id).catch(() => ({ data: [] }))
+        ]);
+        setLocal(localRes.data);
+        setAvaliacoes(Array.isArray(avalRes.data) ? avalRes.data : []);
       } catch (err) {
-        console.error("Erro ao carregar detalhes:", err);
+        console.error("Erro ao carregar dados:", err);
       } finally {
         setLoading(false);
       }
     };
-
-    carregar();
+    carregarTudo();
   }, [id]);
 
-  if (loading) {
-    return (
-      <div className="details-loading">
-        <div className="loading-spinner"></div>
-        <p>Carregando...</p>
-      </div>
-    );
-  }
+  const handleEnviarAvaliacao = async (e) => {
+    e.preventDefault();
+    if (!user) return navigate("/login");
+    if (nota === 0) return alert("Por favor, selecione uma nota.");
 
-  if (!local) {
-    return (
-      <div className="details-error">
-        <p>Local não encontrado.</p>
-        <button onClick={() => navigate(-1)} className="back-btn">
-          Voltar
-        </button>
-      </div>
-    );
-  }
+    try {
+      setEnviando(true);
+      const res = await criarAvaliacaoLugar({
+        lugar_id: id,
+        nota: nota,
+        comentario: comentario
+      });
+      setAvaliacoes([res.data, ...avaliacoes]);
+      setNota(0);
+      setComentario("");
+      alert("Avaliação enviada com sucesso!");
+    } catch (err) {
+      alert(err.response?.data?.detail || "Erro ao enviar avaliação.");
+    } finally {
+      setEnviando(false);
+    }
+  };
 
-  const latitude = local?.latitude;
-  const longitude = local?.longitude;
-  const hasCoords = latitude !== undefined && longitude !== undefined && !isNaN(latitude) && !isNaN(longitude);
+  if (loading) return <div className="details-loading"><div className="loading-spinner"></div><p>Carregando...</p></div>;
+  if (!local) return <div className="details-error"><p>Local não encontrado.</p><button onClick={() => navigate(-1)} className="back-btn">Voltar</button></div>;
 
   const allPhotos = getImageUrls(local.fotos || []);
   const carouselImages = allPhotos.slice(1);
-
   const favorite = isFavorite(local);
 
-  const handleFavoriteClick = () => {
-    toggleFavorite(local);
-  };
-
-  const nextPhoto = () => {
-    setCurrentPhotoIndex((prev) =>
-      prev === allPhotos.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  const prevPhoto = () => {
-    setCurrentPhotoIndex((prev) =>
-      prev === 0 ? allPhotos.length - 1 : prev - 1
-    );
-  };
+  const nextPhoto = () => setCurrentPhotoIndex((prev) => prev === allPhotos.length - 1 ? 0 : prev + 1);
+  const prevPhoto = () => setCurrentPhotoIndex((prev) => prev === 0 ? allPhotos.length - 1 : prev - 1);
 
   return (
     <div className="details-page">
-
-      <Helmet>
-        <title>{`${local.nome} | Gtur - Explore Alagoas`}</title>
-        <meta name="description" content={local.descricao?.substring(0, 160)} />
-        <meta property="og:title" content={`${local.nome} - Gtur`} />
-        <meta property="og:description" content="Confira detalhes, localização e fotos deste destino incrível em Alagoas." />
-        <meta property="og:image" content={allPhotos[0]} />
-      </Helmet>
+      <Helmet><title>{`${local.nome} | Gtur`}</title></Helmet>
 
       <div className="hero-image-container">
-        <img
-          src={allPhotos[currentPhotoIndex]}
-          alt={`${local.nome} - foto ${currentPhotoIndex + 1}`}
-          className="hero-image"
-        />
-
+        <img src={allPhotos[currentPhotoIndex]} alt={local.nome} className="hero-image" />
         <div className="hero-overlay"></div>
-
-        <button onClick={() => navigate(-1)} className="floating-btn back-button">
-          <ArrowLeft size={20} />
+        <button onClick={() => navigate(-1)} className="floating-btn back-button"><ArrowLeft size={20} /></button>
+        <button onClick={() => toggleFavorite(local)} className="floating-btn favorite-button">
+          <Heart size={20} className={favorite ? 'filled' : ''} fill={favorite ? 'currentColor' : 'none'} />
         </button>
-
-        <button
-          onClick={handleFavoriteClick}
-          className="floating-btn favorite-button"
-          aria-label={favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-        >
-          <Heart
-            size={20}
-            className={favorite ? 'filled' : ''}
-            fill={favorite ? 'currentColor' : 'none'}
-          />
-        </button>
-
         {allPhotos.length > 1 && (
           <>
-            <button
-              onClick={prevPhoto}
-              className="carousel-nav-btn carousel-nav-prev"
-              aria-label="Foto anterior"
-            >
-              <ChevronLeft size={28} />
-            </button>
-
-            <button
-              onClick={nextPhoto}
-              className="carousel-nav-btn carousel-nav-next"
-              aria-label="Próxima foto"
-            >
-              <ChevronRight size={28} />
-            </button>
-
+            <button onClick={prevPhoto} className="carousel-nav-btn carousel-nav-prev"><ChevronLeft size={28} /></button>
+            <button onClick={nextPhoto} className="carousel-nav-btn carousel-nav-next"><ChevronRight size={28} /></button>
             <div className="photo-indicators">
               {allPhotos.map((_, index) => (
-                <button
-                  key={index}
-                  className={`photo-indicator ${index === currentPhotoIndex ? 'active' : ''}`}
-                  onClick={() => {}}
-                />
+                <button key={index} className={`photo-indicator ${index === currentPhotoIndex ? 'active' : ''}`} />
               ))}
             </div>
           </>
         )}
-
-        <div className="hero-title-container">
-          <h1 className="hero-title">{local.nome}</h1>
-        </div>
+        <div className="hero-title-container"><h1 className="hero-title">{local.nome}</h1></div>
       </div>
 
       <div className="content-container">
+        <section className="section">
+          <div className="section-header">
+            <h2 className="section-title">Sobre o Local</h2>
+          </div>
+          <p className="description-text">{local.descricao}</p>
+        </section>
 
         {carouselImages.length > 0 && (
           <section className="section">
-            <div className="section-header">
-              <h2 className="section-title">Galeria de Fotos</h2>
-            </div>
-
+            <h2 className="section-title">Galeria de Fotos</h2>
             <div className="gallery-scroll-container">
-              <button className="gallery-scroll-btn gallery-scroll-prev"
-                onClick={() => {
-                  const box = document.getElementById("gallery-scroll-box");
-                  box.scrollLeft -= 300;
-                }}
-              >
-                <ChevronLeft size={22} />
-              </button>
-
-              <button className="gallery-scroll-btn gallery-scroll-next"
-                onClick={() => {
-                  const box = document.getElementById("gallery-scroll-box");
-                  box.scrollLeft += 300;
-                }}
-              >
-                <ChevronRight size={22} />
-              </button>
-
+              <button className="gallery-scroll-btn gallery-scroll-prev" onClick={() => document.getElementById("gallery-scroll-box").scrollLeft -= 300}><ChevronLeft size={22} /></button>
+              <button className="gallery-scroll-btn gallery-scroll-next" onClick={() => document.getElementById("gallery-scroll-box").scrollLeft += 300}><ChevronRight size={22} /></button>
               <div id="gallery-scroll-box" className="photos-carousel">
                 {carouselImages.map((img, index) => (
-                  <div key={index} className="carousel-item">
-                    <img
-                      src={img}
-                      alt={`${local.nome} - foto ${index + 2}`}
-                      className="carousel-image"
-                    />
-                  </div>
+                  <div key={index} className="carousel-item"><img src={img} alt={local.nome} className="carousel-image" /></div>
                 ))}
               </div>
             </div>
           </section>
         )}
 
-        <section className="section">
-          <h2 className="section-title">Sobre o Local</h2>
-          <p className="description-text">{local.descricao}</p>
+        <section className="section reviews-section">
+          <h2 className="section-title"><MessageSquare size={24} /> Avaliações</h2>
+          <div className="review-form-container">
+            <form onSubmit={handleEnviarAvaliacao} className="review-form">
+              <div className="star-rating">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} size={32} className={`star-icon ${(hoverNota || nota) >= star ? 'active' : ''}`} onClick={() => setNota(star)} onMouseEnter={() => setHoverNota(star)} onMouseLeave={() => setHoverNota(0)} fill={(hoverNota || nota) >= star ? "currentColor" : "none"} />
+                ))}
+                <span className="rating-label">{nota > 0 ? `${nota} estrelas` : "Selecione uma nota"}</span>
+              </div>
+              <textarea placeholder="Conte sua experiência..." value={comentario} onChange={(e) => setComentario(e.target.value)} required />
+              <button type="submit" disabled={enviando} className="submit-review-btn">{enviando ? "Enviando..." : <>Enviar Comentário <Send size={18} /></>}</button>
+            </form>
+          </div>
+
+          <div className="reviews-list">
+            {avaliacoes.map((av) => (
+              <div key={av.id} className="review-card">
+                <div className="review-header-wrapper">
+                  <div className="user-meta"><div className="user-avatar-small"><User size={16} /></div><span className="user-email-text">{av.usuario_email || av.usuario}</span></div>
+                  <div className="review-rating-date"><div className="posted-stars-row">{[...Array(5)].map((_, i) => (<Star key={i} size={16} fill={i < av.nota ? "#f59e0b" : "none"} color={i < av.nota ? "#f59e0b" : "#d1d5db"} />))}</div><span className="posted-date-text">{new Date(av.criado_em).toLocaleDateString('pt-BR')}</span></div>
+                </div>
+                <p className="posted-review-text">{av.comentario}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="section">
           <h2 className="section-title">Localização</h2>
-
-          {!hasCoords ? (
-            <div className="map-unavailable">
-              <MapPin size={48} />
-              <p>Coordenadas não disponíveis</p>
-            </div>
-          ) : (
-            <div className="map-container">
-              <MapContainer
-                center={[latitude, longitude]}
-                zoom={15}
-                scrollWheelZoom={false}
-                style={{ width: "100%", height: "100%" }}
-              >
-                <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                <Marker position={[latitude, longitude]}>
-                  <Popup>{local.nome}</Popup>
-                </Marker>
-              </MapContainer>
-            </div>
-          )}
+          <div className="map-container">
+            <MapContainer center={[local.latitude, local.longitude]} zoom={15} style={{ width: "100%", height: "100%" }}>
+              <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+              <Marker position={[local.latitude, local.longitude]} icon={customIcon}><Popup>{local.nome}</Popup></Marker>
+            </MapContainer>
+          </div>
         </section>
 
         <section className="section">
           <h2 className="section-title">Informações Úteis</h2>
-
           <div className="info-card">
-            <div className="info-item">
-              <div className="info-icon-wrapper">
-                <MapPin size={20} />
-              </div>
-              <div className="info-content">
-                <span className="info-label">Endereço</span>
-                <span className="info-value">{local.endereco}</span>
-              </div>
-            </div>
-
-            {local.funcionamento && (
-              <div className="info-item">
-                <div className="info-icon-wrapper">
-                  <Clock size={20} />
-                </div>
-                <div className="info-content">
-                  <span className="info-label">Funcionamento</span>
-                  <span className="info-value">{local.funcionamento}</span>
-                </div>
-              </div>
-            )}
-
-            {local.contato && (
-              <div className="info-item">
-                <div className="info-icon-wrapper">
-                  <Phone size={20} />
-                </div>
-                <div className="info-content">
-                  <span className="info-label">Contato</span>
-                  <span className="info-value">{local.contato}</span>
-                </div>
-              </div>
-            )}
+            <div className="info-item"><div className="info-icon-wrapper"><MapPin size={20} /></div><div className="info-content"><span className="info-label">Endereço</span><span className="info-value">{local.endereco}</span></div></div>
+            {local.funcionamento && (<div className="info-item"><div className="info-icon-wrapper"><Clock size={20} /></div><div className="info-content"><span className="info-label">Funcionamento</span><span className="info-value">{local.funcionamento}</span></div></div>)}
+            {local.contato && (<div className="info-item"><div className="info-icon-wrapper"><Phone size={20} /></div><div className="info-content"><span className="info-label">Contato</span><span className="info-value">{local.contato}</span></div></div>)}
           </div>
         </section>
       </div>

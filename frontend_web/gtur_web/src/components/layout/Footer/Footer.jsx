@@ -12,12 +12,12 @@ const links = {
   ],
   contato: [
     { icon: MapPin, texto: "Maceió, Alagoas — Brasil" },
-    { icon: Phone, texto: "(82) 9 9999-9999" },
+    { icon: Phone, texto: "(82) 99935-5730" },
     { icon: Mail, texto: "contato@gtur.com.br" },
   ],
   redes: [
-    { icon: Instagram, label: "Instagram", href: "#" },
-    { icon: Facebook, label: "Facebook", href: "#" }
+    { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/gturmaceio" },
+    { icon: Facebook, label: "Facebook", href: "https://web.facebook.com/gturmaceio" }
   ],
 };
 
@@ -25,10 +25,9 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        {/* Marca */}
         <div className="footer-brand">
           <div className="footer-logo">
-            {/* <Compass size={22} strokeWidth={1.8} /> */}
+
             <span>GTUR</span>
           </div>
           <p className="footer-tagline">
@@ -36,14 +35,13 @@ export default function Footer() {
           </p>
           <div className="footer-socials">
             {links.redes.map(({ icon: Icon, label, href }) => (
-              <a key={label} href={href} aria-label={label} className="footer-social-link">
+              <a key={label} href={href} aria-label={label} className="footer-social-link" target="_blank" rel="noopener noreferrer">
                 <Icon size={18} strokeWidth={1.8} />
               </a>
             ))}
           </div>
         </div>
 
-        {/* Navegação */}
         <div className="footer-col">
           <h4 className="footer-col-title">Navegação</h4>
           <ul className="footer-nav-list">
@@ -65,7 +63,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contato */}
         <div className="footer-col">
           <h4 className="footer-col-title">Contato</h4>
           <ul className="footer-contact-list">
@@ -79,7 +76,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Rodapé inferior */}
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} GTUR. Todos os direitos reservados.</p>
       </div>

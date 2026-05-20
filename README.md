@@ -110,7 +110,29 @@ O backend estará disponível em: `http://localhost:8000`
 cd frontend_web/gtur_web
 npm run dev
 ```
+---
+# Passo 6: Rodar os Testes
 
+## Pré-requisito
+O PostgreSQL precisa estar rodando com as credenciais configuradas no `.env` antes de rodar os testes do backend.
+
+## Backend
+```bash
+cd gtur_backend
+venv\Scripts\Activate  # Windows
+source venv/bin/activate  # Linux/Mac
+pytest
+```
+Os testes cobrem: autenticação (cadastro, login, logout), turismo (categorias, lugares, passeios, combos) e interações (favoritos e avaliações).
+Cobertura atual: — 96 testes.
+
+## Frontend
+```bash
+cd frontend_web/gtur_web
+npm test
+```
+Os testes cobrem: componentes (Header, TourCard) e serviços (authService, destinationService).
+Cobertura atual: — 74 testes.
 ---
 
 ### Dependências adicionais do Frontend
