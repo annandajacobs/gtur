@@ -45,10 +45,6 @@
   transition: transform 0.3s ease;
 }
 
-.testimonial-card:hover {
-  transform: translateY(-5px);
-}
-
 .quote-icon {
   color: #06b6d4;
   opacity: 0.2;
