@@ -41,16 +41,16 @@ function ComboDetailsPage() {
       <button onClick={() => navigate(-1)} className="back-btn">
         <ArrowLeft size={20} /> Voltar para promoções
       </button>
-      
+
       <h1 className="combo-title">{combo.nome}</h1>
       <p className="combo-description">{combo.descricao}</p>
-      
+
       <div className="passeios-inclusos">
         <h3>O que está incluso neste combo:</h3>
         <ul className="passeios-list">
           {combo.passeios?.map(p => (
             <li key={p.id} className="passeio-item">
-              <CheckCircle size={24} color="#10b981" className="check-icon" /> 
+              <CheckCircle size={24} color="#10b981" className="check-icon" />
               <span className="passeio-nome">{p.nome}</span>
             </li>
           ))}
@@ -61,11 +61,14 @@ function ComboDetailsPage() {
       </div>
 
       <div className="price-box">
-         <h2>Por apenas: R$ {parseFloat(combo.preco_atual).toFixed(2)}</h2>
-         <button className="book-btn-large">
-           <MessageCircle size={20} />
-           Reservar Agora via WhatsApp
-         </button>
+        <h2>Por apenas: R$ {parseFloat(combo.preco_atual).toFixed(2)}</h2>
+        <a href="https://api.whatsapp.com/send/?phone=%2B5582999355730&text&type=phone_number&app_absent=0"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="book-btn-large">
+          <MessageCircle size={20} />
+          Reservar Agora via WhatsApp
+        </a>
       </div>
     </div>
   );
