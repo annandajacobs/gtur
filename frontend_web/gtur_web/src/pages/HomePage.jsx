@@ -88,7 +88,7 @@ function HomePage() {
           <p className="hero-subtitle">
             Deixe-nos cuidar de cada detalhe da sua estadia enquanto você aproveita o melhor de Alagoas.
           </p>
-          <a href="#contato" className="hero-button">
+          <a href="https://api.whatsapp.com/send/?phone=%2B5582999355730&text&type=phone_number&app_absent=0" className="hero-button">
             <MessageCircle size={18} />
             Fale conosco agora
           </a>
@@ -157,7 +157,7 @@ function HomePage() {
               <li>Motorista experiente e cordial</li>
             </ul>
 
-            <a href="#contato" className="transfer-button">
+            <a href="https://api.whatsapp.com/send/?phone=%2B5582999355730&text&type=phone_number&app_absent=0" className="transfer-button">
               <MessageCircle size={18} />
               Agendar translado
             </a>
@@ -179,7 +179,7 @@ function HomePage() {
           <p className="explore-subtitle">
             Tenha todas as informações necessárias para que a sua viagem a Alagoas seja inesquecível
           </p>
-          <a href="#contato" className="explore-button">
+          <a href="https://api.whatsapp.com/send/?phone=%2B5582999355730&text&type=phone_number&app_absent=0" className="explore-button">
             <MessageCircle size={18} />
             Fale conosco agora
           </a>

@@ -1,29 +1,39 @@
-import { useEffect, useState } from 'react';
 import { Star, Quote } from 'lucide-react';
-import { api } from '../../../services/api';
 import './Testimonials.css';
 
+const MOCK_TESTIMONIALS = [
+  {
+    id: 1,
+    texto: "Passeio incrível! O guia foi super atencioso e os lugares são de tirar o fôlego. Com certeza voltarei a Alagoas.",
+    nome: "Ana Paula S.",
+    estrelas: 5,
+  },
+  {
+    id: 2,
+    texto: "Melhor experiência de viagem que já tive. A organização foi impecável do início ao fim.",
+    nome: "Carlos Mendes",
+    estrelas: 5,
+  },
+  {
+    id: 3,
+    texto: "As praias de Alagoas são maravilhosas e a Gtur tornou tudo ainda mais especial. Super recomendo!",
+    nome: "Fernanda Lima",
+    estrelas: 5,
+  },
+];
+
 const Testimonials = () => {
-  const [testimonials, setTestimonials] = useState([]);
-  
-
-  useEffect(() => {
-    api.get('/api/avaliacoes-passeio/')
-      .then(res => setTestimonials(res.data))
-      .catch(() => setTestimonials([]));
-  }, []);
-
   return (
     <section className="testimonials-section">
       <div className="testimonials-container">
-        
+
         <div className="testimonials-header">
           <h2 className="section-title">O que dizem nossos viajantes</h2>
           <p className="section-subtitle">Experiências reais de quem explorou Alagoas com a gente</p>
         </div>
 
         <div className="testimonials-grid">
-          {testimonials.map((item) => (
+          {MOCK_TESTIMONIALS.map((item) => (
             <div key={item.id} className="testimonial-card">
               <Quote className="quote-icon" size={32} />
               <p className="testimonial-text">"{item.texto}"</p>
