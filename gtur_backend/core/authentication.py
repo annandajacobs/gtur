@@ -1,0 +1,28 @@
+from django.conf import settings
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from drf_spectacular.extensions import OpenApiAuthenticationExtension
+
+
+class CookieJWTAuthentication(JWTAuthentication):
+    """Lê o access token do cookie HttpOnly em vez do header Authorization."""
+
+    def authenticate(self, request):
+        raw_token = request.COOKIES.get("access_token")
+
+        if raw_token is None:
+            return None
+
+        validated_token = self.get_validated_token(raw_token)
+        return self.get_user(validated_token), validated_token
+    
+class CookieJWTAuthenticationExtension(OpenApiAuthenticationExtension):
+    target_class = "core.authentication.CookieJWTAuthentication"
+    name = "CookieJWT"
+
+    def get_security_definition(self, auto_schema):
+        return {
+            "type": "apiKey",
+            "in": "cookie",
+            "name": "access_token",
+            "description": "Token JWT armazenado em cookie HttpOnly.",
+        }
