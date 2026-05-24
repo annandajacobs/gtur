@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getComboById } from '../services/combo.service';
 import { Loader2, ArrowLeft, CheckCircle, MessageCircle } from 'lucide-react';
-import '../styles/ComboDetailsPage.css';
+import '../styles/comboDetails.css';
 
 function ComboDetailsPage() {
   const { id } = useParams();
