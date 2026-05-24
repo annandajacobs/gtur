@@ -1,13 +1,12 @@
-// src/pages/ComboDetailsPage.jsx
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom'; // Adicionado useNavigate
+import { useParams, useNavigate } from 'react-router-dom';
 import { getComboById } from '../services/combo.service';
-import { Loader2, ArrowLeft, CheckCircle, MessageCircle } from 'lucide-react'; // Adicionado MessageCircle
-import './ComboDetailsPage.css'; // IMPORTAÇÃO DO CSS ADICIONADA
+import { Loader2, ArrowLeft, CheckCircle, MessageCircle } from 'lucide-react';
+import '../styles/ComboDetailsPage.css';
 
 function ComboDetailsPage() {
   const { id } = useParams();
-  const navigate = useNavigate(); // Hook para voltar
+  const navigate = useNavigate();
   const [combo, setCombo] = useState(null);
   const [loading, setLoading] = useState(true);
 
