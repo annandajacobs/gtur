@@ -13,10 +13,9 @@ export const AppProvider = ({ children }) => {
   const [isLoadingFavorites, setIsLoadingFavorites] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  /* Sincroniza estado se o token expirar em background */
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token && user) {
+    const userSalvo = localStorage.getItem("user");
+    if (!userSalvo && user) {
       setUser(null);
       setFavoritesData({ lugares: [], passeios: [] });
     }
@@ -62,10 +61,10 @@ export const AppProvider = ({ children }) => {
     if (!item) return false;
     const tipo = (item.preco !== undefined || item.isPasseio) ? 'passeio' : 'lugar';
     const list = tipo === 'passeio' ? favoritesData.passeios : favoritesData.lugares;
-    
+
     return list.some(fav => {
-      const favId = tipo === 'passeio' 
-        ? (fav.passeio_id || fav.passeio?.id || fav.id) 
+      const favId = tipo === 'passeio'
+        ? (fav.passeio_id || fav.passeio?.id || fav.id)
         : (fav.lugar_id || fav.lugar?.id || fav.id);
       return Number(favId) === Number(item.id);
     });
@@ -74,8 +73,8 @@ export const AppProvider = ({ children }) => {
   const toggleFavorite = async (item) => {
     if (!user) {
       localStorage.setItem("redirectAfterLogin", window.location.pathname);
-      navigate("/login", { 
-        state: { message: "Você precisa estar logado para favoritar este item!" } 
+      navigate("/login", {
+        state: { message: "Você precisa estar logado para favoritar este item!" }
       });
       return;
     }
