@@ -1,20 +1,26 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Heart, Sparkles, Loader2 } from 'lucide-react';
+import { Heart, Sparkles, Loader2, MapPin, Compass } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 import AppContext from '../context/AppContext';
 import PageTitle from '../components/common/PageTitle';
 import "../styles/favorites.css";
 import FavoriteCard from '../components/common/FavoriteCard';
 
+const TABS = [
+  { key: 'lugares', label: 'Lugares', icon: MapPin },
+  { key: 'passeios', label: 'Passeios', icon: Compass },
+];
+
 const FavoritesPage = () => {
-  const { favoritePlaces, user, loadFavorites, isLoadingFavorites } = useContext(AppContext);
+  const { favoritePlaces, favoritePasseios, user, loadFavorites, isLoadingFavorites } = useContext(AppContext);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('lugares');
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!user) {
-      navigate('/login', { 
-        state: { message: 'Você precisa estar logado para ver seus favoritos!' } 
+      navigate('/login', {
+        state: { message: 'Você precisa estar logado para ver seus favoritos!' }
       });
       return;
     }
@@ -22,7 +28,7 @@ const FavoritesPage = () => {
     const fetchFavorites = async () => {
       try {
         setLoading(true);
-        await loadFavorites(); // carrega do backend
+        await loadFavorites();
       } catch (error) {
         console.error('Erro ao carregar favoritos:', error);
       } finally {
@@ -33,7 +39,8 @@ const FavoritesPage = () => {
     fetchFavorites();
   }, [user, navigate, loadFavorites]);
 
-  const favoriteDestinations = favoritePlaces;
+  const currentList = activeTab === 'lugares' ? favoritePlaces : favoritePasseios;
+  const totalFavoritos = (favoritePlaces?.length || 0) + (favoritePasseios?.length || 0);
 
   if (loading || isLoadingFavorites) {
     return (
@@ -51,7 +58,7 @@ const FavoritesPage = () => {
     <div className="favorites-page">
       <PageTitle title="Meus Favoritos" icon={Heart} />
 
-      {favoriteDestinations.length === 0 ? (
+      {totalFavoritos === 0 ? (
         <div className="empty-state">
           <div className="empty-icon-wrapper">
             <Heart size={80} className="empty-icon" />
@@ -59,33 +66,47 @@ const FavoritesPage = () => {
           </div>
           <h2 className="empty-title">Nenhum favorito ainda</h2>
           <p className="empty-description">
-            Comece a explorar Maceió e salve seus lugares favoritos para visitá-los depois!
+            Comece a explorar Maceió e salve seus lugares e passeios favoritos!
           </p>
-          <button
-            onClick={() => navigate("/")}
-            className="explore-btn"
-          >
+          <button onClick={() => navigate("/")} className="explore-btn">
             <Sparkles size={20} />
             Explorar Lugares
           </button>
         </div>
       ) : (
         <>
-          <div className="stats-card">
-            <div className="stats-content">
-              <Heart className="stats-icon" size={24} />
-              <p className="stats-text">
-                Você tem <span className="stats-number">{favoriteDestinations.length}</span>{" "}
-                {favoriteDestinations.length === 1 ? 'lugar favorito' : 'lugares favoritos'}
-              </p>
-            </div>
+
+          <div className="favorites-tabs">
+            {TABS.map(({ key, label, icon: Icon }) => {
+              const count = key === 'lugares' ? favoritePlaces?.length : favoritePasseios?.length;
+              return (
+                <button
+                  key={key}
+                  className={`favorites-tab ${activeTab === key ? 'active' : ''}`}
+                  onClick={() => setActiveTab(key)}
+                >
+                  <Icon size={18} />
+                  {label}
+                  <span className="tab-badge">{count || 0}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="favorites-grid">
-            {favoriteDestinations.map((destino) => (
-              <FavoriteCard key={destino.id} lugar={destino} />
-            ))}
-          </div>
+          {currentList?.length === 0 ? (
+            <div className="empty-state empty-state--tab">
+              <Heart size={48} className="empty-icon" />
+              <p className="empty-description">
+                Nenhum {activeTab === 'lugares' ? 'lugar' : 'passeio'} favorito ainda.
+              </p>
+            </div>
+          ) : (
+            <div className="favorites-grid">
+              {currentList.map((item) => (
+                <FavoriteCard key={item.id} lugar={item} tipo={activeTab === 'passeios' ? 'passeio' : 'lugar'} />
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>
