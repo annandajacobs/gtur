@@ -1,13 +1,10 @@
 import { api } from "./api";
 
-const getToken = () => localStorage.getItem("token");
-
 export const getAvaliacoesLugar = async (lugarId) => {
   return api.get(`/api/interacoes/avaliacoes/lugares/${lugarId}/`);
 };
 
 export const criarAvaliacaoLugar = async (dados) => {
-  const token = getToken();
   const payload = {
     lugar: Number(dados.lugar_id),
     nota: Number(dados.nota),
@@ -18,7 +15,5 @@ export const criarAvaliacaoLugar = async (dados) => {
     custo_beneficio: 5
   };
 
-  return api.post("/api/interacoes/avaliacoes/lugares/criar/", payload, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  return api.post("/api/interacoes/avaliacoes/lugares/criar/", payload);
 };
