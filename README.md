@@ -58,7 +58,7 @@ DB_PORT=5432
 ```bash
 cd gtur_backend
 python -m venv venv
-source venv/bin/activate # para linux
+source .venv/bin/activate # para linux
 venv\Scripts\Activate # para windows
 pip install -r requirements.txt
 ```
@@ -145,4 +145,41 @@ npx tailwindcss init -p
 npm install lucide-react
 ```
 
----
+# Passo 7: Análise de Segurança
+
+## Pré-requisito
+Instalar as ferramentas de análise:
+```bash
+cd gtur_backend
+venv\Scripts\Activate  # Windows
+source venv/bin/activate  # Linux/Mac
+pip install bandit safety
+```
+
+## Verificar configurações de segurança do Django
+```bash
+cd gtur_backend
+python manage.py check --deploy
+```
+Aponta configurações inseguras para produção: `DEBUG=True`, `SECRET_KEY` fraca, cookies sem `Secure`, etc. arnings são esperados em ambiente local.
+
+## Verificar vulnerabilidades nas dependências
+```bash
+cd gtur_backend
+safety scan
+```
+Cruza as dependências instaladas com o banco de CVEs públicos e reporta vulnerabilidades conhecidas.
+
+## Verificar patterns inseguros no código
+```bash
+cd gtur_backend
+bandit -r . -x ./venv,./tests
+```
+Varre o código Python em busca de patterns inseguros: `csrf_exempt`, senhas hardcoded, uso de `eval`, `subprocess`, `use_https=False`, etc.
+
+## Verificar vulnerabilidades nas dependências do frontend
+```bash
+cd frontend_web/gtur_web
+npm audit
+```
+Cruza as dependências do `node_modules` com o banco de vulnerabilidades do npm.
