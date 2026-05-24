@@ -5,27 +5,28 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from core.serializers.logout_serializer import LogoutSerializer
-
 
 @extend_schema(
     summary="Logout do usuário",
-    description="Invalida o refresh token do usuário.",
-    request=LogoutSerializer,
+    description="Invalida o refresh token (lido do cookie HttpOnly) e apaga os cookies de autenticação.",
     responses={
         205: OpenApiResponse(description="Logout realizado com sucesso"),
-        400: OpenApiResponse(description="Token inválido"),
+        400: OpenApiResponse(description="Token inválido ou não encontrado"),
     },
 )
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def logout_view(request):
-    serializer = LogoutSerializer(data=request.data)
-    serializer.is_valid(raise_exception=True)
+    raw_refresh = request.COOKIES.get("refresh_token")
+
+    if not raw_refresh:
+        return Response(
+            {"detail": "Refresh token não encontrado."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
     try:
-        refresh_token = serializer.validated_data["refresh"]
-        token = RefreshToken(refresh_token)
+        token = RefreshToken(raw_refresh)
         token.blacklist()
     except Exception:
         return Response(
@@ -33,7 +34,10 @@ def logout_view(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    return Response(
+    response = Response(
         {"message": "Logout realizado com sucesso."},
         status=status.HTTP_205_RESET_CONTENT,
     )
+    response.delete_cookie("access_token")
+    response.delete_cookie("refresh_token")
+    return response

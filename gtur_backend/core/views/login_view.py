@@ -10,11 +10,12 @@ from core.serializers.login_serializer import (
     LoginUsuarioResponseSerializer,
 )
 from core.serializers.usuario_serializer import UsuarioSerializer
+from core.utils.cookie_utils import set_auth_cookies
 
 
 @extend_schema(
     summary="Login de usuário",
-    description="Autentica o usuário por e-mail e senha e retorna tokens JWT.",
+    description="Autentica o usuário por e-mail e senha e define cookies JWT HttpOnly.",
     request=LoginUsuarioSerializer,
     responses={
         200: LoginUsuarioResponseSerializer,
@@ -33,12 +34,12 @@ def login_view(request):
     usuario = serializer.validated_data["usuario"]
     refresh = RefreshToken.for_user(usuario)
 
-    return Response(
+    response = Response(
         {
             "message": "Login realizado com sucesso.",
-            "access": str(refresh.access_token),
-            "refresh": str(refresh),
             "usuario": UsuarioSerializer(usuario).data,
         },
         status=status.HTTP_200_OK,
     )
+    set_auth_cookies(response, refresh)
+    return response

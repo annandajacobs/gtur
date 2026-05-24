@@ -4,3 +4,4 @@ from .login_view import login_view
 from .usuario_view import dados_usuario_view
 from .logout_view import logout_view
 from .password_reset_view import password_reset_request_view, password_reset_confirm_view
+from .token_refresh_view import TokenRefreshCookieView

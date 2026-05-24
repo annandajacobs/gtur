@@ -1,5 +1,6 @@
 from django.contrib.auth.forms import PasswordResetForm
 from django.views.decorators.csrf import csrf_exempt
+from drf_spectacular.utils import extend_schema, OpenApiResponse, OpenApiParameter
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -10,6 +11,24 @@ from django.contrib.auth.tokens import default_token_generator
 
 User = get_user_model()
 
+
+@extend_schema(
+    summary="Solicitação de redefinição de senha",
+    description="Envia as instruções de redefinição de senha para o e-mail informado.",
+    request={
+        "application/json": {
+            "type": "object",
+            "properties": {
+                "email": {"type": "string", "format": "email", "example": "usuario@email.com"}
+            },
+            "required": ["email"],
+        }
+    },
+    responses={
+        200: OpenApiResponse(description="Instruções enviadas com sucesso"),
+        400: OpenApiResponse(description="E-mail ausente ou inválido"),
+    },
+)
 @csrf_exempt
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -32,6 +51,28 @@ def password_reset_request_view(request):
     
     return Response({"error": "E-mail inválido."}, status=status.HTTP_400_BAD_REQUEST)
 
+
+@extend_schema(
+    summary="Confirmação de redefinição de senha",
+    description="Valida o token e redefine a senha do usuário.",
+    parameters=[
+        OpenApiParameter(name="uidb64", location="path", description="ID do usuário codificado em base64", required=True, type=str),
+        OpenApiParameter(name="token", location="path", description="Token de redefinição de senha", required=True, type=str),
+    ],
+    request={
+        "application/json": {
+            "type": "object",
+            "properties": {
+                "new_password1": {"type": "string", "format": "password", "example": "NovaSenha@123"}
+            },
+            "required": ["new_password1"],
+        }
+    },
+    responses={
+        200: OpenApiResponse(description="Senha alterada com sucesso"),
+        400: OpenApiResponse(description="Nova senha não fornecida ou link inválido/expirado"),
+    },
+)
 @csrf_exempt
 @api_view(['POST'])
 @permission_classes([AllowAny])
@@ -39,13 +80,11 @@ def password_reset_confirm_view(request, uidb64, token):
     nova_senha = request.data.get('new_password1')
     
     try:
-        # Decodifica o ID do usuário vindo da URL
         uid = urlsafe_base64_decode(uidb64).decode()
         user = User.objects.get(pk=uid)
     except (TypeError, ValueError, OverflowError, User.DoesNotExist):
         user = None
 
-    # Valida se o token ainda é válido para este usuário específico
     if user is not None and default_token_generator.check_token(user, token):
         if nova_senha:
             user.set_password(nova_senha)
