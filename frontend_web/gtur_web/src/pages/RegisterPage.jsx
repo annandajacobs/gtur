@@ -96,7 +96,7 @@ const RegisterPage = () => {
       setTimeout(() => navigate('/login'), 2000);
 
     } catch (err) {
-      setError(err.error || 'Erro ao criar conta. Tente novamente.');
+      setError(err.detail || err.error || 'Erro ao criar conta. Tente novamente.');
     } finally {
       setLoading(false);
     }
