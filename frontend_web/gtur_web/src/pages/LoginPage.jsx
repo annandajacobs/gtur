@@ -54,7 +54,7 @@ const LoginPage = () => {
         navigate('/');
       }
     } catch (err) {
-      setError(err.error || 'Erro ao fazer login. Verifique suas credenciais.');
+      setError(err.detail || err.error || 'Erro ao fazer login. Verifique suas credenciais.');
     } finally {
       setLoading(false);
     }
