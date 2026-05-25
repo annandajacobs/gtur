@@ -4,10 +4,8 @@ import {
   getLocais,
   getLugaresByCategoria,
   getPasseios,
-  getCulturalTourById,
+  getPasseioById,
   getPasseiosByCategory,
-  getCombos,
-  getComboById,
 } from '../services/destination.service';
 
 // Mock do módulo de API para isolar os testes do serviço de destinos
@@ -64,17 +62,17 @@ describe('getPasseios', () => {
   });
 });
 
-describe('getCulturalTourById', () => {
+describe('getPasseioById', () => {
   it('retorna o passeio correspondente ao id informado', async () => {
     api.get.mockResolvedValue({ data: { id: 1, nome: 'Passeio de Buggy' } });
-    const resultado = await getCulturalTourById(1);
+    const resultado = await getPasseioById(1);
     expect(resultado).toEqual({ id: 1, nome: 'Passeio de Buggy' });
     expect(api.get).toHaveBeenCalledWith('/api/turismo/passeios/1/');
   });
 
   it('retorna null quando o passeio não é encontrado', async () => {
     api.get.mockRejectedValue(new Error('Not found'));
-    const resultado = await getCulturalTourById(999);
+    const resultado = await getPasseioById(999);
     expect(resultado).toBeNull();
   });
 });
@@ -91,28 +89,5 @@ describe('getPasseiosByCategory', () => {
     api.get.mockRejectedValue(new Error('erro'));
     const resultado = await getPasseiosByCategory(999);
     expect(resultado).toEqual([]);
-  });
-});
-
-describe('getCombos', () => {
-  it('retorna a lista de combos da API', async () => {
-    api.get.mockResolvedValue({ data: [{ id: 1, nome: 'Combo Praia' }] });
-    const resultado = await getCombos();
-    expect(resultado).toEqual([{ id: 1, nome: 'Combo Praia' }]);
-  });
-
-  it('retorna array vazio quando a API falha', async () => {
-    api.get.mockRejectedValue(new Error('erro'));
-    const resultado = await getCombos();
-    expect(resultado).toEqual([]);
-  });
-});
-
-describe('getComboById', () => {
-  it('retorna o combo correspondente ao id informado', async () => {
-    api.get.mockResolvedValue({ data: { id: 1, nome: 'Combo Praia' } });
-    const resultado = await getComboById(1);
-    expect(resultado).toEqual({ id: 1, nome: 'Combo Praia' });
-    expect(api.get).toHaveBeenCalledWith('/api/turismo/combos/1/');
   });
 });
