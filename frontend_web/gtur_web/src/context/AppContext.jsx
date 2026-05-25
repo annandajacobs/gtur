@@ -43,19 +43,21 @@ export const AppProvider = ({ children }) => {
 
   const favoritePlaces = useMemo(() => {
     const uniqueMap = new Map();
-
     (favoritesData.lugares || []).forEach(f => {
       const item = f.lugar || f;
-      if (item && item.id) uniqueMap.set(`lugar-${item.id}`, { ...item, isPasseio: false });
+      if (item?.id) uniqueMap.set(item.id, { ...item, isPasseio: false });
     });
+    return Array.from(uniqueMap.values());
+  }, [favoritesData.lugares]);
 
+  const favoritePasseios = useMemo(() => {
+    const uniqueMap = new Map();
     (favoritesData.passeios || []).forEach(f => {
       const item = f.passeio || f;
-      if (item && item.id) uniqueMap.set(`passeio-${item.id}`, { ...item, isPasseio: true });
+      if (item?.id) uniqueMap.set(item.id, { ...item, isPasseio: true });
     });
-
     return Array.from(uniqueMap.values());
-  }, [favoritesData]);
+  }, [favoritesData.passeios]);
 
   const isFavorite = (item) => {
     if (!item) return false;
@@ -80,24 +82,42 @@ export const AppProvider = ({ children }) => {
     }
 
     const tipo = (item.preco !== undefined || item.isPasseio) ? 'passeio' : 'lugar';
+    const chave = tipo === 'passeio' ? 'passeios' : 'lugares';
     const favorited = isFavorite(item);
 
-    try {
-      if (favorited) {
+    const prevData = favoritesData;
+
+    if (favorited) {
+      setFavoritesData(prev => ({
+        ...prev,
+        [chave]: prev[chave].filter(fav => {
+          const favId = tipo === 'passeio'
+            ? (fav.passeio_id || fav.passeio?.id || fav.id)
+            : (fav.lugar_id || fav.lugar?.id || fav.id);
+          return Number(favId) !== Number(item.id);
+        })
+      }));
+      try {
         await removeFavorito(item.id, tipo);
-        setFavoritesData(prev => ({
-          ...prev,
-          [tipo === 'passeio' ? 'passeios' : 'lugares']: prev[tipo === 'passeio' ? 'passeios' : 'lugares'].filter(fav => {
-            const favId = tipo === 'passeio' ? (fav.passeio_id || fav.passeio?.id || fav.id) : (fav.lugar_id || fav.lugar?.id || fav.id);
-            return Number(favId) !== Number(item.id);
-          })
-        }));
-      } else {
-        await addFavorito(item.id, tipo);
-        await loadFavorites();
+      } catch (err) {
+        console.error("Erro ao remover favorito:", err);
+        setFavoritesData(prevData);
       }
-    } catch (err) {
-      console.error("Erro no toggle:", err);
+    } else {
+      const novoFav = tipo === 'passeio'
+        ? { passeio: item, passeio_id: item.id }
+        : { lugar: item, lugar_id: item.id };
+
+      setFavoritesData(prev => ({
+        ...prev,
+        [chave]: [...prev[chave], novoFav]
+      }));
+      try {
+        await addFavorito(item.id, tipo);
+      } catch (err) {
+        console.error("Erro ao adicionar favorito:", err);
+        setFavoritesData(prevData);
+      }
     }
   };
 
@@ -111,7 +131,7 @@ export const AppProvider = ({ children }) => {
 
   return (
     <AppContext.Provider value={{
-      user, setUser, favoritePlaces, isLoadingFavorites,
+      user, setUser, favoritePlaces, favoritePasseios, isLoadingFavorites,
       loadFavorites, isFavorite, toggleFavorite, logout,
       menuOpen, setMenuOpen
     }}>

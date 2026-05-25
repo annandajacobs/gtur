@@ -86,29 +86,6 @@
   backdrop-filter: blur(8px);
 }
 
-.stats-content {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.stats-icon {
-  color: #3b82f6;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.stats-text {
-  color: #374151;
-  font-size: 1.125rem;
-  font-weight: 500;
-}
-
-.stats-number {
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: #2563eb;
-}
-
 .favorites-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -116,6 +93,61 @@
   padding: 0 1.5rem 3rem;
   max-width: 1280px;
   margin: 0 auto;
+}
+
+.favorites-tabs {
+  display: flex;
+  justify-content: center; 
+  gap: 0;                          /* sem gap, a borda inferior deve ser contínua */
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #e5e7eb;
+  padding: 0;                      /* remover padding anterior */
+}
+
+.favorites-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;             /* sobrepõe a borda do container */
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.favorites-tab:hover {
+  color: #f91616;
+}
+
+.favorites-tab.active {
+  color: #f91616;
+  border-bottom-color: #f91616;
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #f3f4f6;
+  color: #6b7280;
+  transition: background 0.2s, color 0.2s;
+}
+
+.favorites-tab.active .tab-badge {
+  background: #f91616;
+  color: #fff;
 }
 
 @keyframes heartbeat {
@@ -211,11 +243,6 @@
   .explore-btn {
     padding: 0.75rem 1.5rem;
     font-size: 1rem;
-  }
-
-  .stats-card {
-    margin: 0 1.5rem 2rem;
-    padding: 1.25rem;
   }
 
   .favorites-grid {
