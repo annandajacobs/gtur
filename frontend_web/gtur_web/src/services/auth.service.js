@@ -1,7 +1,7 @@
 import { api } from "../services/api.js";
+import Cookies from "js-cookie";
 
 export const authService = {
-  // Usei a versão da dev: mais completa com nome, sobrenome e refresh_token
   register: async (firstName, lastName, email, telefone, senha, confirmarSenha) => {
     try {
       const response = await api.post('/api/auth/cadastrar/', {
@@ -13,14 +13,10 @@ export const authService = {
         confirmar_senha: confirmarSenha,
       });
 
-      const accessToken = response.data.access;
-      const refreshToken = response.data.refresh;
       const user = response.data.usuario;
 
-      if (accessToken) {
-        localStorage.setItem('token', accessToken);
-        localStorage.setItem('refresh_token', refreshToken);
-      }
+      // Cria flag leve e pública visível pelo JavaScript para controle de rotas no cliente
+      Cookies.set("is_authenticated", "true", { expires: 14 });
 
       if (user) {
         localStorage.setItem('user', JSON.stringify(user));
@@ -32,21 +28,13 @@ export const authService = {
     }
   },
 
-  // Usei a versão da dev: garante o armazenamento de access e refresh token
   login: async (email, senha) => {
     try {
       const response = await api.post('/api/auth/login/', { email, senha });
-
-      const accessToken = response.data.access;
-      const refreshToken = response.data.refresh;
       const user = response.data.usuario;
 
-      if (accessToken) {
-        localStorage.setItem('token', accessToken);
-        localStorage.setItem('refresh_token', refreshToken);
-      } else {
-        console.error("Token não encontrado na resposta da API");
-      }
+      // Cria flag leve e pública visível pelo JavaScript para controle de rotas no cliente
+      Cookies.set("is_authenticated", "true", { expires: 14 });
 
       if (user) {
         localStorage.setItem('user', JSON.stringify(user));
@@ -58,16 +46,21 @@ export const authService = {
     }
   },
 
-  logout: () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("refresh_token");
-    localStorage.removeItem("user");
-    window.location.href = "/login";
+  logout: async () => {
+    try {
+      // Dispara a rota do Django para colocar o token na blacklist e invalidar o cookie HttpOnly
+      await api.post('/api/auth/logout/');
+    } catch (error) {
+      console.error("Erro ao notificar encerramento no servidor:", error);
+    } finally {
+      // Executa a limpeza dos estados locais do frontend obrigatoriamente
+      Cookies.remove("is_authenticated");
+      localStorage.removeItem("user");
+      window.location.href = "/login";
+    }
   },
 
-  getToken: () => localStorage.getItem("token"),
-
-  isAuthenticated: () => !!localStorage.getItem("token"),
+  isAuthenticated: () => Cookies.get("is_authenticated") === "true",
 
   getCurrentUser: () => {
     const user = localStorage.getItem("user");
@@ -88,16 +81,14 @@ export const authService = {
   deleteUser: async (id) => {
     try {
       await api.delete(`/api/auth/usuarios/${id}/`);
+      Cookies.remove("is_authenticated");
       localStorage.removeItem("user");
-      localStorage.removeItem("token");
-      localStorage.removeItem("refresh_token"); // Incluído da branch dev
       return { message: "Usuário deletado com sucesso" };
     } catch (error) {
       throw error.response?.data || { error: "Erro ao deletar usuário" };
     }
   },
 
-  // MANTIDO DA SUA BRANCH (HEAD): Essencial para o card de senha
   requestPasswordReset: async (email) => {
     try {
       const response = await api.post('/api/auth/password-reset/', { email });
