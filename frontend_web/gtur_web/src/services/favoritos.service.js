@@ -4,8 +4,9 @@ export const getFavoritos = async () => {
   try {
     const [lugares, passeios] = await Promise.all([
       api.get("/api/interacoes/favoritos/lugares/"),
-      api.get("/api/interacoes/favoritos/passeios/"),
+      api.get("/api/interacoes/favoritos/passeios/")
     ]);
+    
     return {
       lugares: lugares.data || [],
       passeios: passeios.data || []

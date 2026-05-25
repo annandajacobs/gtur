@@ -3,6 +3,7 @@ import React, { createContext, useState, useEffect, useCallback, useMemo } from 
 import { getFavoritos, addFavorito, removeFavorito } from "../services/favoritos.service.js";
 import { useNavigate } from "react-router-dom";
 import { authService } from "../services/auth.service.js";
+import Cookies from "js-cookie";
 
 const AppContext = createContext();
 
@@ -14,8 +15,8 @@ export const AppProvider = ({ children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const userSalvo = localStorage.getItem("user");
-    if (!userSalvo && user) {
+    const authenticated = Cookies.get("is_authenticated") === "true";
+    if (!authenticated && user) {
       setUser(null);
       setFavoritesData({ lugares: [], passeios: [] });
     }

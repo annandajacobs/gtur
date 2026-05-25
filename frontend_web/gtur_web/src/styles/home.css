@@ -27,7 +27,7 @@
 /* Hero Section */
 .hero-section {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
-    url('src/images/capa.webp');
+    url('../images/capa.webp'); /* Corrigido o caminho relativo padrão de assets */
   background-size: cover;
   background-position: center;
   min-height: 500px;
@@ -39,7 +39,7 @@
 .hero-content {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 6rem 4rem;
+  padding: 6rem 1.5rem; /* Ajustado de 4rem para 1.5rem nas laterais para alinhar com o grid do resto do site */
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -51,20 +51,20 @@
   font-size: 2.5rem;
   font-weight: 700;
   color: white;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   letter-spacing: -0.025em;
   line-height: 1.3;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .hero-subtitle {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: rgba(255, 255, 255, 1);
   font-weight: 500;
   text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-  max-width: 400px;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
+  max-width: 480px; /* Leve aumento para evitar quebras abruptas de uma palavra só */
+  line-height: 1.6;
+  margin-bottom: 2rem;
 }
 
 .hero-button {
@@ -73,22 +73,23 @@
   gap: 0.5rem;
   background-color: #2563eb;
   color: white;
-  padding: 0.75rem 1.5rem;
+  padding: 0.85rem 2rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .hero-button:hover {
-  background-color: #2563eb;
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
 }
 
 .nossos-passeios-section {
   background-color: #f3f4f6;
   padding: 3rem 0;
-  margin-top: -2rem;
+  margin-top: -2.5rem; /* Leve ajuste para encaixar a curvatura perfeitamente */
   position: relative;
   z-index: 10;
   border-radius: 2rem 2rem 0 0;
@@ -109,16 +110,15 @@
 
 .explore-section {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
-    url('src/images/capa-2.webp');
+    url('../images/capa-2.webp');
   background-size: cover;
   background-position: center;
-  padding: 5rem 0;
+  padding: 5rem 1.5rem;
 }
 
 .explore-content {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.5rem;
   text-align: center;
 }
 
@@ -131,11 +131,11 @@
 }
 
 .explore-subtitle {
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 500px;
-  margin: 0 auto 1.5rem;
-  line-height: 1.5;
+  max-width: 550px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
 }
 
 .explore-button {
@@ -144,22 +144,23 @@
   gap: 0.5rem;
   background-color: #2563eb;
   color: white;
-  padding: 0.75rem 1.5rem;
+  padding: 0.85rem 2rem;
   border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .explore-button:hover {
-  background-color: #2563eb;
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
 }
 
 /* Seção Dicas de Viagem */
 .dicas-section {
   background-color: white;
-  padding: 3rem 0;
+  padding: 4rem 0;
 }
 
 .dicas-container {
@@ -170,16 +171,16 @@
 }
 
 .dicas-title {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   color: #1f2937;
   margin-bottom: 0.5rem;
 }
 
 .dicas-subtitle {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #6b7280;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 /* Categorias */
@@ -234,6 +235,7 @@
   font-weight: 500;
 }
 
+/* Seção de Translados */
 .transfer-section {
   padding: 5rem 1.5rem;
   background: #f8fafc;
@@ -243,7 +245,7 @@
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 0.9fr; /* Ajuste sutil na proporção para dar mais espaço ao bloco textual */
   gap: 4rem;
   align-items: center;
 }
@@ -262,7 +264,7 @@
   color: #1e3a8a;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
 }
@@ -286,7 +288,7 @@
 .transfer-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 2rem;
+  margin: 0 0 2.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -322,7 +324,7 @@
   gap: 0.5rem;
   background: #2563eb;
   color: white;
-  padding: 0.9rem 1.5rem;
+  padding: 0.9rem 1.75rem;
   border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -341,19 +343,22 @@
 
 .transfer-image {
   width: 100%;
-  height: 500px;
+  height: 480px;
   object-fit: cover;
   border-radius: 2rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
-
 
 @keyframes spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-/* Desktop */
+/* =======================================
+   RESPONSIVIDADE AJUSTADA E CORRIGIDA
+   ======================================= */
+
+/* Monitores Grandes / Desktops Avançados */
 @media (min-width: 1024px) {
   .hero-section {
     min-height: 550px;
@@ -363,56 +368,114 @@
     font-size: 3rem;
   }
 
-  .hero-subtitle {
-    font-size: 1rem;
-  }
-
   .explore-title {
     font-size: 2.75rem;
   }
 }
 
-/* Mobile */
-@media (max-width: 768px) {
+/* OTIMIZAÇÃO TABLET COMPACTO (Ajustado com precisão para o iPad Air do print) */
+@media (max-width: 1024px) {
   .hero-section {
-    min-height: 400px;
+    min-height: 450px;
   }
 
   .hero-content {
-    padding: 2rem 1.5rem;
+    padding: 4rem 2rem;
+  }
+
+  /* Evita que o grid de translados esmague o texto no iPad */
+  .transfer-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .transfer-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .transfer-description {
+    max-width: 600px;
+  }
+
+  .transfer-list {
+    align-items: flex-start;
+    display: inline-flex;
+  }
+
+  .transfer-image {
+    height: 380px;
+  }
+}
+
+/* Smartphones Modernos e Mobile Médio (iPhone 12 Pro do print) */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 380px;
+  }
+
+  .hero-content {
+    padding: 3rem 1.25rem;
   }
 
   .hero-title {
-    font-size: 1.75rem;
+    font-size: 1.85rem;
+    line-height: 1.25;
   }
 
   .hero-subtitle {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.75rem;
   }
 
   .nossos-passeios-section {
-    padding: 2rem 0;
+    padding: 2.5rem 0;
     border-radius: 1.5rem 1.5rem 0 0;
+    margin-top: -1.75rem;
   }
 
   .nossos-passeios-title {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
   }
 
   .explore-section {
-    padding: 3rem 0;
+    padding: 3.5rem 1rem;
   }
 
   .explore-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
   .explore-subtitle {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .transfer-section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .transfer-title {
+    font-size: 1.85rem;
+  }
+
+  .transfer-list {
+    margin-bottom: 2rem;
+  }
+
+  .transfer-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .transfer-image {
+    height: 260px; /* Reduzido de 320px para não alongar excessivamente o card no mobile */
+    border-radius: 1.5rem;
   }
 
   .dicas-section {
-    padding: 2rem 0;
+    padding: 2.5rem 0;
   }
 
   .dicas-title {
@@ -420,58 +483,25 @@
   }
 
   .categories-container {
-    gap: 3rem;
+    gap: 2.5rem;
+    padding: 0 1rem 3rem;
+  }
+
+  .category-section {
+    gap: 1rem;
   }
 
   .category-title {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
   }
 
   .category-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    flex-direction: row; /* Mantém os contadores alinhados elegantemente em vez de quebrar empilhado */
+    align-items: center;
+    padding-bottom: 0.5rem;
   }
 
   .empty-category {
     padding: 2rem;
-  }
-
-  .empty-text {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .transfer-container {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .transfer-title {
-    font-size: 2rem;
-  }
-
-  .transfer-image {
-    height: 320px;
-  }
-}
-
-@media (max-width: 768px) {
-  .transfer-section {
-    padding: 3rem 1.5rem;
-  }
-
-  .transfer-title {
-    font-size: 1.75rem;
-  }
-
-  .transfer-description {
-    font-size: 0.95rem;
-  }
-
-  .transfer-button {
-    width: 100%;
-    justify-content: center;
   }
 }

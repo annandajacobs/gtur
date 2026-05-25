@@ -82,7 +82,7 @@ ROOT_URLCONF = "config.urls"
 
 CORS_ALLOWED_ORIGINS = config("CORS_ALLOWED_ORIGINS", cast=Csv(), default=[])
 
-# Configurações Adicionais para Segurança e Integração com React
+# Configurações para segurança e tráfego cruzado de cookies HttpOnly equilibrados por localhost
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173",
@@ -188,16 +188,25 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=14),
-    "AUTH_HEADER_TYPES": ("Bearer",),
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
-    "AUTH_COOKIE_SECURE": not DEBUG,
-    "AUTH_COOKIE_SAMESITE": "Lax",
+    "AUTH_HEADER_TYPES": ("Bearer",),
     "ALGORITHM": "HS256",
     "UPDATE_LAST_LOGIN": True,
+
+    # Cookies
+    "AUTH_COOKIE": "access_token",
+    "AUTH_COOKIE_REFRESH": "refresh_token",
+    "AUTH_COOKIE_HTTP_ONLY": True,
+    "AUTH_COOKIE_SAMESITE": "Lax",
+    "AUTH_COOKIE_SECURE": not DEBUG,
 }
+
+# Sintoniza os cookies em modo Lax operando sob o mesmo nome de host local
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Gtur API',
@@ -221,7 +230,7 @@ DAISY_SETTINGS = {
     'LOAD_FULL_STYLES': False,  # Load complete DaisyUI library
     'SHOW_CHANGELIST_FILTER': False,  # Auto-open filter sidebar
     'DONT_SUPPORT_ME': True,  # Hide GitHub link
-    'SIDEBAR_FOOTNOTE': '',  # Custom sidebar footer text
+    'SIDEBAR_FOOTNOTE': '',  # Custom sidebar footnote text
     
     # Theme Configuration
     'DEFAULT_THEME': "cymk",  # e.g., 'corporate', 'dark'
@@ -251,8 +260,8 @@ DAISY_SETTINGS = {
         "interacoes": {
             "icon": "fa-solid fa-heart",
             "name": "Interações",
-            "divider_title": "Atividade dos usuários",
             "hide": False,
+            "divider_title": "Atividade dos usuários",
             "priority": 25,
         },
         "auth": {

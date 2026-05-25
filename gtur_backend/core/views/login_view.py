@@ -1,3 +1,4 @@
+from django.conf import settings
 from drf_spectacular.utils import extend_schema, OpenApiResponse
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -15,7 +16,7 @@ from core.utils.cookie_utils import set_auth_cookies
 
 @extend_schema(
     summary="Login de usuário",
-    description="Autentica o usuário por e-mail e senha e define cookies JWT HttpOnly.",
+    description="Autentica o usuário por e-mail e senha e retorna tokens JWT em cookies HttpOnly.",
     request=LoginUsuarioSerializer,
     responses={
         200: LoginUsuarioResponseSerializer,

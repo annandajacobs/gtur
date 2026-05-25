@@ -1,3 +1,4 @@
+from django.conf import settings
 from drf_spectacular.utils import extend_schema, OpenApiResponse
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -17,27 +18,24 @@ from rest_framework_simplejwt.tokens import RefreshToken
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def logout_view(request):
-    raw_refresh = request.COOKIES.get("refresh_token")
+    jwt_settings = getattr(settings, "SIMPLE_JWT", {})
+    refresh_cookie_name = jwt_settings.get("AUTH_COOKIE_REFRESH", "refresh_token")
+    
+    refresh_token = request.COOKIES.get(refresh_cookie_name)
 
-    if not raw_refresh:
-        return Response(
-            {"detail": "Refresh token não encontrado."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    try:
-        token = RefreshToken(raw_refresh)
-        token.blacklist()
-    except Exception:
-        return Response(
-            {"detail": "Token inválido ou expirado."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+    if refresh_token:
+        try:
+            token = RefreshToken(refresh_token)
+            token.blacklist()
+        except Exception:
+            pass 
 
     response = Response(
         {"message": "Logout realizado com sucesso."},
         status=status.HTTP_205_RESET_CONTENT,
     )
-    response.delete_cookie("access_token")
-    response.delete_cookie("refresh_token")
+    
+    response.delete_cookie(jwt_settings.get("AUTH_COOKIE", "access_token"))
+    response.delete_cookie(refresh_cookie_name)
+    
     return response

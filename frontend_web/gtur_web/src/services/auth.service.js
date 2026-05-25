@@ -1,4 +1,5 @@
 import { api } from "../services/api.js";
+import Cookies from "js-cookie";
 
 export const authService = {
   register: async (firstName, lastName, email, telefone, senha, confirmarSenha) => {
@@ -12,8 +13,12 @@ export const authService = {
         confirmar_senha: confirmarSenha,
       });
 
-      if (response.data.usuario) {
-        localStorage.setItem('user', JSON.stringify(response.data.usuario));
+      const user = response.data.usuario;
+
+      Cookies.set("is_authenticated", "true", { expires: 14 });
+
+      if (user) {
+        localStorage.setItem('user', JSON.stringify(user));
       }
 
       return response.data;
@@ -25,9 +30,10 @@ export const authService = {
   login: async (email, senha) => {
     try {
       const response = await api.post('/api/auth/login/', { email, senha });
-
-      if (response.data.usuario) {
-        localStorage.setItem('user', JSON.stringify(response.data.usuario));
+      const user = response.data.usuario;
+      Cookies.set("is_authenticated", "true", { expires: 14 });
+      if (user) {
+        localStorage.setItem('user', JSON.stringify(user));
       }
 
       return response.data;
@@ -39,17 +45,16 @@ export const authService = {
   logout: async () => {
     try {
       await api.post('/api/auth/logout/');
-    } catch {
-
+    } catch (error) {
+      console.error("Erro ao notificar encerramento no servidor:", error);
     } finally {
+      Cookies.remove("is_authenticated");
       localStorage.removeItem("user");
       window.location.href = "/login";
     }
   },
 
-  getToken: () => null,
-
-  isAuthenticated: () => !!localStorage.getItem("user"),
+  isAuthenticated: () => Cookies.get("is_authenticated") === "true",
 
   getCurrentUser: () => {
     const user = localStorage.getItem("user");
@@ -70,6 +75,9 @@ export const authService = {
   deleteUser: async (id) => {
     try {
       await api.delete(`/api/auth/usuarios/${id}/`);
+      Cookies.remove("is_authenticated");
+      localStorage.removeItem("user");
+      return { message: "Usuário deletado com sucesso" };
     } catch (error) {
       throw error.response?.data || { error: "Erro ao deletar usuário" };
     } finally {
