@@ -97,7 +97,7 @@ export default function SobreNos() {
           </div>
 
           <a
-            href="https://wa.me/5582999999999"
+            href="https://wa.me/5582999355730"
             target="_blank"
             rel="noopener noreferrer"
             className="sobre-nos-cta"
