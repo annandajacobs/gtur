@@ -63,7 +63,7 @@ export const authService = {
 
   updateUser: async (id, data) => {
     try {
-      const response = await api.put(`/api/auth/atualizar-cadastro/`, data);
+      const response = await api.patch(`/api/auth/atualizar-cadastro/`, data);
       const updatedUser = response.data;
       localStorage.setItem("user", JSON.stringify(updatedUser));
       return updatedUser;
@@ -72,16 +72,14 @@ export const authService = {
     }
   },
 
-  deleteUser: async (id) => {
+  deleteUser: async () => {
     try {
-      await api.delete(`/api/auth/usuarios/${id}/`);
+      await api.delete('/api/auth/deletar-conta/');
       Cookies.remove("is_authenticated");
       localStorage.removeItem("user");
       return { message: "Usuário deletado com sucesso" };
     } catch (error) {
       throw error.response?.data || { error: "Erro ao deletar usuário" };
-    } finally {
-      localStorage.removeItem("user");
     }
   },
 
@@ -91,6 +89,18 @@ export const authService = {
       return response.data;
     } catch (error) {
       throw error.response?.data || { error: "Erro ao solicitar recuperação de senha" };
+    }
+  },
+
+  changePassword: async (senha_atual, nova_senha) => {
+    try {
+      const response = await api.patch('/api/auth/alterar-senha/', {
+        senha_atual,
+        nova_senha,
+      });
+      return response.data;
+    } catch (error) {
+      throw error.response?.data || { error: "Erro ao alterar senha" };
     }
   }
 };
