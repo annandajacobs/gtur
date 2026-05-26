@@ -130,9 +130,10 @@ const ProfilePage = () => {
     setSuccess('');
 
     try {
-      await authService.updateUser(user.id, {
-        senha: passwordData.novaSenha,
-      });
+      await authService.changePassword(
+        passwordData.senhaAtual,
+        passwordData.novaSenha,
+      );
 
       setSuccess('Senha alterada com sucesso!');
       setPasswordData({
@@ -142,7 +143,7 @@ const ProfilePage = () => {
       });
 
     } catch (err) {
-      setError(err.error || 'Erro ao alterar senha');
+      setError(err.erro || 'Erro ao alterar senha');
     } finally {
       setLoading(false);
     }
@@ -336,7 +337,7 @@ const ProfilePage = () => {
                   value={passwordData.novaSenha}
                   onChange={handlePasswordChange}
                   className="form-input"
-                  placeholder="Mínimo 6 caracteres"
+                  placeholder="Mínimo 8 caracteres"
                 />
               </div>
             </div>
