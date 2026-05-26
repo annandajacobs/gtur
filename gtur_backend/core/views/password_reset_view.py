@@ -2,7 +2,7 @@ from django.contrib.auth.forms import PasswordResetForm
 from django.views.decorators.csrf import csrf_exempt
 from drf_spectacular.utils import extend_schema, OpenApiResponse, OpenApiParameter
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import get_user_model
@@ -93,3 +93,43 @@ def password_reset_confirm_view(request, uidb64, token):
         return Response({"error": "Nova senha não fornecida."}, status=status.HTTP_400_BAD_REQUEST)
     
     return Response({"error": "Link inválido ou expirado."}, status=status.HTTP_400_BAD_REQUEST)
+
+
+@extend_schema(
+    summary="Alteração de senha do usuário autenticado",
+    description="Altera a senha do usuário logado informando a senha atual e a nova senha.",
+    request={
+        "application/json": {
+            "type": "object",
+            "properties": {
+                "senha_atual": {"type": "string", "format": "password"},
+                "nova_senha": {"type": "string", "format": "password"},
+            },
+            "required": ["senha_atual", "nova_senha"],
+        }
+    },
+    responses={
+        200: OpenApiResponse(description="Senha alterada com sucesso"),
+        400: OpenApiResponse(description="Senha atual incorreta"),
+        401: OpenApiResponse(description="Não autenticado"),
+    },
+)
+@api_view(["PATCH"])
+@permission_classes([IsAuthenticated])
+def alterar_senha_view(request):
+    senha_atual = request.data.get("senha_atual")
+    nova_senha = request.data.get("nova_senha")
+
+    if not request.user.check_password(senha_atual):
+        return Response(
+            {"erro": "Senha atual incorreta."},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    request.user.set_password(nova_senha)
+    request.user.save()
+
+    return Response(
+        {"message": "Senha alterada com sucesso."},
+        status=status.HTTP_200_OK
+    )
