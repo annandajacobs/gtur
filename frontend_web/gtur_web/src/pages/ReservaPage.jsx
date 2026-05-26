@@ -56,7 +56,7 @@ const ReservaPage = () => {
   const handleEnviarWhats = (e) => {
     e.preventDefault();
     
-    const numeroAgencia = "5582999999999"; 
+    const numeroAgencia = "5582999355730"; 
     const saudacao = `Olá! Gostaria de reservar um passeio.`;
     
     const dataIdaBR = formatarDataBR(formData.dataInicio);
@@ -77,7 +77,6 @@ const ReservaPage = () => {
 
         <div className="reserva-card">
           <div className="reserva-header">
-            {/* Adicionado a classe para travar o tamanho do ícone gigante */}
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
               alt="WhatsApp" 
