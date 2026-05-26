@@ -1,6 +1,16 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Mail, Lock, LogOut, Trash2, Save, AlertCircle, CheckCircle } from 'lucide-react';
+import {
+  User,
+  Mail,
+  Lock,
+  LogOut,
+  Trash2,
+  Save,
+  AlertCircle,
+  CheckCircle
+} from 'lucide-react';
+
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 
@@ -10,6 +20,7 @@ import AppContext from '../context/AppContext';
 
 const ProfilePage = () => {
   const navigate = useNavigate();
+
   const { user, setUser, logout } = useContext(AppContext);
 
   const [editing, setEditing] = useState(false);
@@ -28,9 +39,20 @@ const ProfilePage = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+  const [toasts, setToasts] = useState([]);
+
+  const addToast = (message, type = 'error') => {
+    const id = crypto.randomUUID();
+
+    setToasts(prev => [...prev, { id, message, type }]);
+
+    setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== id));
+    }, 5000);
+  };
 
   useEffect(() => {
     const currentUser = authService.getCurrentUser();
@@ -49,15 +71,13 @@ const ProfilePage = () => {
       telefone: currentUser.telefone || '',
     });
 
-  }, [navigate]);
+  }, [navigate, setUser]);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
-    setError('');
-    setSuccess('');
   };
 
   const handlePhoneChange = (value) => {
@@ -65,41 +85,42 @@ const ProfilePage = () => {
       ...formData,
       telefone: value,
     });
-    setError('');
   };
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
 
     if (!formData.first_name.trim()) {
-      setError('Nome é obrigatório');
+      addToast('Nome é obrigatório', 'error');
       return;
     }
 
     if (!formData.last_name.trim()) {
-      setError('Sobrenome é obrigatório');
+      addToast('Sobrenome é obrigatório', 'error');
       return;
     }
 
     if (!formData.telefone || !isValidPhoneNumber(formData.telefone)) {
-      setError('Telefone inválido');
+      addToast('Telefone inválido', 'error');
       return;
     }
 
     setLoading(true);
-    setError('');
-    setSuccess('');
 
     try {
       const updated = await authService.updateUser(user.id, formData);
 
       setUser(updated);
 
-      setSuccess('Perfil atualizado com sucesso!');
+      addToast('Perfil atualizado com sucesso!', 'success');
+
       setEditing(false);
 
     } catch (err) {
-      setError(err.error || 'Erro ao atualizar perfil');
+      addToast(
+        err.error || 'Erro ao atualizar perfil',
+        'error'
+      );
     } finally {
       setLoading(false);
     }
@@ -116,18 +137,19 @@ const ProfilePage = () => {
     e.preventDefault();
 
     if (passwordData.novaSenha !== passwordData.confirmarNovaSenha) {
-      setError('As senhas não coincidem');
+      addToast('As senhas não coincidem', 'error');
       return;
     }
 
     if (passwordData.novaSenha.length < 8) {
-      setError('A nova senha deve ter no mínimo 8 caracteres');
+      addToast(
+        'A nova senha deve ter no mínimo 8 caracteres',
+        'error'
+      );
       return;
     }
 
     setLoading(true);
-    setError('');
-    setSuccess('');
 
     try {
       await authService.changePassword(
@@ -135,7 +157,8 @@ const ProfilePage = () => {
         passwordData.novaSenha,
       );
 
-      setSuccess('Senha alterada com sucesso!');
+      addToast('Senha alterada com sucesso!', 'success');
+
       setPasswordData({
         senhaAtual: '',
         novaSenha: '',
@@ -143,7 +166,10 @@ const ProfilePage = () => {
       });
 
     } catch (err) {
-      setError(err.erro || 'Erro ao alterar senha');
+      addToast(
+        err.error || 'Erro ao alterar senha',
+        'error'
+      );
     } finally {
       setLoading(false);
     }
@@ -151,12 +177,19 @@ const ProfilePage = () => {
 
   const handleDeleteAccount = async () => {
     setLoading(true);
+
     try {
       await authService.deleteUser(user.id);
+
       logout();
+
       navigate('/');
+
     } catch (err) {
-      setError(err.error || 'Erro ao deletar conta');
+      addToast(
+        err.error || 'Erro ao deletar conta',
+        'error'
+      );
     } finally {
       setLoading(false);
       setShowDeleteModal(false);
@@ -174,54 +207,84 @@ const ProfilePage = () => {
     <div className="profile-page">
       <div className="profile-container">
 
+        <div className="toast-container">
+          {toasts.map(toast => (
+            <div
+              key={toast.id}
+              className={`toast toast-${toast.type}`}
+            >
+              {toast.type === 'error'
+                ? <AlertCircle size={20} />
+                : <CheckCircle size={20} />
+              }
+
+              <span>{toast.message}</span>
+            </div>
+          ))}
+        </div>
+
         <div className="profile-header">
           <div className="profile-avatar">
             <User size={48} />
           </div>
+
           <div className="profile-info">
             <h1 className="profile-name">
               {user.first_name} {user.last_name}
             </h1>
-            <p className="profile-email">{user.email}</p>
-            {user.telefone && <p className="profile-phone">{user.telefone}</p>}
+
+            <p className="profile-email">
+              {user.email}
+            </p>
+
+            {user.telefone && (
+              <p className="profile-phone">
+                {user.telefone}
+              </p>
+            )}
           </div>
 
-          <button onClick={handleLogout} className="logout-btn">
+          <button
+            onClick={handleLogout}
+            className="logout-btn"
+          >
             <LogOut size={20} />
             <span>Sair</span>
           </button>
         </div>
 
-        {error && (
-          <div className="alert alert-error">
-            <AlertCircle size={20} />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {success && (
-          <div className="alert alert-success">
-            <CheckCircle size={20} />
-            <span>{success}</span>
-          </div>
-        )}
-
         <div className="profile-section">
           <div className="section-header">
-            <h2 className="section-title">Informações Pessoais</h2>
+            <h2 className="section-title">
+              Informações Pessoais
+            </h2>
+
             {!editing && (
-              <button onClick={() => setEditing(true)} className="edit-btn">
+              <button
+                onClick={() => setEditing(true)}
+                className="edit-btn"
+              >
                 Editar
               </button>
             )}
           </div>
 
-          <form onSubmit={handleUpdateProfile} className="profile-form">
+          <form
+            onSubmit={handleUpdateProfile}
+            className="profile-form"
+          >
 
             <div className="form-group">
-              <label className="form-label">Nome</label>
+              <label className="form-label">
+                Nome
+              </label>
+
               <div className="input-wrapper">
-                <User size={20} className="input-icon" />
+                <User
+                  size={20}
+                  className="input-icon"
+                />
+
                 <input
                   type="text"
                   name="first_name"
@@ -234,9 +297,16 @@ const ProfilePage = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Sobrenome</label>
+              <label className="form-label">
+                Sobrenome
+              </label>
+
               <div className="input-wrapper">
-                <User size={20} className="input-icon" />
+                <User
+                  size={20}
+                  className="input-icon"
+                />
+
                 <input
                   type="text"
                   name="last_name"
@@ -249,9 +319,16 @@ const ProfilePage = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Email</label>
+              <label className="form-label">
+                Email
+              </label>
+
               <div className="input-wrapper">
-                <Mail size={20} className="input-icon" />
+                <Mail
+                  size={20}
+                  className="input-icon"
+                />
+
                 <input
                   type="email"
                   name="email"
@@ -264,7 +341,9 @@ const ProfilePage = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Telefone</label>
+              <label className="form-label">
+                Telefone
+              </label>
 
               <PhoneInput
                 defaultCountry="BR"
@@ -277,10 +356,14 @@ const ProfilePage = () => {
 
             {editing && (
               <div className="form-actions">
+
                 <button
                   type="button"
                   onClick={() => {
                     setEditing(false);
+
+                    setToasts([]);
+
                     setFormData({
                       first_name: user.first_name,
                       last_name: user.last_name,
@@ -293,25 +376,50 @@ const ProfilePage = () => {
                   Cancelar
                 </button>
 
-                <button type="submit" className="save-btn">
+                <button
+                  type="submit"
+                  className="save-btn"
+                  disabled={loading}
+                >
                   <Save size={20} />
-                  <span>Salvar Alterações</span>
+
+                  <span>
+                    {loading
+                      ? 'Salvando...'
+                      : 'Salvar Alterações'
+                    }
+                  </span>
                 </button>
+
               </div>
             )}
           </form>
         </div>
 
         <div className="profile-section">
-          <h2 className="section-title">Alterar Senha</h2>
+          <h2 className="section-title">
+            Alterar Senha
+          </h2>
 
-          <form onSubmit={handleUpdatePassword} className="profile-form">
+          <form
+            onSubmit={handleUpdatePassword}
+            className="profile-form"
+          >
+
             <div className="form-group">
-              <label htmlFor="senhaAtual" className="form-label">
+              <label
+                htmlFor="senhaAtual"
+                className="form-label"
+              >
                 Senha Atual
               </label>
+
               <div className="input-wrapper">
-                <Lock size={20} className="input-icon" />
+                <Lock
+                  size={20}
+                  className="input-icon"
+                />
+
                 <input
                   type="password"
                   id="senhaAtual"
@@ -325,11 +433,19 @@ const ProfilePage = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="novaSenha" className="form-label">
+              <label
+                htmlFor="novaSenha"
+                className="form-label"
+              >
                 Nova Senha
               </label>
+
               <div className="input-wrapper">
-                <Lock size={20} className="input-icon" />
+                <Lock
+                  size={20}
+                  className="input-icon"
+                />
+
                 <input
                   type="password"
                   id="novaSenha"
@@ -343,11 +459,19 @@ const ProfilePage = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="confirmarNovaSenha" className="form-label">
+              <label
+                htmlFor="confirmarNovaSenha"
+                className="form-label"
+              >
                 Confirmar Nova Senha
               </label>
+
               <div className="input-wrapper">
-                <Lock size={20} className="input-icon" />
+                <Lock
+                  size={20}
+                  className="input-icon"
+                />
+
                 <input
                   type="password"
                   id="confirmarNovaSenha"
@@ -360,18 +484,34 @@ const ProfilePage = () => {
               </div>
             </div>
 
-            <button type="submit" className="save-btn" disabled={loading}>
+            <button
+              type="submit"
+              className="save-btn"
+              disabled={loading}
+            >
               <Save size={20} />
-              <span>Alterar Senha</span>
+
+              <span>
+                {loading
+                  ? 'Alterando...'
+                  : 'Alterar Senha'
+                }
+              </span>
             </button>
+
           </form>
         </div>
 
         <div className="profile-section danger-section">
-          <h2 className="section-title">Excluir conta</h2>
+          <h2 className="section-title">
+            Excluir conta
+          </h2>
+
           <p className="danger-text">
-            Ao deletar sua conta, todos os seus dados serão permanentemente removidos.
+            Ao deletar sua conta, todos os seus dados
+            serão permanentemente removidos.
           </p>
+
           <button
             onClick={() => setShowDeleteModal(true)}
             className="delete-btn"
@@ -383,26 +523,43 @@ const ProfilePage = () => {
       </div>
 
       {showDeleteModal && (
-        <div className="modal-overlay" onClick={() => setShowDeleteModal(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h3 className="modal-title">Confirmar Exclusão</h3>
+        <div
+          className="modal-overlay"
+          onClick={() => setShowDeleteModal(false)}
+        >
+          <div
+            className="modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="modal-title">
+              Confirmar Exclusão
+            </h3>
+
             <p className="modal-text">
-              Tem certeza que deseja deletar sua conta? Esta ação não pode ser desfeita.
+              Tem certeza que deseja deletar sua conta?
+              Esta ação não pode ser desfeita.
             </p>
+
             <div className="modal-actions">
+
               <button
                 onClick={() => setShowDeleteModal(false)}
                 className="modal-cancel"
               >
                 Cancelar
               </button>
+
               <button
                 onClick={handleDeleteAccount}
                 className="modal-confirm"
                 disabled={loading}
               >
-                Deletar Conta
+                {loading
+                  ? 'Deletando...'
+                  : 'Deletar Conta'
+                }
               </button>
+
             </div>
           </div>
         </div>
