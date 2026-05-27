@@ -14,6 +14,12 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from datetime import timedelta
 from decouple import config, Csv
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -280,9 +286,12 @@ DAISY_SETTINGS = {
     }
 }
 
-# Configuração de E-mail para Desenvolvimento (Imprime no console)
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_BACKEND='core.email_backend.BrevoEmailBackend'
+BREVO_API_KEY      = os.getenv("BREVO_API_KEY")
+BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL")
+BREVO_SENDER_NAME  = os.getenv("BREVO_SENDER_NAME", "Meu App")
+FRONTEND_URL       = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
 LOGIN_URL = 'login'
 LOGOUT_REDIRECT_URL = '/'
-PASSWORD_RESET_TIMEOUT = 3600 # 1 hora de validade
+PASSWORD_RESET_TIMEOUT = 3600
