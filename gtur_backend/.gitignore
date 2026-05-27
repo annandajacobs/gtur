@@ -11,4 +11,4 @@ docker-compose.yml
 frontend_web/gtur_web/.env
 gtur_backend/venv/
 .coverage
-coverage/
+coverage/.coverage
