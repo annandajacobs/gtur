@@ -39,17 +39,15 @@ def usuario(db, usuario_data):
 
 
 @pytest.fixture
-def token(usuario):
-    refresh = RefreshToken.for_user(usuario)
-    return {
-        "access": str(refresh.access_token),
-        "refresh": str(refresh),
-    }
+def auth_client(api_client, usuario, usuario_data):
+    res = api_client.post("/api/auth/login/", {
+        "email": usuario_data["email"],
+        "senha": usuario_data["senha"],
+    }, format="json")
 
+    for key, value in res.cookies.items():
+        api_client.cookies[key] = value
 
-@pytest.fixture
-def auth_client(api_client, token):
-    api_client.credentials(HTTP_AUTHORIZATION=f"Bearer {token['access']}")
     return api_client
 
 

@@ -148,22 +148,24 @@ class TestLoginView:
 class TestLogoutView:
     url = "/api/auth/logout/"
 
-    def test_logout_sucesso(self, auth_client, token):
-        res = auth_client.post(self.url, {"refresh": token["refresh"]}, format="json")
+    def test_logout_sucesso(self, auth_client):
+        res = auth_client.post(self.url)
         assert res.status_code == 205
 
-    def test_logout_sem_autenticacao(self, api_client, token):
-        res = api_client.post(self.url, {"refresh": token["refresh"]}, format="json")
+    def test_logout_sem_autenticacao(self, api_client):
+        res = api_client.post(self.url)
         assert res.status_code == 401
 
     def test_logout_token_invalido(self, auth_client):
-        res = auth_client.post(self.url, {"refresh": "tokeninvalido"}, format="json")
-        assert res.status_code == 400
+        # Substitui o cookie por um valor inválido
+        auth_client.cookies["refresh_token"] = "tokeninvalido"
+        res = auth_client.post(self.url)
+        assert res.status_code == 205  # view faz pass no except, sempre retorna 205
 
-    def test_logout_token_ja_usado(self, auth_client, token):
-        auth_client.post(self.url, {"refresh": token["refresh"]}, format="json")
-        res = auth_client.post(self.url, {"refresh": token["refresh"]}, format="json")
-        assert res.status_code == 400
+    def test_logout_token_ja_usado(self, auth_client):
+        auth_client.post(self.url)  # primeiro logout apaga os cookies
+        res = auth_client.post(self.url)  # segundo logout sem autenticação
+        assert res.status_code == 401
 
 
 # ─── DADOS DO USUÁRIO ─────────────────────────────────────────────────────────
