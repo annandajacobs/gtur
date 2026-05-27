@@ -13,7 +13,8 @@ const MapPage = () => {
   const [places, setPlaces] = useState([]);
   const [category, setCategory] = useState("praia");
   const [userLocation, setUserLocation] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loadingPlaces, setLoadingPlaces] = useState(true);
+  const [loadingLocation, setLoadingLocation] = useState(true);
   const [selectedPlace, setSelectedPlace] = useState(null);
 
   const categoryMap = {
@@ -42,7 +43,6 @@ const MapPage = () => {
         const listaPasseios = listaPasseiosRaw.map(p => {
           const lat = p.latitude ?? p.lugar?.latitude;
           const lng = p.longitude ?? p.lugar?.longitude;
-          
           return {
             ...p,
             isPasseio: true,
@@ -54,6 +54,8 @@ const MapPage = () => {
         setPlaces([...listaLugares, ...listaPasseios]);
       } catch (err) {
         console.error("Erro ao buscar lugares e passeios:", err);
+      } finally {
+        setLoadingPlaces(false);
       }
     };
     fetchPlaces();
@@ -62,7 +64,7 @@ const MapPage = () => {
   useEffect(() => {
     if (!navigator.geolocation) {
       console.warn("Geolocalização não suportada");
-      Promise.resolve().then(() => setLoading(false));
+      setLoadingLocation(false);
       return;
     }
 
@@ -72,11 +74,11 @@ const MapPage = () => {
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
         });
-        setLoading(false);
+        setLoadingLocation(false);
       },
       (err) => {
         console.error("Erro ao obter localização:", err);
-        setLoading(false);
+        setLoadingLocation(false);
       },
       { enableHighAccuracy: true }
     );
@@ -92,11 +94,7 @@ const MapPage = () => {
         return { ...place, distanceKm: null, tempoMin: null };
       }
 
-      const distanciaKm = calcularDistanciaKm(
-        userLocation, {
-          lat: place.latitude,
-          lng: place.longitude
-        });
+      const distanciaKm = calcularDistanciaKm(userLocation, { lat: place.latitude, lng: place.longitude });
       const tempoMin = calcularTempo(distanciaKm);
       return { ...place, distanceKm: distanciaKm, tempoMin };
     });
@@ -105,11 +103,7 @@ const MapPage = () => {
   const filteredPlaces = useMemo(() => {
     return placesWithDistance.filter((p) => {
       if (!p) return false;
-
-      if (category === "nossos_passeios") {
-        return p.isPasseio === true;
-      }
-
+      if (category === "nossos_passeios") return p.isPasseio === true;
       return p.isPasseio === false && p.categoria?.nome === categoryMap[category];
     }).sort((a, b) => {
       if (a.distanceKm === null || b.distanceKm === null) return 0;
@@ -126,13 +120,11 @@ const MapPage = () => {
   const handlePlaceClick = (place) => {
     const currentUniqueId = place.isPasseio ? `passeio-${place.id}` : `lugar-${place.id}`;
     const selectedUniqueId = selectedPlace ? (selectedPlace.isPasseio ? `passeio-${selectedPlace.id}` : `lugar-${selectedPlace.id}`) : null;
-
     setSelectedPlace(currentUniqueId === selectedUniqueId ? null : place);
   };
 
   const openInMaps = (place) => {
     if (!place || place.latitude === undefined || place.longitude === undefined || place.latitude === null || place.longitude === null) return;
-    
     const url = `https://www.google.com/maps/search/?api=1&query=${place.latitude},${place.longitude}`;
     window.open(url, "_blank");
   };
@@ -156,11 +148,19 @@ const MapPage = () => {
       <div className="map-page">
         <div className="map-header">
           <div className="map-header-info">
-            <span className="places-count">{filteredPlaces.length} lugares</span>
-            {userLocation && (
+            <span className="places-count">
+              {loadingPlaces ? "Carregando..." : `${filteredPlaces.length} lugares`}
+            </span>
+            {!loadingLocation && userLocation && (
               <span className="location-status">
                 <span className="location-dot"></span>
                 Localização ativa
+              </span>
+            )}
+            {loadingLocation && (
+              <span className="location-status">
+                <span className="location-dot" style={{ background: "#f59e0b" }}></span>
+                Obtendo localização...
               </span>
             )}
           </div>
@@ -172,7 +172,7 @@ const MapPage = () => {
           <MapContainer
             places={filteredPlaces}
             userLocation={userLocation}
-            loading={loading}
+            loading={loadingLocation}
           />
         </div>
 
@@ -180,7 +180,13 @@ const MapPage = () => {
           <h2 className="places-section-title">Lugares Próximos</h2>
           
           <div className="places-list">
-            {filteredPlaces.length === 0 ? (
+            {loadingPlaces ? (
+              <>
+                <div className="skeleton-carousel" style={{ height: "80px", marginBottom: "0.75rem" }} />
+                <div className="skeleton-carousel" style={{ height: "80px", marginBottom: "0.75rem" }} />
+                <div className="skeleton-carousel" style={{ height: "80px", marginBottom: "0.75rem" }} />
+              </>
+            ) : filteredPlaces.length === 0 ? (
               <p className="no-places-msg" style={{ padding: "1rem", color: "#6b7280", textAlign: "center" }}>
                 Nenhum local ou passeio disponível para esta categoria.
               </p>

@@ -3,7 +3,7 @@ import React from 'react';
 const PageTitle = ({ 
   title, 
   icon: Icon, 
-  gradient = "linear-gradient(to right, #2563eb, #3b82f6, #06b6d4)" 
+  gradient = "linear-gradient(to right, #09acd3, #3b82f6, #06b6d4)" 
 }) => {
   return (
     <div 

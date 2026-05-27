@@ -20,7 +20,7 @@
   width: 40px;
   height: 40px;
   border: 3px solid #e5e7eb;
-  border-top-color: #1d4ed8;
+  border-top-color: #0081b0;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -175,14 +175,14 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #1d4ed8;
+  background: #0081b0;
   border-radius: 2px 2px 0 0;
   transform: scaleX(0);
   transition: transform 0.2s;
 }
 
 .detail-tab.active {
-  color: #1d4ed8;
+  color: #0081b0;
 }
 
 .detail-tab.active::after {
@@ -190,7 +190,7 @@
 }
 
 .tab-badge {
-  background: #1d4ed8;
+  background: #0081b0;
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -241,7 +241,7 @@
 }
 
 .include-item svg {
-  color: #1d4ed8;
+  color: #0081b0;
   flex-shrink: 0;
 }
 
@@ -309,7 +309,7 @@
 
 .rating-bar-fill {
   height: 100%;
-  background: #1d4ed8;
+  background: #0081b0;
   border-radius: 9999px;
   transition: width 0.6s ease;
 }
@@ -372,7 +372,7 @@
 
 .form-row textarea:focus {
   outline: none;
-  border-color: #1d4ed8;
+  border-color: #0081b0;
 }
 
 .submit-msg {
@@ -409,7 +409,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #1d4ed8;
+  background: #0081b0;
   color: #fff;
   border: none;
   border-radius: 9999px;
@@ -422,7 +422,7 @@
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #1e40af;
+  background: #0081b0;
   transform: translateY(-1px);
 }
 
@@ -486,7 +486,7 @@
   height: 2.25rem;
   border-radius: 50%;
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #0081b0;
   font-weight: 700;
   font-size: 0.9rem;
   display: flex;
@@ -538,11 +538,11 @@
   border-radius: 0.75rem;
   padding: 1rem 1.25rem;
   font-size: 0.875rem;
-  color: #1e40af;
+  color: #0081b0;
 }
 
 .review-login-btn {
-  background: #1d4ed8;
+  background: #0081b0;
   color: #fff;
   border: none;
   border-radius: 9999px;
@@ -555,7 +555,7 @@
 }
 
 .review-login-btn:hover {
-  background: #1e40af;
+  background: #0081b0;
 }
 
 .detail-sidebar {
@@ -652,7 +652,7 @@
 }
 
 .booking-perks li svg {
-  color: #1d4ed8;
+  color: #0081b0;
   flex-shrink: 0;
 }
 

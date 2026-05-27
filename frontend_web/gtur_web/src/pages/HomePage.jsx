@@ -2,17 +2,17 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { getCategorias, getLugaresByCategoria, getPasseios } from "../services/destination.service";
-import { getCombos } from "../services/combo.service";
+import { getCombos, getComboById } from "../services/combo.service";
 import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTide/WeatherTideWid";
 import SobreNos from "../components/features/AboutUs/SobreNos";
 import PromoCard from "../components/common/PromoCard";
-import { Compass, Loader2, MessageCircle } from "lucide-react";
+import { Compass, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
 import { useNavigate } from "react-router-dom";
 import Testimonials from '../components/features/Testimonials/Testimonials';
-import transladoImg from "../images/gtur_translado.png";
+import transladoImg from "../images/gtur_translado2.png";
 
 function HomePage() {
   const navigate = useNavigate();
@@ -20,7 +20,8 @@ function HomePage() {
   const [categorias, setCategorias] = useState([]);
   const [lugaresPorCategoria, setLugaresPorCategoria] = useState({});
   const [passeios, setPasseios] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingPasseios, setLoadingPasseios] = useState(true);
+  const [loadingCombos, setLoadingCombos] = useState(true);
 
   useEffect(() => {
     const carregarDados = async () => {
@@ -32,40 +33,35 @@ function HomePage() {
         ]);
 
         setCategorias(cats);
-        setCombos(dadosCombos);
         setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
+        setLoadingPasseios(false);
+
+        // Busca detalhes completos de cada combo em paralelo para obter passeios[].fotos
+        const combosDetalhados = await Promise.all(
+          dadosCombos.map(c => getComboById(c.id).catch(() => c))
+        );
+        setCombos(combosDetalhados);
+        setLoadingCombos(false);
+
+        const resultados = await Promise.all(
+          cats.map(cat => getLugaresByCategoria(cat.id).catch(() => []))
+        );
 
         const resultLugares = {};
-
-        for (const categoria of cats) {
-          try {
-            const lugares = await getLugaresByCategoria(categoria.id);
-            resultLugares[categoria.id] = Array.isArray(lugares) ? lugares : [];
-          } catch (err) {
-            resultLugares[categoria.id] = [];
-            console.error("Erro carregando categoria:", categoria.nome);
-          }
-        }
+        cats.forEach((cat, i) => {
+          resultLugares[cat.id] = Array.isArray(resultados[i]) ? resultados[i] : [];
+        });
 
         setLugaresPorCategoria(resultLugares);
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
-      } finally {
-        setLoading(false);
+        setLoadingPasseios(false);
+        setLoadingCombos(false);
       }
     };
 
     carregarDados();
   }, []);
-
-  if (loading) {
-    return (
-      <div className="loading-container">
-        <Loader2 className="loading-icon" size={48} />
-        <p className="loading-text">Carregando destinos incríveis...</p>
-      </div>
-    );
-  }
 
   const outrasCategorias = categorias.filter(
     cat => cat.nome?.toLowerCase() !== "nossos passeios"
@@ -98,7 +94,9 @@ function HomePage() {
       <section className="nossos-passeios-section">
         <div className="nossos-passeios-container">
           <h2 id="passeios" className="nossos-passeios-title">Nossos Passeios</h2>
-          {passeios.length > 0 ? (
+          {loadingPasseios ? (
+            <div className="skeleton-carousel" />
+          ) : passeios.length > 0 ? (
             <Carousel
               items={passeios}
               cardType="tour"
@@ -112,7 +110,16 @@ function HomePage() {
         </div>
       </section>
 
-      {combos && combos.length > 0 && (
+      {loadingCombos ? (
+        <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
+          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
+            <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
+              Combos e Promoções Imperdíveis
+            </h2>
+            <div className="skeleton-carousel" />
+          </div>
+        </section>
+      ) : combos.length > 0 && (
         <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
             <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
@@ -120,7 +127,11 @@ function HomePage() {
             </h2>
             <div className="promo-grid">
               {combos.map(combo => (
-                <PromoCard key={combo.id} combo={combo} />
+                <PromoCard
+                  key={combo.id}
+                  combo={combo}
+                  isSingle={combos.length === 1}
+                />
               ))}
             </div>
           </div>
@@ -198,21 +209,24 @@ function HomePage() {
 
       <div className="categories-container">
         {outrasCategorias.map((cat) => {
-          const lugares = lugaresPorCategoria[cat.id] || [];
-          const temLugares = lugares.length > 0;
+          const lugares = lugaresPorCategoria[cat.id];
 
           return (
             <section key={cat.id} className="category-section">
               <div className="category-header">
                 <div>
                   <h2 className="category-title">{cat.nome}</h2>
-                  <p className="category-count">
-                    {lugares.length} {lugares.length === 1 ? 'lugar' : 'lugares'}
-                  </p>
+                  {lugares && (
+                    <p className="category-count">
+                      {lugares.length} {lugares.length === 1 ? 'lugar' : 'lugares'}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              {temLugares ? (
+              {!lugares ? (
+                <div className="skeleton-carousel" />
+              ) : lugares.length > 0 ? (
                 <Carousel
                   items={lugares.filter(Boolean)}
                   cardType="destination"

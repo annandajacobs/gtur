@@ -19,6 +19,67 @@
   border-color: #fff;
 }
 
+/* Card único: ocupa linha inteira e layout horizontal */
+.promo-card--single {
+  flex-direction: row;
+  max-width: 100%;
+  height: auto;
+  min-height: 22rem;
+}
+
+.promo-card--single .promo-image-wrapper {
+  width: 55%;
+  flex-shrink: 0;
+  height: auto;
+  min-height: 22rem;
+}
+
+.promo-card--single .promo-content {
+  width: 45%;
+  padding: 2.5rem;
+  padding-top: 2.5rem;
+  justify-content: center;
+}
+
+.promo-card--single .promo-content--has-image {
+  padding-top: 2.5rem;
+}
+
+.promo-card--single .promo-content h3 {
+  font-size: 1.75rem;
+}
+
+.promo-card--single .price-new {
+  font-size: 2.25rem;
+}
+
+/* Imagem de capa */
+.promo-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 12rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.promo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.promo-card:hover .promo-image {
+  transform: scale(1.06);
+}
+
+.promo-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.45));
+  pointer-events: none;
+}
+
 /* Badge de Oferta */
 .promo-badge {
   position: absolute;
@@ -44,6 +105,11 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+/* Quando tem imagem, não precisa do padding-top extra (badge fica sobre a imagem) */
+.promo-content--has-image {
+  padding-top: 1.5rem;
 }
 
 .promo-content h3 {
@@ -81,6 +147,26 @@
   color: #10b981;
 }
 
+.save-tag {
+  font-size: 0.8rem;
+  color: #ef4444;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
 .promo-button {
   width: 100%;
   display: flex;
@@ -88,16 +174,17 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.8rem;
-  background: #2563eb;
+  background: #09acd3;
   color: white;
   font-weight: 700;
   border: none;
   border-radius: 0.75rem;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .promo-button:hover {
-  background: #1d4ed8;
+  background: #0081b0;
 }
 
 .promo-button svg {
@@ -108,6 +195,7 @@
   transform: translateX(5px);
 }
 
+/* Grid */
 .promo-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -125,14 +213,45 @@
   .promo-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+  /* Com 1 único item no grid, força coluna inteira */
+  .promo-grid:has(.promo-card:only-child) {
+    grid-template-columns: 1fr;
+  }
 }
 
+/* Mobile */
 @media (max-width: 640px) {
+  .promo-card--single {
+    flex-direction: column;
+  }
+
+  .promo-card--single .promo-image-wrapper {
+    width: 100%;
+    min-height: 12rem;
+  }
+
+  .promo-card--single .promo-content {
+    width: 100%;
+    padding: 1.25rem;
+  }
+
+  .promo-card--single .promo-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .promo-card--single .price-new {
+    font-size: 1.5rem;
+  }
+
   .promo-content {
     padding: 1.25rem;
-    padding-top: 2.5rem;
+    padding-top: 1.25rem;
   }
-  
+
+  .promo-content--has-image {
+    padding-top: 1.25rem;
+  }
+
   .price-new {
     font-size: 1.5rem;
   }

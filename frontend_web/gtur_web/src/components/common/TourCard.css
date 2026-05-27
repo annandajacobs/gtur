@@ -65,7 +65,7 @@
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   background: white;
-  color: #2563eb;
+  color: #09acd3;
   font-weight: 700;
   font-size: 0.9375rem;
   border-radius: 2rem;
@@ -186,7 +186,7 @@
 .price-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2563eb;
+  color: #09acd3;
 }
 
 .price-value small {
@@ -200,7 +200,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #2563eb;
+  background: #09acd3;
   color: white;
   font-weight: 600;
   font-size: 0.875rem;
@@ -212,7 +212,7 @@
 }
 
 .book-btn:hover {
-  background: #1d4ed8;
+  background: #0081b0;
   transform: scale(1.02);
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
 }

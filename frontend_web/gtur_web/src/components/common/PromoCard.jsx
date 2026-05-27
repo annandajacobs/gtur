@@ -3,9 +3,11 @@ import { Tag, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import './PromoCard.css';
 
-const PromoCard = ({ combo }) => {
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+
+const PromoCard = ({ combo, isSingle = false }) => {
   const navigate = useNavigate();
-  const { id, nome, descricao, preco_original, preco_atual, tem_promocao_ativa } = combo;
+  const { id, nome, descricao, preco_original, preco_atual, passeios = [] } = combo;
 
   const handleDetails = () => {
     navigate(`/detalhes-combo/${id}`);
@@ -15,19 +17,37 @@ const PromoCard = ({ combo }) => {
   const pAtual = parseFloat(preco_atual);
   const descontoAtivo = pAtual < pOriginal;
 
+  const rawImage = passeios
+    .flatMap(p => p.fotos ?? [])
+    .find(f => f?.imagem)?.imagem ?? null;
+
+  const coverImage = rawImage
+    ? rawImage.startsWith('http') ? rawImage : `${API_BASE_URL}${rawImage}`
+    : null;
+
   return (
-    <div className="promo-card" onClick={handleDetails}>
+    <div
+      className={`promo-card${isSingle ? ' promo-card--single' : ''}`}
+      onClick={handleDetails}
+    >
       {descontoAtivo && (
         <div className="promo-badge">
           <Tag size={14} />
           <span>OFERTA ATIVA</span>
         </div>
       )}
-      
-      <div className="promo-content">
+
+      {coverImage && (
+        <div className="promo-image-wrapper">
+          <img src={coverImage} alt={nome} className="promo-image" />
+          <div className="promo-image-overlay" />
+        </div>
+      )}
+
+      <div className={`promo-content${coverImage ? ' promo-content--has-image' : ''}`}>
         <h3>{nome}</h3>
         <p>{descricao}</p>
-        
+
         <div className="promo-prices">
           {descontoAtivo ? (
             <>
@@ -44,7 +64,7 @@ const PromoCard = ({ combo }) => {
             </div>
           )}
         </div>
-        
+
         <button className="promo-button">
           Ver Passeios do Combo <ArrowRight size={18} />
         </button>

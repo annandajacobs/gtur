@@ -8,7 +8,7 @@
   display: flex;
   justify-content: center;
   gap: 0;
-  background: #1d4ed8;
+  background: #0081b0;
   padding: 2rem 1.5rem;
   margin-bottom: 4rem;
 }
@@ -91,7 +91,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #1d4ed8;
+  color: #0081b0;
   margin-bottom: 0.875rem;
   background: #dbeafe;
   padding: 0.3rem 0.75rem;
@@ -109,7 +109,7 @@
 }
 
 .sobre-nos-destaque {
-  color: #1d4ed8;
+  color: #0081b0;
 }
 
 .sobre-nos-descricao {
@@ -144,7 +144,7 @@
   height: 2rem;
   border-radius: 0.5rem;
   background-color: #dbeafe;
-  color: #1d4ed8;
+  color: #0081b0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +169,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: #1d4ed8;
+  background-color: #0081b0;
   color: #ffffff;
   padding: 0.8rem 1.75rem;
   border-radius: 9999px;
@@ -182,7 +182,7 @@
 }
 
 .sobre-nos-cta:hover {
-  background-color: #1e40af;
+  background-color: #0081b0;
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(29, 78, 216, 0.4);
 }

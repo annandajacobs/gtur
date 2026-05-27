@@ -36,7 +36,7 @@ const ForgotPasswordPage = () => {
       <div className="login-container">
         <div className="login-form-container" style={{ width: '100%', maxWidth: '500px', margin: '0 auto' }}>
           <div className="login-form-wrapper">
-            <button onClick={() => navigate('/login')} className="back-btn" style={{ background: 'none', border: 'none', color: '#2563eb', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', marginBottom: '1.5rem', padding: 0 }}>
+            <button onClick={() => navigate('/login')} className="back-btn" style={{ background: 'none', border: 'none', color: '#09acd3', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', marginBottom: '1.5rem', padding: 0 }}>
               <ArrowLeft size={18} /> Voltar para o Login
             </button>
 

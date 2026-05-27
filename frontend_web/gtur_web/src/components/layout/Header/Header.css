@@ -57,7 +57,7 @@
 .logo-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2563eb;
+  color: #09acd3;
   line-height: 1;
   letter-spacing: -0.025em;
 }
@@ -89,15 +89,15 @@
 }
 
 .nav-link:hover {
-  color: #2563eb;
-  background: #eff6ff;
+  color: #09acd3;
+  /* background: #eff6ff; */
   transform: translateY(-2px);
 }
 
 .nav-link.active {
-  color: #2563eb;
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+  color: #09acd3;
+  /* background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15); */
 }
 
 .nav-link.active::after {
@@ -128,7 +128,7 @@
 
 .menu-toggle:hover {
   background: #f3f4f6;
-  color: #2563eb;
+  color: #09acd3;
 }
 
 .menu-toggle:active {
@@ -159,13 +159,13 @@
 
 .nav-mobile-link:hover {
   background: white;
-  color: #2563eb;
+  color: #09acd3;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .nav-mobile-link.active {
   background: white;
-  color: #2563eb;
+  color: #09acd3;
   box-shadow: 0 4px 6px rgba(37, 99, 235, 0.1);
   border-left: 4px solid #3b82f6;
 }

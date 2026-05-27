@@ -14,7 +14,7 @@
   gap: 0.5rem;
   background: transparent !important;
   border: none !important;
-  color: #2563eb !important;
+  color: #09acd3 !important;
   cursor: pointer;
   font-weight: 600;
   font-size: 1rem;
@@ -27,7 +27,7 @@
 
 .back-btn:hover {
   background: transparent !important;
-  color: #1d4ed8 !important;
+  color: #0081b0 !important;
   transform: translateX(-5px);
   box-shadow: none !important;
 }
@@ -92,7 +92,7 @@
 .passeio-associated-card.clickable:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-  border-color: #2563eb;
+  border-color: #09acd3;
 }
 
 .card-image-wrapper {
@@ -142,12 +142,12 @@
   padding-top: 0.75rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #2563eb;
+  color: #09acd3;
 }
 
 /* Caixa de Preço */
 .price-box {
-  background: linear-gradient(135deg, #2563eb, #032568);
+  background: linear-gradient(135deg, #09acd3, #032568);
   color: white;
   padding: 2.5rem;
   border-radius: 1.5rem;

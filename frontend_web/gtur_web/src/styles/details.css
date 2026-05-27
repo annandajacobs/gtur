@@ -37,7 +37,7 @@
 }
 
 .back-btn:hover {
-  background: #2563eb;
+  background: #09acd3;
 }
 
 .hero-image-container {
@@ -177,7 +177,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #2563eb;
+  color: #09acd3;
   font-weight: 600;
   font-size: 0.875rem;
   background: none;
@@ -187,7 +187,7 @@
 }
 
 .see-more-btn:hover {
-  color: #1d4ed8;
+  color: #0081b0;
 }
 
 .see-more-btn svg {

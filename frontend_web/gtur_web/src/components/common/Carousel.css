@@ -20,7 +20,7 @@
 .carousel-btn {
   width: 3rem;
   height: 3rem;
-  background: rgb(23, 85, 255);
+  background: #0081b0;
   border-radius: 50%;
   box-shadow: 0 15px 20px rgba(0, 0, 0, 0.1);
   display: flex;

@@ -27,7 +27,7 @@ function ComboDetailsPage() {
   if (loading) {
     return (
       <div className="loading-container">
-        <Loader2 className="animate-spin" size={48} color="#2563eb" />
+        <Loader2 className="animate-spin" size={48} color="#09acd3" />
         <p>Carregando detalhes do combo...</p>
       </div>
     );

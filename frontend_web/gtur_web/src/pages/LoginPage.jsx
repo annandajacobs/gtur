@@ -133,7 +133,7 @@ const LoginPage = () => {
                   <span>Lembrar-me</span>
                 </label>
                 {}
-                <Link to="/recuperar-senha" style={{ color: '#2563eb', fontSize: '0.875rem', textDecoration: 'none' }}>
+                <Link to="/recuperar-senha" style={{ color: '#09acd3', fontSize: '0.875rem', textDecoration: 'none' }}>
                   Esqueceu a senha?
                 </Link>
               </div>

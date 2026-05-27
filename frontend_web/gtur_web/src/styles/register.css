@@ -19,7 +19,7 @@
 }
 
 .register-illustration {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #3b82f6, #09acd3);
   padding: 4rem 3rem;
   display: flex;
   align-items: center;
@@ -198,7 +198,7 @@
 .submit-btn {
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #3b82f6, #09acd3);
   color: white;
   border: none;
   border-radius: 0.75rem;
@@ -215,7 +215,7 @@
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #09acd3, #0081b0);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
 }
@@ -269,7 +269,7 @@
 }
 
 .link:hover {
-  color: #2563eb;
+  color: #09acd3;
   text-decoration: underline;
 }
 
