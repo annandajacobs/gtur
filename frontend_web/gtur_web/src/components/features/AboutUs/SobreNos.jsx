@@ -1,6 +1,6 @@
 import { Shield, Clock, Map, Users, Star, Route, CheckCircle2, MessageCircle } from "lucide-react";
 import "./SobreNos.css";
-
+import painelfotos from "../../../images/painel-fotos.png";
 const diferenciais = [
   {
     icon: Users,
@@ -58,7 +58,7 @@ export default function SobreNos() {
         <div className="sobre-nos-foto-col">
           <div className="sobre-nos-foto-wrapper">
             <img
-              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80"
+              src={painelfotos}
               alt="Paisagem deslumbrante de Alagoas"
               className="sobre-nos-foto"
             />
