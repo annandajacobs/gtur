@@ -65,8 +65,9 @@ class TestCadastroView:
     def test_cadastro_sucesso(self, api_client, usuario_data):
         res = api_client.post(self.url, usuario_data, format="json")
         assert res.status_code == 201
-        assert "access" in res.data
-        assert "refresh" in res.data
+        assert "usuario" in res.data
+        assert "message" in res.data
+        assert res.data["usuario"]["email"] == usuario_data["email"].lower()
 
     def test_cadastro_email_duplicado(self, api_client, usuario, usuario_data):
         usuario_data["email"] = usuario.email
@@ -101,15 +102,15 @@ class TestCadastroView:
 @pytest.mark.django_db
 class TestLoginView:
     url = "/api/auth/login/"
-
     def test_login_sucesso(self, api_client, usuario, usuario_data):
         res = api_client.post(self.url, {
             "email": usuario_data["email"],
             "senha": usuario_data["senha"],
         }, format="json")
         assert res.status_code == 200
-        assert "access" in res.data
-        assert "refresh" in res.data
+        assert "usuario" in res.data
+        assert "message" in res.data
+        assert res.data["usuario"]["email"] == usuario.email
 
     def test_login_senha_errada(self, api_client, usuario, usuario_data):
         res = api_client.post(self.url, {
