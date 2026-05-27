@@ -86,7 +86,11 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "config.urls"
 
-CORS_ALLOWED_ORIGINS = config("CORS_ALLOWED_ORIGINS", cast=Csv(), default=[])
+CORS_ALLOWED_ORIGINS = config(
+    "CORS_ALLOWED_ORIGINS",
+    cast=Csv(),
+    default=""
+)
 
 # Configurações para segurança e tráfego cruzado de cookies HttpOnly equilibrados por localhost
 CORS_ALLOW_CREDENTIALS = True
