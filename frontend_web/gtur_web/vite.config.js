@@ -20,7 +20,7 @@ export default defineConfig({
     setupFiles: './src/tests/setup.js',
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'xml'],
+      reporter: ['text'],
       thresholds: {
         lines: 80,
         functions: 80,
