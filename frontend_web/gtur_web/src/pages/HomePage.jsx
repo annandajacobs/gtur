@@ -26,17 +26,32 @@ function HomePage() {
   useEffect(() => {
     const carregarDados = async () => {
       try {
+        const cacheSalvo = sessionStorage.getItem("gtur_home_cache");
+
+        if (cacheSalvo) {
+          const dadosDoCache = JSON.parse(cacheSalvo);
+          
+          setCategorias(dadosDoCache.categorias);
+          setPasseios(dadosDoCache.passeios);
+          setCombos(dadosDoCache.combos);
+          setLugaresPorCategoria(dadosDoCache.lugaresPorCategoria);
+          
+          setLoadingPasseios(false);
+          setLoadingCombos(false);
+          return; // Interrompe a função aqui para não chamar a API de novo
+        }
+
         const [cats, dadosCombos, todosPasseios] = await Promise.all([
           getCategorias(),
           getCombos(),
           getPasseios()
         ]);
 
+        const passeiosFormatados = Array.isArray(todosPasseios) ? todosPasseios : [];
         setCategorias(cats);
-        setPasseios(Array.isArray(todosPasseios) ? todosPasseios : []);
+        setPasseios(passeiosFormatados);
         setLoadingPasseios(false);
 
-        // Busca detalhes completos de cada combo em paralelo para obter passeios[].fotos
         const combosDetalhados = await Promise.all(
           dadosCombos.map(c => getComboById(c.id).catch(() => c))
         );
@@ -51,10 +66,19 @@ function HomePage() {
         cats.forEach((cat, i) => {
           resultLugares[cat.id] = Array.isArray(resultados[i]) ? resultados[i] : [];
         });
-
         setLugaresPorCategoria(resultLugares);
+
+        const dadosParaSalvar = {
+          categorias: cats,
+          passeios: passeiosFormatados,
+          combos: combosDetalhados,
+          lugaresPorCategoria: resultLugares
+        };
+        sessionStorage.setItem("gtur_home_cache", JSON.stringify(dadosParaSalvar));
+
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
+        setLoadingPaiqueos?.(false);
         setLoadingPasseios(false);
         setLoadingCombos(false);
       }
