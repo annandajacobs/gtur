@@ -6,6 +6,30 @@ Este projeto utiliza:
 * PostgreSQL
 * React (frontend web)
 
+## Sumário
+* [Pré-requisitos](#pré-requisitos)
+* [Passo 1: Configurar o Banco de Dados](#passo-1-configurar-o-banco-de-dados)
+  * [1. Criar o banco no PostgreSQL](#1-criar-o-banco-no-postgresql)
+  * [2. Configurar o `.env`](#2-configurar-o-env)
+* [Passo 2: Instalar dependências](#passo-2-instalar-dependências)
+  * [Backend](#backend)
+  * [Frontend](#frontend)
+* [Passo 3: Criar as tabelas (Migrations)](#passo-3-criar-as-tabelas-migrations)
+* [Passo 4: Rodar o Backend](#passo-4-rodar-o-backend)
+* [Passo 5: Rodar o Frontend](#passo-5-rodar-o-frontend)
+* [Passo 6: Rodar os Testes](#passo-6-rodar-os-testes)
+  * [Pré-requisito (Testes)](#pré-requisito-testes)
+  * [Testes do Backend](#testes-do-backend)
+  * [Testes do Frontend](#testes-do-frontend)
+  * [Dependências adicionais do Frontend](#dependências-adicionais-do-frontend)
+* [Passo 7: Análise de Segurança](#passo-7-análise-de-segurança)
+  * [Pré-requisito (Segurança)](#pré-requisito-segurança)
+  * [Verificar configurações de segurança do Django](#verificar-configurações-de-segurança-do-django)
+  * [Verificar vulnerabilidades nas dependências](#verificar-vulnerabilidades-nas-dependências)
+  * [Verificar patterns inseguros no código](#verificar-patterns-inseguros-no-código)
+  * [Verificar vulnerabilidades no frontend](#verificar-vulnerabilidades-no-frontend)
+* [Documentação da API](#links-úteis)
+
 ---
 
 ## Pré-requisitos
@@ -47,6 +71,11 @@ DB_USER=
 DB_PASSWORD=
 DB_HOST=localhost
 DB_PORT=5432
+
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+BREVO_SENDER_NAME=Gtur
+FRONTEND_URL=
 ```
 
 ---
@@ -58,7 +87,7 @@ DB_PORT=5432
 ```bash
 cd gtur_backend
 python -m venv venv
-source .venv/bin/activate # para linux
+source venv/bin/activate # para linux
 venv\Scripts\Activate # para windows
 pip install -r requirements.txt
 ```
@@ -183,3 +212,14 @@ cd frontend_web/gtur_web
 npm audit
 ```
 Cruza as dependências do `node_modules` com o banco de vulnerabilidades do npm.
+
+---
+
+## Links úteis:
+
+### Documentação da API
+http://localhost:8000/api/docs/
+
+### Painel de Admin
+http://127.0.0.1:8000/painel-administrativo/
+
