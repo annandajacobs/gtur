@@ -116,7 +116,7 @@ function HomePage() {
       </section>
 
       {loadingCombos ? (
-        <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
+        <section className="promo-section" style={{ padding: '1rem 0', background: '#f8fafc' }}>
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
             <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
               Combos e Promoções Imperdíveis
@@ -125,7 +125,7 @@ function HomePage() {
           </div>
         </section>
       ) : combos.length > 0 && (
-        <section className="promo-section" style={{ padding: '4rem 0', background: '#f8fafc' }}>
+        <section className="promo-section" style={{ padding: '1rem 0', background: '#f8fafc' }}>
           <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1rem' }}>
             <h2 className="section-title" style={{ fontSize: '2rem', fontWeight: '700', marginBottom: '2rem', textAlign: 'center', color: '#1e293b' }}>
               Combos e Promoções Imperdíveis

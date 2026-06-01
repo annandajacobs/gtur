@@ -24,10 +24,9 @@
   font-weight: 500;
 }
 
-/* Hero Section */
 .hero-section {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
-    url('../images/capa.webp'); /* Corrigido o caminho relativo padrão de assets */
+    url('../images/capa.webp');
   background-size: cover;
   background-position: center;
   min-height: 500px;
@@ -39,7 +38,7 @@
 .hero-content {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 6rem 1.5rem; /* Ajustado de 4rem para 1.5rem nas laterais para alinhar com o grid do resto do site */
+  padding: 6rem 1.5rem;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -62,7 +61,7 @@
   color: rgba(255, 255, 255, 1);
   font-weight: 500;
   text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-  max-width: 480px; /* Leve aumento para evitar quebras abruptas de uma palavra só */
+  max-width: 480px;
   line-height: 1.6;
   margin-bottom: 2rem;
 }
@@ -87,9 +86,9 @@
 }
 
 .nossos-passeios-section {
-  background-color: #f3f4f6;
+  background-color: #f8fafc;
   padding: 3rem 0;
-  margin-top: -2.5rem; /* Leve ajuste para encaixar a curvatura perfeitamente */
+  margin-top: -2.5rem;
   position: relative;
   z-index: 10;
   border-radius: 2rem 2rem 0 0;
@@ -157,10 +156,9 @@
   transform: translateY(-2px);
 }
 
-/* Seção Dicas de Viagem */
 .dicas-section {
   background-color: white;
-  padding: 4rem 0;
+  padding: 3rem 0;
 }
 
 .dicas-container {
@@ -178,12 +176,11 @@
 }
 
 .dicas-subtitle {
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: #6b7280;
   margin-bottom: 2.5rem;
 }
 
-/* Categorias */
 .categories-container {
   max-width: 1280px;
   margin: 0 auto;
@@ -235,7 +232,13 @@
   font-weight: 500;
 }
 
-/* Seção de Translados */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
 .transfer-section {
   padding: 5rem 1.5rem;
   background: #f8fafc;
@@ -245,7 +248,7 @@
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr; /* Ajuste sutil na proporção para dar mais espaço ao bloco textual */
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 4rem;
   align-items: center;
 }
@@ -359,7 +362,12 @@
 
 @keyframes shimmer {
   0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  100% { background-pos.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}ition: -200% 0; }
 }
 
 @keyframes spin {
@@ -367,11 +375,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* =======================================
-   RESPONSIVIDADE AJUSTADA E CORRIGIDA
-   ======================================= */
-
-/* Monitores Grandes / Desktops Avançados */
 @media (min-width: 1024px) {
   .hero-section {
     min-height: 550px;
@@ -386,9 +389,13 @@
   }
 }
 
-/* OTIMIZAÇÃO TABLET COMPACTO (Ajustado com precisão para o iPad Air do print) */
 @media (max-width: 1024px) {
-  .hero-section {
+  .hero-section {.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
     min-height: 450px;
   }
 
@@ -396,7 +403,6 @@
     padding: 4rem 2rem;
   }
 
-  /* Evita que o grid de translados esmague o texto no iPad */
   .transfer-container {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -421,7 +427,6 @@
   }
 }
 
-/* Smartphones Modernos e Mobile Médio (iPhone 12 Pro do print) */
 @media (max-width: 768px) {
   .hero-section {
     min-height: 380px;
@@ -483,7 +488,7 @@
   }
 
   .transfer-image {
-    height: 260px; /* Reduzido de 320px para não alongar excessivamente o card no mobile */
+    height: 260px;
     border-radius: 1.5rem;
   }
 
@@ -509,12 +514,28 @@
   }
 
   .category-header {
-    flex-direction: row; /* Mantém os contadores alinhados elegantemente em vez de quebrar empilhado */
+    flex-direction: row;
     align-items: center;
     padding-bottom: 0.5rem;
   }
 
   .empty-category {
     padding: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .promo-grid {
+    gap: 1.5rem; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .promo-section {
+    padding: 2.5rem 0 !important; 
+  }
+
+  .promo-section .section-title {
+    font-size: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
   }
 }
