@@ -171,6 +171,7 @@ const DetailsPage = () => {
           </div>
         </section>
 
+        {local.endereco !== "." && local.endereco && (
         <section className="section">
           <h2 className="section-title">Informações Úteis</h2>
           <div className="info-card">
@@ -179,6 +180,7 @@ const DetailsPage = () => {
             {local.contato && (<div className="info-item"><div className="info-icon-wrapper"><Phone size={20} /></div><div className="info-content"><span className="info-label">Contato</span><span className="info-value">{local.contato}</span></div></div>)}
           </div>
         </section>
+        )}
       </div>
     </div>
   );

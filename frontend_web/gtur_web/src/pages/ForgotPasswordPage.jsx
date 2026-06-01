@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, ArrowLeft, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { authService } from '../services/auth.service';
-import "../styles/login.css"; // Reutilizamos o CSS do login para manter o padrão
+import "../styles/login.css";
 
 const ForgotPasswordPage = () => {
   const [email, setEmail] = useState('');
@@ -33,7 +33,7 @@ const ForgotPasswordPage = () => {
 
   return (
     <div className="login-page">
-      <div className="login-container">
+      <div className="login-container" style={{ gridTemplateColumns: '1fr', maxWidth: '500px' }}>
         <div className="login-form-container" style={{ width: '100%', maxWidth: '500px', margin: '0 auto' }}>
           <div className="login-form-wrapper">
             <button onClick={() => navigate('/login')} className="back-btn" style={{ background: 'none', border: 'none', color: '#09acd3', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', marginBottom: '1.5rem', padding: 0 }}>
@@ -57,7 +57,7 @@ const ForgotPasswordPage = () => {
             {success ? (
               <div className="alert alert-success" style={{ background: '#ecfdf5', color: '#059669', padding: '1rem', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <CheckCircle2 size={20} />
-                <span>Verifique sua caixa de entrada (e o terminal do Django).</span>
+                <span>Verifique sua caixa de entrada.</span>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="login-form">
