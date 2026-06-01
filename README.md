@@ -47,6 +47,11 @@ DB_USER=
 DB_PASSWORD=
 DB_HOST=localhost
 DB_PORT=5432
+
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+BREVO_SENDER_NAME=Gtur
+FRONTEND_URL=
 ```
 
 ---
@@ -58,7 +63,7 @@ DB_PORT=5432
 ```bash
 cd gtur_backend
 python -m venv venv
-source .venv/bin/activate # para linux
+source venv/bin/activate # para linux
 venv\Scripts\Activate # para windows
 pip install -r requirements.txt
 ```
