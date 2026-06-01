@@ -42,6 +42,7 @@ export default function Footer() {
           </div>
         </div>
 
+
         <div className="footer-col">
           <h4 className="footer-col-title">Navegação</h4>
           <ul className="footer-nav-list">
@@ -73,6 +74,11 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+
+          <div className="footer-logos-container">
+            <div className="logo-item logo-1"></div>
+            <div className="logo-item logo-2"></div>
+          </div>
         </div>
       </div>
 

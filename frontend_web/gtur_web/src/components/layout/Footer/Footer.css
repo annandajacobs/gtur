@@ -1,4 +1,3 @@
-/* ===== FOOTER ===== */
 .footer {
   background-color: #0f172a;
   color: #cbd5e1;
@@ -15,13 +14,12 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* Marca */
 .footer-logo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   color: #ffffff;
-  font-size: 2.00rem;
+  font-size: 2.70rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   margin-bottom: 1rem;
@@ -59,7 +57,6 @@
   border-color: #09acd3;
 }
 
-/* Colunas */
 .footer-col-title {
   font-size: 0.75rem;
   font-weight: 700;
@@ -69,7 +66,6 @@
   margin-bottom: 1.25rem;
 }
 
-/* Navegação */
 .footer-nav-list {
   list-style: none;
   padding: 0;
@@ -104,7 +100,6 @@
   transform: translateX(0);
 }
 
-/* Contato */
 .footer-contact-list {
   list-style: none;
   padding: 0;
@@ -129,7 +124,29 @@
   margin-top: 1px;
 }
 
-/* Rodapé inferior */
+.footer-logos-container {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  align-items: center;
+}
+
+.logo-item {
+  height: 110px;
+  width: 100px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.logo-1 {
+  background-image: url("../../../images/logo-ifal.png"); 
+}
+
+.logo-2 {
+  background-image: url("../../../images/cinfo-logo.png");
+}
+
 .footer-bottom {
   max-width: 1280px;
   margin: 0 auto;
@@ -141,7 +158,6 @@
   color: #475569;
 }
 
-/* Responsivo */
 @media (max-width: 1024px) {
   .footer-inner {
     grid-template-columns: 1fr 1fr;
@@ -170,5 +186,11 @@
     flex-direction: column;
     gap: 0.5rem;
     text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-logos-container {
+    justify-content: flex-start;
   }
 }
