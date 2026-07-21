@@ -11,12 +11,12 @@ Este projeto utiliza:
 O Gtur nasceu da parceria com uma agência de turismo real, com o objetivo de desenvolver uma solução web sob medida para suas necessidades. A proposta foi criar um sistema que fosse além de um simples catálogo de passeios, funcionando também como um guia turístico de Maceió e uma ferramenta de recomendação personalizada para os clientes.
 
 ## Funcionalidades
-🏖️ Catálogo de passeios — listagem completa dos passeios e serviços oferecidos pela agência
-🗺️ Mapa de pontos turísticos — os principais pontos turísticos de Maceió, com localização e informações
-🤖 Recomendação com NLP — o usuário descreve o que procura (ex: "quero um lugar tranquilo para relaxar com a família") e o sistema sugere os passeios da empresa mais adequados ao perfil, usando processamento de linguagem natural
-❤️ Favoritos — o usuário pode salvar os passeios e pontos turísticos de seu interesse
-👤 Perfil de usuário
-💬 Contato direto com a agência
+* Catálogo de passeios — listagem completa dos passeios e serviços oferecidos pela agência
+* Mapa de pontos turísticos — os principais pontos turísticos de Maceió, com localização e informações
+* Recomendação com NLP — o usuário descreve o que procura (ex: "quero um lugar tranquilo para relaxar com a família") e o sistema sugere os passeios da empresa mais adequados ao perfil, usando processamento de linguagem natural
+* Favoritos — o usuário pode salvar os passeios e pontos turísticos de seu interesse
+* Perfil de usuário
+* Contato direto com a agência
 
 ## Sumário
 * [Pré-requisitos](#pré-requisitos)
