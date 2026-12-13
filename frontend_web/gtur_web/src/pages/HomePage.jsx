@@ -11,7 +11,6 @@ import { Compass, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
 import { useNavigate } from "react-router-dom";
-import Testimonials from '../components/features/Testimonials/Testimonials';
 import transladoImg from "../images/gtur_translado2.png";
 
 function HomePage() {
@@ -170,8 +169,6 @@ function HomePage() {
       <div id="sobre">
         <SobreNos />
       </div>
-
-      <Testimonials />
 
       <section className="transfer-section">
         <div className="transfer-container">
