@@ -26,8 +26,6 @@ class BrevoEmailBackend(BaseEmailBackend):
 
         sent_count = 0
 
-        print("BREVO_API_KEY:", settings.BREVO_API_KEY)
-
         for message in email_messages:
 
             to_list = [{"email": addr} for addr in message.to]
