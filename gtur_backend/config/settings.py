@@ -303,7 +303,7 @@ EMAIL_BACKEND='core.email_backend.BrevoEmailBackend'
 BREVO_API_KEY      = os.getenv("BREVO_API_KEY")
 BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL")
 BREVO_SENDER_NAME  = os.getenv("BREVO_SENDER_NAME", "Meu App")
-FRONTEND_URL       = os.getenv("FRONTEND_URL", "http://localhost:5173")
+FRONTEND_URL       = os.getenv("FRONTEND_URL") or "http://localhost:5173"
 
 LOGIN_URL = 'login'
 LOGOUT_REDIRECT_URL = '/'

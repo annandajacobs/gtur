@@ -1,4 +1,7 @@
 import pytest
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
 from django.urls import reverse
 from faker import Faker
 
@@ -188,6 +191,43 @@ class TestCookieRefresh:
     def test_logout_apaga_cookie_no_mesmo_path(self, auth_client):
         res = auth_client.post("/api/auth/logout/")
         assert res.cookies["refresh_token"]["path"] == "/api/auth/"
+
+
+# ─── SENHAS ───────────────────────────────────────────────────────────────────
+
+@pytest.mark.django_db
+class TestValidacaoDeSenha:
+    @pytest.mark.parametrize("senha", ["1", "12345678", "", None, 12345678])
+    def test_alterar_senha_rejeita_senha_invalida(self, auth_client, usuario, usuario_data, senha):
+        res = auth_client.patch("/api/auth/alterar-senha/", {
+            "senha_atual": usuario_data["senha"], "nova_senha": senha,
+        }, format="json")
+        assert res.status_code == 400
+        usuario.refresh_from_db()
+        assert usuario.check_password(usuario_data["senha"])
+
+    def test_redefinicao_rejeita_senha_fraca(self, api_client, usuario):
+        uid = urlsafe_base64_encode(force_bytes(usuario.pk))
+        token = default_token_generator.make_token(usuario)
+        res = api_client.post(f"/api/auth/password-reset-confirm/{uid}/{token}/",
+                              {"new_password1": "1"}, format="json")
+        assert res.status_code == 400
+
+    def test_cadastro_rejeita_senha_comum(self, api_client, usuario_data):
+        usuario_data["senha"] = usuario_data["confirmar_senha"] = "12345678"
+        res = api_client.post("/api/auth/cadastrar/", usuario_data, format="json")
+        assert res.status_code == 400
+        assert "senha" in res.data
+
+
+# ─── LINK DE RECUPERAÇÃO ──────────────────────────────────────────────────────
+
+@pytest.mark.django_db
+def test_link_de_recuperacao_usa_frontend_url(api_client, usuario, settings, mailoutbox):
+    settings.FRONTEND_URL = "https://gtur.example.com"
+    res = api_client.post("/api/auth/password-reset/", {"email": usuario.email}, format="json")
+    assert res.status_code == 200
+    assert "https://gtur.example.com/api/auth/password-reset-confirm/" in mailoutbox[0].body
 
 
 # ─── DADOS DO USUÁRIO ─────────────────────────────────────────────────────────

@@ -167,7 +167,7 @@ const ProfilePage = () => {
 
     } catch (err) {
       addToast(
-        err.error || 'Erro ao alterar senha',
+        err.erro || err.error || 'Erro ao alterar senha',
         'error'
       );
     } finally {

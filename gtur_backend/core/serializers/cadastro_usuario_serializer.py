@@ -1,3 +1,5 @@
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from rest_framework import serializers
 
 from core.models import Usuario
@@ -33,6 +35,12 @@ class CadastroUsuarioSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({
                 "confirmar_senha": "As senhas não conferem."
             })
+
+        dados = {k: v for k, v in attrs.items() if k not in ("senha", "confirmar_senha")}
+        try:
+            validate_password(attrs["senha"], user=Usuario(**dados))
+        except ValidationError as e:
+            raise serializers.ValidationError({"senha": e.messages})
 
         return attrs
 

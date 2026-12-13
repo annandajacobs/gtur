@@ -28,7 +28,7 @@ const ResetPasswordConfirmPage = () => {
       setStatus({ type: 'success', message: 'Senha alterada com sucesso! Redirecionando...' });
       setTimeout(() => navigate('/login'), 3000);
     } catch (err) {
-      setStatus({ type: 'error', message: 'O link expirou ou é inválido. Solicite uma nova recuperação.' });
+      setStatus({ type: 'error', message: err.response?.data?.error || 'O link expirou ou é inválido. Solicite uma nova recuperação.' });
     } finally {
       setLoading(false);
     }

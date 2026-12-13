@@ -1,4 +1,9 @@
+from urllib.parse import urlsplit
+
+from django.conf import settings
 from django.contrib.auth.forms import PasswordResetForm
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.views.decorators.csrf import csrf_exempt
 from drf_spectacular.utils import extend_schema, OpenApiResponse, OpenApiParameter
 from rest_framework.decorators import api_view, permission_classes
@@ -10,6 +15,17 @@ from django.utils.http import urlsafe_base64_decode
 from django.contrib.auth.tokens import default_token_generator
 
 User = get_user_model()
+
+
+def _erro_de_senha(senha, usuario):
+    """Aplica AUTH_PASSWORD_VALIDATORS e devolve a mensagem de erro, ou None."""
+    if not isinstance(senha, str) or not senha:
+        return "Nova senha não fornecida."
+    try:
+        validate_password(senha, user=usuario)
+    except ValidationError as e:
+        return " ".join(e.messages)
+    return None
 
 
 @extend_schema(
@@ -39,13 +55,13 @@ def password_reset_request_view(request):
     
     form = PasswordResetForm({'email': email})
     if form.is_valid():
+        frontend = urlsplit(settings.FRONTEND_URL)
         form.save(
             request=request,
-            use_https=False,
-            domain_override='localhost:5173', 
+            use_https=frontend.scheme == 'https',
+            domain_override=frontend.netloc + frontend.path.rstrip('/'),
             email_template_name='registration/password_reset_email.html',
-            subject_template_name='registration/password_reset_subject.txt',
-            extra_email_context={'protocol': 'http'}
+            subject_template_name='registration/password_reset_subject.txt'
         )
         return Response({"message": "Instruções enviadas para o console."}, status=status.HTTP_200_OK)
     
@@ -86,11 +102,12 @@ def password_reset_confirm_view(request, uidb64, token):
         user = None
 
     if user is not None and default_token_generator.check_token(user, token):
-        if nova_senha:
-            user.set_password(nova_senha)
-            user.save()
-            return Response({"message": "Senha alterada com sucesso!"}, status=status.HTTP_200_OK)
-        return Response({"error": "Nova senha não fornecida."}, status=status.HTTP_400_BAD_REQUEST)
+        erro = _erro_de_senha(nova_senha, user)
+        if erro:
+            return Response({"error": erro}, status=status.HTTP_400_BAD_REQUEST)
+        user.set_password(nova_senha)
+        user.save()
+        return Response({"message": "Senha alterada com sucesso!"}, status=status.HTTP_200_OK)
     
     return Response({"error": "Link inválido ou expirado."}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -110,7 +127,7 @@ def password_reset_confirm_view(request, uidb64, token):
     },
     responses={
         200: OpenApiResponse(description="Senha alterada com sucesso"),
-        400: OpenApiResponse(description="Senha atual incorreta"),
+        400: OpenApiResponse(description="Senha atual incorreta ou nova senha inválida"),
         401: OpenApiResponse(description="Não autenticado"),
     },
 )
@@ -125,6 +142,10 @@ def alterar_senha_view(request):
             {"erro": "Senha atual incorreta."},
             status=status.HTTP_400_BAD_REQUEST
         )
+
+    erro = _erro_de_senha(nova_senha, request.user)
+    if erro:
+        return Response({"erro": erro}, status=status.HTTP_400_BAD_REQUEST)
 
     request.user.set_password(nova_senha)
     request.user.save()
