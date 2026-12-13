@@ -169,6 +169,27 @@ class TestLogoutView:
         assert res.status_code == 401
 
 
+# ─── COOKIE DE REFRESH ────────────────────────────────────────────────────────
+
+@pytest.mark.django_db
+class TestCookieRefresh:
+    def test_cookie_alcanca_refresh_e_logout(self, auth_client):
+        path = auth_client.cookies["refresh_token"]["path"]
+        assert "/api/auth/token/refresh/".startswith(path)
+        assert "/api/auth/logout/".startswith(path)
+
+    def test_renova_acesso_so_com_o_refresh_token(self, auth_client):
+        del auth_client.cookies["access_token"]  # simula o access token expirado
+        assert auth_client.get("/api/auth/dados/").status_code == 401
+
+        assert auth_client.post("/api/auth/token/refresh/").status_code == 200
+        assert auth_client.get("/api/auth/dados/").status_code == 200
+
+    def test_logout_apaga_cookie_no_mesmo_path(self, auth_client):
+        res = auth_client.post("/api/auth/logout/")
+        assert res.cookies["refresh_token"]["path"] == "/api/auth/"
+
+
 # ─── DADOS DO USUÁRIO ─────────────────────────────────────────────────────────
 
 @pytest.mark.django_db

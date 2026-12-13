@@ -6,6 +6,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from core.utils.cookie_utils import REFRESH_COOKIE_PATH
+
 
 @extend_schema(
     summary="Logout do usuário",
@@ -36,6 +38,6 @@ def logout_view(request):
     )
     
     response.delete_cookie(jwt_settings.get("AUTH_COOKIE", "access_token"))
-    response.delete_cookie(refresh_cookie_name)
+    response.delete_cookie(refresh_cookie_name, path=REFRESH_COOKIE_PATH)
     
     return response

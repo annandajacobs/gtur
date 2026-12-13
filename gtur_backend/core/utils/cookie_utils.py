@@ -1,5 +1,8 @@
 from django.conf import settings
 
+# Cobre as duas rotas que precisam do refresh token: token/refresh/ e logout/
+REFRESH_COOKIE_PATH = "/api/auth/"
+
 
 def set_auth_cookies(response, refresh):
     jwt = settings.SIMPLE_JWT
@@ -22,5 +25,5 @@ def set_auth_cookies(response, refresh):
         httponly=True,
         secure=secure,
         samesite=samesite,
-        path="/api/token/refresh/",
+        path=REFRESH_COOKIE_PATH,
     )
