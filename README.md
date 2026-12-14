@@ -243,7 +243,7 @@ O assistente fica em `http://localhost:5173/sugestao`.
 
 ```bash
 cd gtur_backend && pytest           # 214 testes, cobertura de 90%
-cd frontend_web/gtur_web && npm test   # 98 testes, cobertura de 93%
+cd frontend_web/gtur_web && npm test   # 101 testes, cobertura de 93%
 ```
 
 A CI (GitHub Actions) roda as duas suítes a cada push e pull request e falha se a cobertura cair abaixo do mínimo (70% no backend, 80% no frontend). Os testes do assistente usam um cliente falso do Gemini, sem rede; a avaliação com o modelo real é o comando `avaliar_assistente` descrito acima.

@@ -1,8 +1,7 @@
 import { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
-  ArrowLeft, Star, MessageCircle, ChevronLeft, ChevronRight,
-  MapPin, Clock, Users, Shield, Send, X, ZoomIn, Calendar
+  ArrowLeft, MessageCircle, Clock, Users, Shield, Send, X, Calendar
 } from "lucide-react";
 import { getPasseioById } from "../services/destination.service";
 import { getAvaliacoesPasseio, criarAvaliacaoPasseio } from "../services/avaliacaoPasseios.service";
@@ -64,8 +63,6 @@ export default function PasseioDetailPage() {
   const [passeio, setPasseio] = useState(null);
   const [avaliacoes, setAvaliacoes] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
-  const [lightbox, setLightbox] = useState(null);
   const [activeTab, setActiveTab] = useState("descricao");
 
   const [nota, setNota] = useState(0);
@@ -90,18 +87,6 @@ export default function PasseioDetailPage() {
     };
     load();
   }, [id]);
-
-  useEffect(() => {
-    if (lightbox === null) return;
-    const fotos = passeio?.fotos || [];
-    const onKey = (e) => {
-      if (e.key === "ArrowRight") setLightbox((i) => (i + 1) % fotos.length);
-      if (e.key === "ArrowLeft") setLightbox((i) => (i - 1 + fotos.length) % fotos.length);
-      if (e.key === "Escape") setLightbox(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox, passeio]);
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
@@ -139,7 +124,7 @@ export default function PasseioDetailPage() {
     );
   }
 
-  const allPhotos = getImageUrls(passeio.fotos || []);
+  const [fotoPrincipal] = getImageUrls(passeio.fotos || []);
   const media = avg(avaliacoes);
   const distrib = [5, 4, 3, 2, 1].map((n) => ({
     nota: n,
@@ -151,8 +136,8 @@ export default function PasseioDetailPage() {
 
       <div className="hero-image-container">
         <img
-          src={allPhotos[currentPhotoIndex]}
-          alt={`${passeio.nome} - foto ${currentPhotoIndex + 1}`}
+          src={fotoPrincipal}
+          alt={passeio.nome}
           className="hero-image"
         />
         <div className="hero-overlay"></div>
@@ -343,30 +328,6 @@ export default function PasseioDetailPage() {
         </aside>
 
       </div>
-
-      {lightbox !== null && fotos.length > 0 && (
-        <div className="lightbox" onClick={() => setLightbox(null)}>
-          <button className="lb-close" onClick={() => setLightbox(null)}><X size={24} /></button>
-          <button
-            className="lb-arrow lb-prev"
-            onClick={(e) => { e.stopPropagation(); setLightbox((lightbox - 1 + fotos.length) % fotos.length); }}
-          >
-            <ChevronLeft size={32} />
-          </button>
-          <img
-            src={fotos[lightbox].imagem}
-            alt={`Foto ${lightbox + 1}`}
-            onClick={(e) => e.stopPropagation()}
-          />
-          <button
-            className="lb-arrow lb-next"
-            onClick={(e) => { e.stopPropagation(); setLightbox((lightbox + 1) % fotos.length); }}
-          >
-            <ChevronRight size={32} />
-          </button>
-          <span className="lb-counter">{lightbox + 1} / {fotos.length}</span>
-        </div>
-      )}
 
     </div>
   );

@@ -77,7 +77,6 @@ function HomePage() {
 
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
-        setLoadingPaiqueos?.(false);
         setLoadingPasseios(false);
         setLoadingCombos(false);
       }
