@@ -146,6 +146,93 @@ class TestLoginView:
         assert res.data["usuario"]["email"] == usuario.email
 
 
+# ─── LIMITES CONTRA FORÇA BRUTA ───────────────────────────────────────────────
+
+LOGIN = "/api/auth/login/"
+
+
+def tentar(api_client, email, senha="SenhaErrada@999", **extra):
+    return api_client.post(LOGIN, {"email": email, "senha": senha}, format="json", **extra)
+
+
+@pytest.mark.django_db
+class TestLimitesDeLogin:
+    @pytest.fixture(autouse=True)
+    def limites(self, settings):
+        settings.LOGIN_FALHAS_POR_CONTA = 3
+        settings.LOGIN_BLOQUEIO_MINUTOS = 15
+        settings.LIMITE_LOGIN_POR_IP = "100/min"
+
+    def test_bloqueia_a_conta_depois_das_falhas_mesmo_com_a_senha_certa(self, api_client, usuario, usuario_data):
+        for _ in range(3):
+            assert tentar(api_client, usuario_data["email"]).status_code == 400
+        res = tentar(api_client, usuario_data["email"], usuario_data["senha"])
+        assert res.status_code == 429
+        assert "15 minutos" in res.data["detail"]
+
+    def test_bloqueio_vale_para_qualquer_ip_e_ignora_maiusculas(self, api_client, usuario, usuario_data):
+        for i in range(3):
+            tentar(api_client, usuario_data["email"].upper(), REMOTE_ADDR=f"10.0.0.{i}")
+        assert tentar(api_client, usuario_data["email"], REMOTE_ADDR="10.0.0.99").status_code == 429
+
+    def test_email_inexistente_tambem_bloqueia(self, api_client):
+        # Mesma resposta para e-mail cadastrado ou não: o bloqueio não revela quais existem.
+        for _ in range(3):
+            tentar(api_client, "naoexiste@test.com")
+        assert tentar(api_client, "naoexiste@test.com").status_code == 429
+
+    def test_login_certo_zera_as_falhas(self, api_client, usuario, usuario_data):
+        for _ in range(2):
+            tentar(api_client, usuario_data["email"])
+        assert tentar(api_client, usuario_data["email"], usuario_data["senha"]).status_code == 200
+        for _ in range(2):
+            tentar(api_client, usuario_data["email"])
+        assert tentar(api_client, usuario_data["email"], usuario_data["senha"]).status_code == 200
+
+    def test_bloqueio_de_uma_conta_nao_afeta_outra(self, api_client, usuario, usuario_data):
+        for _ in range(3):
+            tentar(api_client, "outra@test.com")
+        assert tentar(api_client, usuario_data["email"], usuario_data["senha"]).status_code == 200
+
+    def test_bloqueio_acaba_quando_o_tempo_passa(self, api_client, usuario, usuario_data):
+        from django.core.cache import cache
+        for _ in range(3):
+            tentar(api_client, usuario_data["email"])
+        cache.clear()  # equivale aos 15 minutos expirando
+        assert tentar(api_client, usuario_data["email"], usuario_data["senha"]).status_code == 200
+
+    def test_limite_por_ip(self, api_client, settings):
+        settings.LIMITE_LOGIN_POR_IP = "3/min"
+        for i in range(3):
+            assert tentar(api_client, f"u{i}@test.com").status_code == 400
+        res = tentar(api_client, "u9@test.com")
+        assert res.status_code == 429
+        assert res.data["detail"] == "Muitas tentativas. Tente de novo em 1 minuto."
+        assert "Retry-After" in res
+
+    def test_x_forwarded_for_forjado_nao_escapa_do_limite_por_ip(self, api_client, settings):
+        settings.LIMITE_LOGIN_POR_IP = "3/min"
+        for i in range(3):
+            tentar(api_client, f"u{i}@test.com", HTTP_X_FORWARDED_FOR=f"1.2.3.{i}")
+        assert tentar(api_client, "u9@test.com", HTTP_X_FORWARDED_FOR="9.9.9.9").status_code == 429
+
+    def test_limite_de_cadastro_por_ip(self, api_client, settings, usuario_data):
+        settings.LIMITE_CADASTRO_POR_IP = "1/hour"
+        assert api_client.post("/api/auth/cadastrar/", usuario_data, format="json").status_code == 201
+        outro = {**usuario_data, "email": "outro@test.com"}
+        res = api_client.post("/api/auth/cadastrar/", outro, format="json")
+        assert res.status_code == 429
+        assert res.data["detail"] == "Muitas tentativas. Tente de novo em 60 minutos."
+
+    def test_limite_de_recuperacao_de_senha_por_ip(self, api_client, settings):
+        settings.LIMITE_RECUPERACAO_SENHA_POR_IP = "2/hour"
+        for _ in range(2):
+            assert api_client.post("/api/auth/password-reset/", {"email": "x@test.com"},
+                                   format="json").status_code == 200
+        assert api_client.post("/api/auth/password-reset-confirm/abc/def/", {"new_password1": "x"},
+                               format="json").status_code == 429
+
+
 # ─── LOGOUT ───────────────────────────────────────────────────────────────────
 
 @pytest.mark.django_db

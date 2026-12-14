@@ -204,7 +204,18 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "core.authentication.CookieJWTAuthentication",
     ],
+    "EXCEPTION_HANDLER": "core.utils.excecoes.tratar_excecao",
+    # Quantos proxies confiáveis ficam na frente do Django (ex.: 1 atrás de um nginx).
+    # Com 0, o IP dos limites é o da conexão e o X-Forwarded-For enviado pelo cliente é ignorado.
+    "NUM_PROXIES": config("NUM_PROXIES", cast=int, default=0),
 }
+
+# Limites contra força bruta (ver core/utils/limites.py)
+LIMITE_LOGIN_POR_IP = config("LIMITE_LOGIN_POR_IP", default="10/min")
+LIMITE_CADASTRO_POR_IP = config("LIMITE_CADASTRO_POR_IP", default="10/hour")
+LIMITE_RECUPERACAO_SENHA_POR_IP = config("LIMITE_RECUPERACAO_SENHA_POR_IP", default="10/hour")
+LOGIN_FALHAS_POR_CONTA = config("LOGIN_FALHAS_POR_CONTA", cast=int, default=5)
+LOGIN_BLOQUEIO_MINUTOS = config("LOGIN_BLOQUEIO_MINUTOS", cast=int, default=15)
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),

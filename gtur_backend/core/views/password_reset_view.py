@@ -6,13 +6,15 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.views.decorators.csrf import csrf_exempt
 from drf_spectacular.utils import extend_schema, OpenApiResponse, OpenApiParameter
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import get_user_model
 from django.utils.http import urlsafe_base64_decode
 from django.contrib.auth.tokens import default_token_generator
+
+from core.utils.limites import LimiteRecuperacaoSenha
 
 User = get_user_model()
 
@@ -43,11 +45,13 @@ def _erro_de_senha(senha, usuario):
     responses={
         200: OpenApiResponse(description="Instruções enviadas com sucesso"),
         400: OpenApiResponse(description="E-mail ausente ou inválido"),
+        429: OpenApiResponse(description="Muitas solicitações deste IP"),
     },
 )
 @csrf_exempt
 @api_view(['POST'])
 @permission_classes([AllowAny])
+@throttle_classes([LimiteRecuperacaoSenha])
 def password_reset_request_view(request):
     email = request.data.get('email')
     if not email:
@@ -87,11 +91,13 @@ def password_reset_request_view(request):
     responses={
         200: OpenApiResponse(description="Senha alterada com sucesso"),
         400: OpenApiResponse(description="Nova senha não fornecida ou link inválido/expirado"),
+        429: OpenApiResponse(description="Muitas tentativas deste IP"),
     },
 )
 @csrf_exempt
 @api_view(['POST'])
 @permission_classes([AllowAny])
+@throttle_classes([LimiteRecuperacaoSenha])
 def password_reset_confirm_view(request, uidb64, token):
     nova_senha = request.data.get('new_password1')
     

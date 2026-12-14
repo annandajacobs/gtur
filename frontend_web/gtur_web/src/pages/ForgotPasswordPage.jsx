@@ -25,7 +25,7 @@ const ForgotPasswordPage = () => {
       await authService.requestPasswordReset(email);
       setSuccess(true);
     } catch (err) {
-      setError(err.error || 'Erro ao processar solicitação. Verifique se o e-mail está correto.');
+      setError(err.detail || err.error || 'Erro ao processar solicitação. Verifique se o e-mail está correto.');
     } finally {
       setLoading(false);
     }

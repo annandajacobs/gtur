@@ -1,7 +1,7 @@
 from django.conf import settings
 from drf_spectacular.utils import extend_schema, OpenApiResponse
 from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -10,6 +10,7 @@ from core.serializers.cadastro_usuario_serializer import (
     CadastroUsuarioSerializer,
     CadastroUsuarioResponseSerializer,
 )
+from core.utils.limites import LimiteCadastro
 
 
 @extend_schema(
@@ -19,10 +20,12 @@ from core.serializers.cadastro_usuario_serializer import (
     responses={
         201: CadastroUsuarioResponseSerializer,
         400: OpenApiResponse(description="Erro de validação"),
+        429: OpenApiResponse(description="Muitos cadastros deste IP"),
     },
 )
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([LimiteCadastro])
 def cadastro_usuario_view(request):
     serializer = CadastroUsuarioSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)

@@ -1,26 +1,20 @@
-from django.conf import settings
 from drf_spectacular.utils import OpenApiResponse, extend_schema, inline_serializer
 from rest_framework import serializers, status
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import SimpleRateThrottle
 
+from core.utils.limites import LimitePorIP
 from turismo.models import ConversaAssistente, FotoPasseio
 from turismo.services.assistente import TAMANHO_MAXIMO_MENSAGEM, ConversaEsgotada, responder
 from turismo.services.llm import ErroLLM
 
 
-class AssistenteThrottle(SimpleRateThrottle):
+class AssistenteThrottle(LimitePorIP):
     """Limita mensagens por IP para um visitante não esgotar a cota do modelo."""
 
     scope = "assistente"
-
-    def get_rate(self):
-        return settings.ASSISTENTE_LIMITE_POR_IP
-
-    def get_cache_key(self, request, view):
-        return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}
+    setting = "ASSISTENTE_LIMITE_POR_IP"
 
 
 class MensagemSerializer(serializers.Serializer):

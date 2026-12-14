@@ -1,4 +1,5 @@
 import pytest
+from django.core.cache import cache
 from faker import Faker
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -7,6 +8,14 @@ from core.models import Usuario
 from turismo.models import Categoria, Lugar, Passeio
 
 fake = Faker("pt_BR")
+
+
+@pytest.fixture(autouse=True)
+def limpar_cache():
+    # Os limites de tentativas ficam no cache: cada teste começa do zero.
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.fixture
