@@ -308,3 +308,7 @@ FRONTEND_URL       = os.getenv("FRONTEND_URL") or "http://localhost:5173"
 LOGIN_URL = 'login'
 LOGOUT_REDIRECT_URL = '/'
 PASSWORD_RESET_TIMEOUT = 3600
+
+# Tábua de marés (dados da Marinha via tabuamare.api.br)
+MARE_API_URL = os.getenv("MARE_API_URL") or "https://tabuamare.api.br/api/v2"
+MARE_PORTO_PADRAO = os.getenv("MARE_PORTO_PADRAO") or "al01"

@@ -131,6 +131,14 @@ Isso vai:
 * Criar as tabelas no banco
 * Sincronizar os models do Django
 
+### Importar a tábua de marés
+
+```bash
+python manage.py importar_mare
+```
+
+Baixa a tábua do ano do Porto de Maceió (dados da Marinha, via [tabuamare.api.br](https://tabuamare.api.br)) para o banco. A API só publica o ano corrente: rode de novo no início de cada ano. Se algum mês falhar, o próprio comando mostra como repetir só ele.
+
 
 ---
 

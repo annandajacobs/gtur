@@ -3,6 +3,12 @@ import { Cloud, Droplets, Wind, Waves, TrendingUp, TrendingDown, Loader2, Thermo
 import './WeatherTideWidget.css';
 import { api } from '../../../services/api';
 
+const TideIcon = ({ tipo, size }) => (
+  tipo === 'alta'
+    ? <TrendingUp size={size} className="tide-icon tide-high" />
+    : <TrendingDown size={size} className="tide-icon tide-low" />
+);
+
 const WeatherTideWidget = () => {
   const [weatherData, setWeatherData] = useState(null);
   const [tideData, setTideData] = useState(null);
@@ -22,14 +28,16 @@ const WeatherTideWidget = () => {
         const weather = await weatherResponse.json();
         setWeatherData(weather.current);
 
-        const tideResponse = await api.get('/api/turismo/mare/?lat=-9.6658&lon=-35.7353&estado=al');
-        
-        const tide = tideResponse.data;
-        const hours = tide.data?.[0]?.months?.[0]?.days?.[0]?.hours || [];
-        setTideData(hours);
-
       } catch (error) {
-        console.error('Erro ao buscar dados:', error);
+        console.error('Erro ao buscar o clima:', error);
+      }
+
+      // Busca separada: se a maré falhar, o clima continua aparecendo
+      try {
+        const tideResponse = await api.get('/api/turismo/mare/');
+        setTideData(tideResponse.data.mares || []);
+      } catch (error) {
+        console.error('Erro ao buscar a maré:', error);
       } finally {
         setLoading(false);
       }
@@ -56,10 +64,6 @@ const WeatherTideWidget = () => {
       95: 'Tempestade'
     };
     return descriptions[code] || 'Carregando...';
-  };
-
-  const getTideType = (index) => {
-    return index % 2 === 0 ? 'alta' : 'baixa';
   };
 
   if (loading) {
@@ -126,18 +130,13 @@ const WeatherTideWidget = () => {
           <div className="tide-preview">
             {tideData && tideData.length > 0 ? (
               <div className="tide-preview-content">
-                <div className="tide-preview-item">
-                  <TrendingUp size={20} className="tide-icon tide-high" />
-                  <span className="tide-preview-time">{tideData[0]?.hour}</span>
-                  <span className="tide-preview-level">{parseFloat(tideData[0]?.level).toFixed(1)}m</span>
-                </div>
-                {tideData[1] && (
-                  <div className="tide-preview-item">
-                    <TrendingDown size={20} className="tide-icon tide-low" />
-                    <span className="tide-preview-time">{tideData[1]?.hour}</span>
-                    <span className="tide-preview-level">{parseFloat(tideData[1]?.level).toFixed(1)}m</span>
+                {tideData.slice(0, 2).map((tide) => (
+                  <div key={tide.hora} className="tide-preview-item">
+                    <TideIcon tipo={tide.tipo} size={20} />
+                    <span className="tide-preview-time">{tide.hora}</span>
+                    <span className="tide-preview-level">{tide.altura.toFixed(1)}m</span>
                   </div>
-                )}
+                ))}
               </div>
             ) : (
               <p className="no-tide-data">Dados indisponíveis</p>
@@ -227,27 +226,20 @@ const WeatherTideWidget = () => {
             <div className="modal-body">
               <div className="tide-list-modal">
                 {tideData && tideData.length > 0 ? (
-                  tideData.map((tide, index) => {
-                    const type = getTideType(index);
-                    return (
-                      <div key={index} className="tide-item-modal">
-                        <div className="tide-left">
-                          {type === 'alta' ? (
-                            <TrendingUp size={24} className="tide-icon tide-high" />
-                          ) : (
-                            <TrendingDown size={24} className="tide-icon tide-low" />
-                          )}
-                          <div className="tide-info">
-                            <span className="tide-time-large">{tide.hour}</span>
-                            <span className="tide-type-large">Maré {type}</span>
-                          </div>
-                        </div>
-                        <div className="tide-level-large">
-                          {parseFloat(tide.level).toFixed(1)}m
+                  tideData.map((tide) => (
+                    <div key={tide.hora} className="tide-item-modal">
+                      <div className="tide-left">
+                        <TideIcon tipo={tide.tipo} size={24} />
+                        <div className="tide-info">
+                          <span className="tide-time-large">{tide.hora}</span>
+                          <span className="tide-type-large">Maré {tide.tipo}</span>
                         </div>
                       </div>
-                    );
-                  })
+                      <div className="tide-level-large">
+                        {tide.altura.toFixed(1)}m
+                      </div>
+                    </div>
+                  ))
                 ) : (
                   <p className="no-tide-data">Dados de maré indisponíveis</p>
                 )}

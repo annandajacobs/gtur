@@ -7,3 +7,4 @@ from .combo import Combo
 from .promocao_combo import PromocaoCombo
 from .foto_lugar import FotoLugar
 from .foto_passeio import FotoPasseio
+from .mare import Mare
