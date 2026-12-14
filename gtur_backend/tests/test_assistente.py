@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, datetime
+from datetime import timezone as dt_timezone
 from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
@@ -7,7 +8,7 @@ import pytest
 from django.core.cache import cache
 from google.genai import errors, types
 
-from turismo.models import Categoria, ConversaAssistente, Lugar, Passeio
+from turismo.models import Categoria, ConversaAssistente, FotoPasseio, Lugar, Passeio
 from turismo.services import assistente
 from turismo.services.assistente import ConversaEsgotada, responder
 from turismo.services.llm import ChamadaFerramenta, ClienteGemini, ErroLLM, LimiteLLM, RespostaLLM
@@ -273,6 +274,18 @@ class TestAssistenteView:
         assert res.data["modo"] == "busca_simples"
         assert res.data["conversa_id"] is None
         assert not ConversaAssistente.objects.exists()
+
+    def test_cards_levam_a_foto_mais_recente(self, api_client, catalogo):
+        antiga = FotoPasseio.objects.create(passeio=catalogo["gunga"], imagem="passeios/antiga.jpg")
+        FotoPasseio.objects.filter(pk=antiga.pk).update(criado_em=datetime(2026, 1, 1, tzinfo=dt_timezone.utc))
+        FotoPasseio.objects.create(passeio=catalogo["gunga"], imagem="passeios/nova.jpg")
+        with self.usar(LimiteLLM("cota")), \
+             patch("turismo.services.sugestao_service.pontuar_semelhanca", side_effect=notas_por_nome):
+            res = api_client.post(URL, {"mensagem": "praia"}, format="json")
+        fotos = {c["nome"]: c["foto"] for c in res.data["passeios"]}
+        assert fotos["Praia do Gunga"].startswith("http://testserver/")
+        assert fotos["Praia do Gunga"].endswith("passeios/nova.jpg")
+        assert fotos["Maragogi"] is None
 
     def test_limite_por_ip(self, api_client, settings):
         settings.ASSISTENTE_LIMITE_POR_IP = "2/hour"

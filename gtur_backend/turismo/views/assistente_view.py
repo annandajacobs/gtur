@@ -6,7 +6,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 
-from turismo.models import ConversaAssistente
+from turismo.models import ConversaAssistente, FotoPasseio
 from turismo.services.assistente import TAMANHO_MAXIMO_MENSAGEM, ConversaEsgotada, responder
 from turismo.services.llm import ErroLLM
 
@@ -33,6 +33,16 @@ class CartaoPasseioSerializer(serializers.Serializer):
     nome = serializers.CharField()
     preco = serializers.FloatField()
     preco_sem_desconto = serializers.FloatField(allow_null=True)
+    foto = serializers.URLField(allow_null=True)
+
+
+def _com_fotos(cartoes, request):
+    """Põe nos cards a URL da foto mais recente de cada passeio (uma consulta só).
+    A foto não entra nas ferramentas: o modelo não precisa dela."""
+    fotos = {}
+    for foto in FotoPasseio.objects.filter(passeio_id__in=[c["id"] for c in cartoes]).order_by("-criado_em"):
+        fotos.setdefault(foto.passeio_id, request.build_absolute_uri(foto.imagem.url))
+    return [{**c, "foto": fotos.get(c["id"])} for c in cartoes]
 
 
 @extend_schema(
@@ -98,7 +108,7 @@ def assistente_view(request):
             # Na busca simples nada é salvo: a conversa continua de onde estava.
             "conversa_id": conversa.pk if conversa.mensagens_do_usuario else None,
             "resposta": resposta.texto,
-            "passeios": resposta.passeios,
+            "passeios": _com_fotos(resposta.passeios, request),
             "pedido": resposta.pedido,
             "modo": resposta.modo,
         },
