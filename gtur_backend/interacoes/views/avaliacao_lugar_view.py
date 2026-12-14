@@ -7,13 +7,16 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from interacoes.models import AvaliacaoLugar
-from interacoes.serializers.avaliacao_lugar_serializer import AvaliacaoLugarSerializer
+from interacoes.serializers.avaliacao_lugar_serializer import (
+    AvaliacaoLugarPublicaSerializer,
+    AvaliacaoLugarSerializer,
+)
 
 
 @extend_schema(
     tags=["avaliacoes"],
     summary="Listar avaliações de um lugar",
-    description="Retorna todas as avaliações de um lugar específico.",
+    description="Retorna todas as avaliações de um lugar específico, sem dados de quem avaliou.",
     parameters=[
         OpenApiParameter(
             name="lugar_id",
@@ -24,7 +27,7 @@ from interacoes.serializers.avaliacao_lugar_serializer import AvaliacaoLugarSeri
         )
     ],
     responses={
-        200: AvaliacaoLugarSerializer(many=True),
+        200: AvaliacaoLugarPublicaSerializer(many=True),
         404: OpenApiResponse(description="Nenhuma avaliação encontrada"),
     },
 )
@@ -34,7 +37,6 @@ def listar_avaliacoes_lugar_view(request, lugar_id):
     avaliacoes = (
         AvaliacaoLugar.objects
         .filter(lugar_id=lugar_id)
-        .select_related("usuario", "lugar")
     )
 
     if not avaliacoes.exists():
@@ -43,7 +45,7 @@ def listar_avaliacoes_lugar_view(request, lugar_id):
             status=status.HTTP_404_NOT_FOUND,
         )
 
-    serializer = AvaliacaoLugarSerializer(avaliacoes, many=True)
+    serializer = AvaliacaoLugarPublicaSerializer(avaliacoes, many=True)
 
     return Response(serializer.data, status=status.HTTP_200_OK)
 

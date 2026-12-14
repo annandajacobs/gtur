@@ -1,7 +1,7 @@
 import { useEffect, useState, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
-  ArrowLeft, MessageCircle, Clock, Users, Shield, Send, X, Calendar
+  ArrowLeft, MessageCircle, Clock, Users, Shield, Send, X, Calendar, User
 } from "lucide-react";
 import { getPasseioById } from "../services/destination.service";
 import { getAvaliacoesPasseio, criarAvaliacaoPasseio } from "../services/avaliacaoPasseios.service";
@@ -274,14 +274,13 @@ export default function PasseioDetailPage() {
                 ) : (
                   avaliacoes.map((av, i) => (
                     <div key={i} className="review-card">
-                      <div className="review-avatar">
-                        {(av.usuario?.nome || av.usuario?.username || "U")[0].toUpperCase()}
+                      {/* A API pública não envia dados de quem avaliou. */}
+                      <div className="review-avatar" aria-hidden="true">
+                        <User size={18} />
                       </div>
                       <div className="review-body">
                         <div className="review-top">
-                          <span className="reviewer-name">
-                            {av.usuario?.nome || av.usuario?.username || "Visitante"}
-                          </span>
+                          <span className="reviewer-name">Viajante</span>
                           <span className="review-date">{formatDate(av.criado_em)}</span>
                         </div>
                         <StarRating value={av.nota} readOnly size={14} />

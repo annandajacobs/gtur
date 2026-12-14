@@ -8,6 +8,7 @@ import WeatherTideWidget from "../components/features/WeatherTide/WeatherTideWid
 import SobreNos from "../components/features/AboutUs/SobreNos";
 import PromoCard from "../components/common/PromoCard";
 import ChamadaAssistente from "../components/features/Assistente/ChamadaAssistente";
+import AvaliacoesDestaque from "../components/features/Avaliacoes/AvaliacoesDestaque";
 import { Compass, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
@@ -167,6 +168,8 @@ function HomePage() {
           </div>
         </section>
       )}
+
+      <AvaliacoesDestaque />
 
       <div id="sobre">
         <SobreNos />

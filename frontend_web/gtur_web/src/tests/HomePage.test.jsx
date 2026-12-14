@@ -28,6 +28,7 @@ vi.mock('../components/common/PromoCard', () => ({
   default: ({ combo, isSingle }) => <div data-testid="combo">{combo.nome}{isSingle ? ' (único)' : ''}</div>,
 }));
 vi.mock('../components/features/AboutUs/SobreNos', () => ({ default: () => null }));
+vi.mock('../components/features/Avaliacoes/AvaliacoesDestaque', () => ({ default: () => null }));
 vi.mock('../components/features/WeatherTide/WeatherTideWid', () => ({ default: () => null }));
 
 import { getCategorias, getLugaresByCategoria, getPasseios } from '../services/destination.service';

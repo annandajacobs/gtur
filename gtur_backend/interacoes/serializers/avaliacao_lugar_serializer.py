@@ -27,3 +27,22 @@ class AvaliacaoLugarSerializer(serializers.ModelSerializer):
             "criado_em",
             "atualizado_em",
         ]
+
+
+class AvaliacaoLugarPublicaSerializer(serializers.ModelSerializer):
+    """Avaliação para quem não está logado: sem nenhum dado de quem avaliou."""
+
+    class Meta:
+        model = AvaliacaoLugar
+        fields = [
+            "id",
+            "lugar",
+            "nota",
+            "comentario",
+            "seguranca",
+            "acessibilidade",
+            "limpeza",
+            "custo_beneficio",
+            "criado_em",
+            "atualizado_em",
+        ]

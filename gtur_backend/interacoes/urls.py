@@ -15,7 +15,8 @@ from interacoes.views import (
     
     listar_avaliacoes_passeio_view,
     criar_avaliacao_passeio_view,
-    listar_avaliacoes_passeio_usuario_view
+    listar_avaliacoes_passeio_usuario_view,
+    avaliacoes_destaque_view,
 )
 
 
@@ -32,6 +33,7 @@ urlpatterns = [
     path("avaliacoes/lugares/criar/", criar_avaliacao_lugar_view, name="criar_avaliacao_lugar"),
     path("avaliacoes/lugares/minhas/", listar_avaliacoes_lugar_usuario_view, name="listar_avaliacoes_lugar_usuario"),
     
+    path("avaliacoes/passeios/destaques/", avaliacoes_destaque_view, name="avaliacoes_destaque"),
     path("avaliacoes/passeios/<int:passeio_id>/", listar_avaliacoes_passeio_view, name="listar_avaliacoes_passeio"),
     path("avaliacoes/passeios/criar/", criar_avaliacao_passeio_view, name="criar_avaliacao_passeio"),
     path("avaliacoes/passeios/minhas/", listar_avaliacoes_passeio_usuario_view, name="listar_avaliacoes_passeio_usuario"),

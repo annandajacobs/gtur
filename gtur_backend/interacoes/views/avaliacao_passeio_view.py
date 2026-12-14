@@ -7,13 +7,17 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from interacoes.models import AvaliacaoPasseio
-from interacoes.serializers.avaliacao_passeio_serializer import AvaliacaoPasseioSerializer
+from interacoes.serializers.avaliacao_passeio_serializer import (
+    AvaliacaoDestaqueSerializer,
+    AvaliacaoPasseioPublicaSerializer,
+    AvaliacaoPasseioSerializer,
+)
 
 
 @extend_schema(
     tags=["avaliacoes"],
     summary="Listar avaliações de um passeio",
-    description="Retorna todas as avaliações de um passeio específico.",
+    description="Retorna todas as avaliações de um passeio específico, sem dados de quem avaliou.",
     parameters=[
         OpenApiParameter(
             name="passeio_id",
@@ -24,7 +28,7 @@ from interacoes.serializers.avaliacao_passeio_serializer import AvaliacaoPasseio
         )
     ],
     responses={
-        200: AvaliacaoPasseioSerializer(many=True),
+        200: AvaliacaoPasseioPublicaSerializer(many=True),
     },
 )
 @api_view(["GET"])
@@ -33,10 +37,9 @@ def listar_avaliacoes_passeio_view(request, passeio_id):
     avaliacoes = (
         AvaliacaoPasseio.objects
         .filter(passeio_id=passeio_id)
-        .select_related("usuario", "passeio")
     )
 
-    serializer = AvaliacaoPasseioSerializer(avaliacoes, many=True)
+    serializer = AvaliacaoPasseioPublicaSerializer(avaliacoes, many=True)
 
     return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -93,3 +96,29 @@ def listar_avaliacoes_passeio_usuario_view(request):
     serializer = AvaliacaoPasseioSerializer(avaliacoes, many=True)
 
     return Response(serializer.data, status=status.HTTP_200_OK)
+
+MAX_DESTAQUES = 6
+NOTA_MINIMA_DESTAQUE = 4
+
+
+@extend_schema(
+    tags=["avaliacoes"],
+    summary="Avaliações em destaque",
+    description=(
+        f"Até {MAX_DESTAQUES} avaliações com nota {NOTA_MINIMA_DESTAQUE} ou 5 e comentário, de passeios ativos. "
+        "As de 5 estrelas vêm primeiro e, dentro de cada nota, as mais recentes. "
+        "Nenhum dado de quem avaliou é enviado."
+    ),
+    responses={200: AvaliacaoDestaqueSerializer(many=True)},
+)
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def avaliacoes_destaque_view(request):
+    avaliacoes = (
+        AvaliacaoPasseio.objects
+        .filter(nota__gte=NOTA_MINIMA_DESTAQUE, passeio__ativo=True, comentario__isnull=False)
+        .exclude(comentario__regex=r"^\s*$")
+        .select_related("passeio")
+        .order_by("-nota", "-criado_em")[:MAX_DESTAQUES]
+    )
+    return Response(AvaliacaoDestaqueSerializer(avaliacoes, many=True).data, status=status.HTTP_200_OK)

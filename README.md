@@ -267,6 +267,7 @@ A CI (GitHub Actions) roda as duas suítes a cada push e pull request e falha se
 | **Senhas fracas** | Os validadores do Django (tamanho mínimo, senhas comuns, só números, parecida com os dados do usuário) valem no cadastro, na troca e na recuperação de senha |
 | **Descobrir e-mails cadastrados** | A recuperação de senha dá a mesma resposta para e-mail cadastrado ou não. O link vale 1 hora e para de funcionar depois do uso |
 | **SQL injection** | Todo acesso ao banco passa pelo ORM do Django, sem SQL montado à mão |
+| **Exposição de dados de usuários** | As rotas públicas de avaliações (de passeios, de lugares e os destaques da página inicial) não enviam nome nem e-mail de quem avaliou. Há testes que verificam isso |
 | **Acesso indevido à API** | Por padrão toda rota exige login; as rotas públicas liberam o acesso uma a uma |
 | **Vazamento de chaves** | Chaves e senhas ficam no `.env`, fora do Git, e nunca vão para os logs. O `docker-compose.yml` lê a senha do banco desse mesmo `.env` e só expõe o PostgreSQL na própria máquina (`127.0.0.1`) |
 | **Dependências vulneráveis** | `npm audit` sem nenhuma vulnerabilidade conhecida (verificado em dezembro de 2026); os comandos da [análise de segurança](#análise-de-segurança) repetem a checagem |

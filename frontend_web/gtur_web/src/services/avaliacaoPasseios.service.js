@@ -18,3 +18,13 @@ export const criarAvaliacaoPasseio = async (passeioId, { nota, comentario }) => 
   });
   return res.data;
 };
+
+export const getAvaliacoesDestaque = async () => {
+  try {
+    const res = await api.get(`/api/interacoes/avaliacoes/passeios/destaques/`);
+    return Array.isArray(res.data) ? res.data : [];
+  } catch (error) {
+    console.error("Erro ao buscar avaliações em destaque:", error);
+    return [];
+  }
+};
