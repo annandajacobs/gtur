@@ -315,3 +315,8 @@ MARE_PORTO_PADRAO = os.getenv("MARE_PORTO_PADRAO") or "al01"
 
 # Número da agência no WhatsApp, só dígitos com DDI e DDD (o mesmo do frontend)
 WHATSAPP_AGENCIA = os.getenv("WHATSAPP_AGENCIA") or "5582999355730"
+
+# Assistente de passeios (Gemini)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+ASSISTENTE_LIMITE_POR_IP = os.getenv("ASSISTENTE_LIMITE_POR_IP") or "30/hour"
