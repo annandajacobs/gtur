@@ -158,6 +158,32 @@ class TestResponder:
         assert resposta.pedido["link_whatsapp"].startswith("https://wa.me/")
         assert resposta.passeios[0]["nome"] == "Praia do Gunga"
 
+    def test_tira_links_e_negrito_do_texto(self):
+        cliente = ClienteFalso(texto("**Pronto!** Toque no botão. https://wa.me/55829?text=Ol%C3%A1 Até mais."))
+        resposta = responder(ConversaAssistente(), "oi", cliente)
+        assert resposta.texto == "Pronto! Toque no botão. Até mais."
+
+    def test_card_do_pedido_aparece_mesmo_sem_o_nome_no_texto(self, catalogo):
+        cliente = ClienteFalso(
+            chama(("buscar_passeios", {})),
+            chama(("montar_pedido", {"passeio_id": catalogo["maragogi"].id, "data": "2026-12-20", "adultos": 1})),
+            texto("Tudo pronto! Também gostei da Praia do Gunga."),
+        )
+        resposta = responder(ConversaAssistente(), "fecha", cliente)
+        assert [p["nome"] for p in resposta.passeios] == ["Maragogi", "Praia do Gunga"]
+
+    def test_registra_as_ferramentas_usadas(self, catalogo):
+        cliente = ClienteFalso(
+            chama(("buscar_passeios", {"preco_max": 100}), ("detalhes_passeio", {"passeio_id": 999})),
+            texto("ok"),
+        )
+        resposta = responder(ConversaAssistente(), "praia", cliente)
+
+        assert [(c["nome"], c["argumentos"]) for c in resposta.ferramentas] == [
+            ("buscar_passeios", {"preco_max": 100}), ("detalhes_passeio", {"passeio_id": 999})]
+        assert "resultado" in resposta.ferramentas[0] and "erro" in resposta.ferramentas[1]
+        assert (resposta.tokens_entrada, resposta.tokens_saida) == (30, 8)
+
     def test_para_depois_do_limite_de_rodadas(self, catalogo):
         insistente = [chama(("buscar_passeios", {})) for _ in range(assistente.MAX_RODADAS)]
         cliente = ClienteFalso(*insistente)
@@ -166,7 +192,7 @@ class TestResponder:
         resposta = responder(conversa, "praias", cliente)
 
         assert len(cliente.pedidos) == assistente.MAX_RODADAS
-        assert [permitir for _, permitir, _, _ in cliente.pedidos] == [True, True, True, False]
+        assert [permitir for _, permitir, _, _ in cliente.pedidos] == [True] * (assistente.MAX_RODADAS - 1) + [False]
         assert resposta.texto == assistente.RESPOSTA_VAZIA
         # O histórico termina com uma resposta do modelo, para o próximo turno ser válido.
         assert conversa.historico[-1] == {"papel": "modelo", "texto": assistente.RESPOSTA_VAZIA}

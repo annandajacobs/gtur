@@ -6,7 +6,7 @@ e devolve o resultado (ou a mensagem do ErroFerramenta) ao modelo.
 Tudo que o modelo pode afirmar sobre passeios e preços sai daqui, do banco.
 """
 
-from datetime import date, timedelta
+from datetime import date, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from urllib.parse import quote
 
@@ -16,18 +16,20 @@ from django.db.models import Avg, Count
 from django.utils import timezone
 
 from interacoes.models import AvaliacaoPasseio
-from turismo.models import Categoria, Passeio
+from turismo.models import Categoria, Mare, Passeio
 from turismo.services import sugestao_service
 from turismo.services.mare_service import ErroServicoMare, mares_do_dia
 
 LIMITE_PADRAO = 5
 LIMITE_MAXIMO = 10
 SEMELHANCA_MINIMA = 0.3
-TAMANHO_RESUMO = 200
+TAMANHO_RESUMO = 400
 COMENTARIOS_POR_PASSEIO = 3
 TAMANHO_COMENTARIO = 300
 MAXIMO_DE_PESSOAS = 50
 DIAS_DE_ANTECEDENCIA_MAXIMA = 365
+# Maré baixa "de dia": quando dá para aproveitar as piscinas naturais.
+INICIO_DO_DIA, FIM_DO_DIA = time(5, 0), time(18, 0)
 TAMANHO_OBSERVACOES = 500
 
 
@@ -35,7 +37,7 @@ class ErroFerramenta(Exception):
     """Erro para devolver ao modelo, com uma mensagem que ele consegue usar."""
 
 
-# ─── auxiliares ───────────────────────────────────────────────────────────────
+# ─── auxiliares 
 
 def _reais(valor):
     return float(Decimal(valor).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
@@ -96,7 +98,7 @@ def _normalizar_categorias(nomes):
     return [existentes[n.lower()] for n in nomes]
 
 
-# ─── ferramentas ──────────────────────────────────────────────────────────────
+# ─── ferramentas 
 
 def buscar_passeios(texto=None, preco_max=None, categorias=None, excluir_categorias=None, limite=LIMITE_PADRAO):
     """Passeios ativos que atendem aos filtros, do mais ao menos parecido com o texto."""
@@ -200,6 +202,17 @@ def consultar_mare(data):
     }
 
 
+def _mare_baixa_de_dia(dia):
+    """Horários de maré baixa entre 5h e 18h, ou None se a tábua do dia não estiver disponível."""
+    try:
+        mares = mares_do_dia(dia)
+    except ErroServicoMare:
+        return None
+    horarios = [f"{m.hora:%H:%M}" for m in mares
+                if m.tipo == Mare.Tipo.BAIXA and INICIO_DO_DIA <= m.hora <= FIM_DO_DIA]
+    return horarios if mares else None
+
+
 def montar_pedido(passeio_id, data, adultos, criancas=0, observacoes=""):
     """Resumo do pedido de reserva e o link para enviá-lo à agência pelo WhatsApp.
 
@@ -238,6 +251,7 @@ def montar_pedido(passeio_id, data, adultos, criancas=0, observacoes=""):
     return {
         "passeio": {"id": passeio.id, "nome": passeio.nome, **preco},
         "data": dia.isoformat(),
+        "mare_baixa_de_dia": _mare_baixa_de_dia(dia),
         "adultos": adultos,
         "criancas": criancas,
         "resumo": resumo,
@@ -245,7 +259,7 @@ def montar_pedido(passeio_id, data, adultos, criancas=0, observacoes=""):
     }
 
 
-# ─── definições para o modelo ─────────────────────────────────────────────────
+# ─── definições para o modelo 
 
 def definicoes():
     """Nome, descrição e JSON Schema dos parâmetros de cada ferramenta.
@@ -311,9 +325,10 @@ def definicoes():
         {
             "nome": "montar_pedido",
             "descricao": (
-                "Monta o resumo do pedido de reserva e o link do WhatsApp da agência. Use só "
-                "depois que o usuário escolher o passeio, a data e o número de pessoas e "
-                "confirmar. Não envia nada: o usuário é quem envia."
+                "Monta o resumo do pedido de reserva e o link do WhatsApp da agência. Use "
+                "quando souber o passeio, a data e o número de pessoas. Devolve também a maré "
+                "baixa durante o dia (mare_baixa_de_dia): se o passeio tem piscinas naturais, "
+                "diga esse horário à pessoa. Não envia nada: o usuário é quem envia."
             ),
             "parametros": {
                 "type": "object",

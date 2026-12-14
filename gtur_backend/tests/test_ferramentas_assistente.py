@@ -201,6 +201,19 @@ class TestMontarPedido:
         assert resultado["link_whatsapp"].startswith("https://wa.me/5582000000000?text=")
         assert unquote(resultado["link_whatsapp"].split("text=")[1]) == resultado["resumo"]
 
+    def test_traz_a_mare_baixa_de_dia(self, catalogo):
+        mares = [Mare(porto="al01", data=date(2026, 12, 20), hora=time(h, m), altura=Decimal("0.4"), tipo=tipo)
+                 for h, m, tipo in [(0, 10, "baixa"), (6, 27, "baixa"), (12, 34, "alta"), (18, 53, "baixa")]]
+        with patch(MARES_DO_DIA, return_value=mares):
+            resultado = f.montar_pedido(catalogo["gunga"].id, "2026-12-20", adultos=1)
+        assert resultado["mare_baixa_de_dia"] == ["06:27"]
+
+    def test_pedido_sai_mesmo_sem_a_tabua_de_mare(self, catalogo):
+        from turismo.services.mare_service import ErroServicoMare
+        for falha in ({"return_value": []}, {"side_effect": ErroServicoMare}):
+            with patch(MARES_DO_DIA, **falha):
+                assert f.montar_pedido(catalogo["gunga"].id, "2026-12-20", adultos=1)["mare_baixa_de_dia"] is None
+
     def test_aceita_numeros_inteiros_vindos_como_float(self, catalogo):
         resultado = executar("montar_pedido", {
             "passeio_id": float(catalogo["gunga"].id), "data": "2026-12-20", "adultos": 2.0,
