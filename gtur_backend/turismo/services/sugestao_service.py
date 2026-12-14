@@ -8,12 +8,23 @@ _dados = None
 _embeddings_matrix = None
 
 
-def _carregar():
-    global _model, _dados, _embeddings_matrix
+_vetores_por_passeio = {}
+
+
+def _modelo():
+    global _model
 
     if _model is None:
         print("Carregando modelo de recomendação...")
         _model = SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2')
+
+    return _model
+
+
+def _carregar():
+    global _dados, _embeddings_matrix
+
+    _modelo()
 
     if _dados is None:
         caminho = os.path.join(
@@ -38,3 +49,24 @@ def recomendar(busca: str, top_k: int = 3, score_minimo: float = 0.4):
 
     resultados.sort(key=lambda x: x["score"], reverse=True)
     return [r for r in resultados[:top_k] if r["score"] >= score_minimo]
+
+
+def pontuar_semelhanca(busca, passeios):
+    """Semelhança (de -1 a 1) entre a busca e cada passeio, na mesma ordem.
+
+    Usa o texto atual do passeio no banco e guarda o vetor em memória até o
+    passeio ser editado, então não depende do embeddings.json estar atualizado.
+    """
+    modelo = _modelo()
+
+    faltando = [p for p in passeios if (p.id, p.atualizado_em) not in _vetores_por_passeio]
+    if faltando:
+        vetores = modelo.encode([f"{p.nome}. {p.descricao}" for p in faltando])
+        for passeio, vetor in zip(faltando, vetores):
+            _vetores_por_passeio[(passeio.id, passeio.atualizado_em)] = vetor
+
+    vetor_busca = modelo.encode(busca)
+    return [
+        float(np.dot(vetor_busca, v) / (np.linalg.norm(vetor_busca) * np.linalg.norm(v)))
+        for v in (_vetores_por_passeio[(p.id, p.atualizado_em)] for p in passeios)
+    ]
