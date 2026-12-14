@@ -7,6 +7,7 @@ import Carousel from "../components/common/Carousel";
 import WeatherTideWidget from "../components/features/WeatherTide/WeatherTideWid";
 import SobreNos from "../components/features/AboutUs/SobreNos";
 import PromoCard from "../components/common/PromoCard";
+import ChamadaAssistente from "../components/features/Assistente/ChamadaAssistente";
 import { Compass, MessageCircle } from "lucide-react";
 import "../styles/home.css";
 import "../components/common/Carousel.css";
@@ -136,6 +137,8 @@ function HomePage() {
           )}
         </div>
       </section>
+
+      <ChamadaAssistente />
 
       {loadingCombos ? (
         <section className="promo-section" style={{ padding: '1rem 0', background: '#f8fafc' }}>

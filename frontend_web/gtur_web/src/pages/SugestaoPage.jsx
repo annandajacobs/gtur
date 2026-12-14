@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Compass, Loader2, RotateCcw, Send, Sparkles, Waves } from 'lucide-react';
 import '../styles/sugestao.css';
 import { enviarMensagem, descreverErro } from '../services/assistente.service.js';
@@ -111,6 +112,21 @@ export default function SugestaoPage() {
     setInput('');
     textareaRef.current?.focus();
   };
+
+  // Pergunta escolhida em outra página (ex.: os exemplos da página inicial): envia uma vez
+  // e limpa o estado da navegação, para recarregar a página não mandar de novo.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const perguntaInicial = useRef(location.state?.pergunta);
+  useEffect(() => {
+    const pergunta = perguntaInicial.current;
+    if (!pergunta) return;
+    perguntaInicial.current = null;
+    navigate(location.pathname, { replace: true, state: null });
+    enviar(pergunta);
+    // Só na montagem da página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleKey = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {

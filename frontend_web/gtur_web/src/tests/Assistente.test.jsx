@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../services/api.js', () => ({ api: { post: vi.fn() } }));
@@ -10,6 +10,7 @@ import SugestaoPage from '../pages/SugestaoPage';
 import PedidoWhatsApp from '../components/features/Assistente/PedidoWhatsApp';
 import { linkComNome } from '../components/features/Assistente/formatacao';
 import PasseioSugerido from '../components/features/Assistente/PasseioSugerido';
+import ChamadaAssistente from '../components/features/Assistente/ChamadaAssistente';
 
 const URL_ASSISTENTE = '/api/turismo/assistente/';
 
@@ -174,6 +175,26 @@ describe('SugestaoPage', () => {
     expect(api.post).toHaveBeenCalledWith(URL_ASSISTENTE, { mensagem: 'Prefiro algo cultural, sem praia', conversa_id: null });
   });
 
+  it('envia uma vez a pergunta escolhida na página inicial e limpa o estado da navegação', async () => {
+    api.post.mockResolvedValue(resposta({ resposta: 'Achei estes passeios.' }));
+    const Sonda = () => <span data-testid="estado">{JSON.stringify(useLocation().state)}</span>;
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<ChamadaAssistente />} />
+          <Route path="/sugestao" element={<><SugestaoPage /><Sonda /></>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Algo cultural, sem praia' }));
+
+    expect(await screen.findByText('Achei estes passeios.')).toBeInTheDocument();
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post).toHaveBeenCalledWith(URL_ASSISTENTE, { mensagem: 'Algo cultural, sem praia', conversa_id: null });
+    expect(screen.getByTestId('estado')).toHaveTextContent('null');
+  });
+
   it('Enter envia e Shift+Enter não', async () => {
     api.post.mockResolvedValue(resposta({ resposta: 'ok' }));
     renderPagina();
@@ -264,5 +285,15 @@ describe('SugestaoPage', () => {
   it('avisa sobre o uso de IA', () => {
     renderPagina();
     expect(screen.getByText(/processadas por um serviço de inteligência artificial/)).toBeInTheDocument();
+  });
+});
+
+describe('ChamadaAssistente', () => {
+  it('apresenta o assistente e leva para a conversa', () => {
+    render(<MemoryRouter><ChamadaAssistente /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Não sabe qual passeio escolher?' })).toBeInTheDocument();
+    expect(screen.getByText('Confere a maré do dia')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Conversar com o assistente/ })).toHaveAttribute('href', '/sugestao');
+    expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 });
