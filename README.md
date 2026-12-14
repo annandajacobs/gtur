@@ -158,13 +158,21 @@ Os dois primeiros casos vieram de uma conversa real de teste em que o assistente
 
 * Python 3.10+
 * Node.js 20+
-* PostgreSQL (ou `docker compose up db`)
+* PostgreSQL, instalado ou pelo Docker (veja o passo 1)
 * Uma chave do Gemini, gratuita no [Google AI Studio](https://aistudio.google.com/apikey), para o assistente
 
 ### 1. Banco de dados
 
+Com o PostgreSQL instalado:
+
 ```sql
 CREATE DATABASE gtur_db;
+```
+
+Ou pelo Docker, depois de preencher o `.env` do passo 2 (o banco usa o mesmo `DB_NAME`, `DB_USER` e `DB_PASSWORD` do Django):
+
+```bash
+docker compose --env-file gtur_backend/.env up -d db
 ```
 
 ### 2. Variáveis de ambiente
@@ -260,7 +268,8 @@ A CI (GitHub Actions) roda as duas suítes a cada push e pull request e falha se
 | **Descobrir e-mails cadastrados** | A recuperação de senha dá a mesma resposta para e-mail cadastrado ou não. O link vale 1 hora e para de funcionar depois do uso |
 | **SQL injection** | Todo acesso ao banco passa pelo ORM do Django, sem SQL montado à mão |
 | **Acesso indevido à API** | Por padrão toda rota exige login; as rotas públicas liberam o acesso uma a uma |
-| **Vazamento de chaves** | Chaves e senhas ficam no `.env`, fora do Git, e nunca vão para os logs |
+| **Vazamento de chaves** | Chaves e senhas ficam no `.env`, fora do Git, e nunca vão para os logs. O `docker-compose.yml` lê a senha do banco desse mesmo `.env` e só expõe o PostgreSQL na própria máquina (`127.0.0.1`) |
+| **Dependências vulneráveis** | `npm audit` sem nenhuma vulnerabilidade conhecida (verificado em dezembro de 2026); os comandos da [análise de segurança](#análise-de-segurança) repetem a checagem |
 
 ### Proteções do assistente de IA
 
@@ -277,8 +286,6 @@ A CI (GitHub Actions) roda as duas suítes a cada push e pull request e falha se
 * **Bloqueio de conta por terceiros:** como o bloqueio é por conta, alguém que erre a senha de propósito 5 vezes trava o login daquela pessoa por 15 minutos. É o preço de segurar ataques vindos de muitos IPs; o bloqueio é curto e a mensagem sugere recuperar a senha.
 * **Limites em produção:** os contadores ficam no cache do Django, que por padrão é a memória de cada processo. Com vários processos (gunicorn com workers, por exemplo), é preciso um cache compartilhado, como Redis, para o limite valer no total.
 * **CSRF depende só do `SameSite`:** a autenticação por cookie não confere um token CSRF. Com `SameSite=Lax` e CORS restrito o risco é baixo, mas a proteção completa seria exigir o token nas rotas que alteram dados.
-* **Dependências do frontend:** o `npm audit` aponta vulnerabilidades em pacotes de terceiros que ainda precisam ser revisadas.
-* **`docker-compose.yml`:** a senha do banco é fixa no arquivo. Serve só para desenvolvimento local e não deve ir para produção.
 
 ### Análise de segurança
 

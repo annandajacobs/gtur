@@ -1,14 +1,16 @@
+# Banco para desenvolvimento local. As credenciais vêm do mesmo .env do Django:
+#   docker compose --env-file gtur_backend/.env up -d db
 services:
   db:
     image: postgres:16
     container_name: gtur_db
     restart: always
     environment:
-      POSTGRES_DB: gtur_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DB: ${DB_NAME:-gtur_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no gtur_backend/.env}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - gtur_pgdata:/var/lib/postgresql/data
 
