@@ -241,47 +241,6 @@ O comando respeita o `Retry-After` da API, descarta os dias duplicados que ela d
 
 ---
 
-## Modelo de dados
-
-```mermaid
-erDiagram
-    CATEGORIA ||--o{ LUGAR : agrupa
-    CATEGORIA ||--o{ PASSEIO : classifica
-    LUGAR ||--o{ PASSEIO : "acontece em"
-    PASSEIO ||--o{ FOTO : tem
-    COMBO }o--o{ PASSEIO : reune
-    PROMOCAO }o--o{ PASSEIO : "desconto em"
-    PROMOCAO }o--o{ COMBO : "desconto em"
-    USUARIO ||--o{ AVALIACAO : escreve
-    PASSEIO ||--o{ AVALIACAO : recebe
-    USUARIO }o--o{ PASSEIO : favorita
-
-    PASSEIO {
-        string nome
-        text descricao
-        decimal preco
-        bool ativo
-    }
-    MARE {
-        string porto
-        date data
-        time hora
-        decimal altura
-        string tipo
-    }
-    CONVERSA_ASSISTENTE {
-        uuid id
-        json historico
-        int tokens_entrada
-        int tokens_saida
-        string modelo
-    }
-```
-
-Versão resumida: os lugares também têm fotos, avaliações e favoritos, no mesmo formato dos passeios. `MARE` e `CONVERSA_ASSISTENTE` não se ligam às outras tabelas. O id da conversa é um UUID porque vai para o navegador: um número sequencial deixaria alguém adivinhar a conversa de outra pessoa.
-
----
-
 ## Segurança
 
 Uma requisição passa por várias camadas antes de chegar ao banco:
